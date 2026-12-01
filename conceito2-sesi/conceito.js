@@ -1,24 +1,28 @@
 /**
  * Conceito 2 — navegação em dois níveis, com o topo reorganizado
  *
- * O estado é um par (menu, atalho) dentro de um público. O nível 1 — as abas
- * do navbar — troca o conjunto de atalhos da barra de baixo; o nível 2 é o
- * atalho escolhido dentro daquele conjunto; e o público, na aba do topbar,
- * troca a superfície do navbar e o CTA.
+ * O estado é um par (menu, atalho). O nível 1 — as abas do navbar — troca a
+ * página e o conjunto de atalhos da barra de baixo; o nível 2 é o atalho
+ * escolhido dentro daquele conjunto.
+ *
+ * No celular há ainda a visão: a página é um app de quatro telas, uma por
+ * aba da barra de baixo, e só a tela da aba atual aparece; o botão central
+ * (Matrícula) é um link para a página, e não uma tela. A visão é a do menu
+ * — a exceção é o Institucional, que vive dentro de Início. Cada tela já
+ * mostra as opções do seu menu, então aqui não há botão de opções: o
+ * código da folha fica, mas sem o botão nada a abre.
  *
  * Os rótulos não estão aqui: quantos atalhos cada menu tem e como se chamam
  * está no HTML, em <ul class="submenu" data-de="...">. Acrescentar um menu é
  * acrescentar um <li> no nível 1 e um <ul> no nível 2 — o script lê os dois.
  *
- * A URL guarda o estado inteiro como #destino/menu/atalho, então recarregar,
- * voltar no histórico ou compartilhar o link cai no mesmo lugar. É o destino
- * que entra nela, e não o público: o público é consequência dele.
+ * A URL guarda o estado inteiro como #menu/atalho, então recarregar, voltar
+ * no histórico ou compartilhar o link cai no mesmo lugar.
  *
- * Muda em relação ao conceito/: o topbar também é fixo (então há três
- * alturas a encaixar, não uma) e o público é um toggle de duas posições em
- * vez de um botão que alterna. E esta é a casa do SESI, que tem três sites:
- * dois para pessoa física — Educação e Cultura, Saúde e Esportes — e um
- * para empresas. O seletor tem as três posições, porque são três destinos.
+ * Esta é a casa do SESI, e é só o site de Educação e Cultura: Saúde e
+ * Esportes terá um site à parte. Por isso não há seletor de público — o
+ * body fica sempre em data-publico="voce", de onde o CSS tira as cores — e
+ * o CTA (Matrícula) está escrito no HTML.
  *
  * O resto do comportamento da página — busca, acessibilidade, links
  * institucionais e o banner em accordion — continua vindo de
@@ -28,59 +32,82 @@
   "use strict";
 
   /* --------------------------------------------------------------------
-     Os três sites
-     Cada destino carrega o que muda com ele: o nome que abre o caminho, o
-     CTA e o público. O público continua existindo como atributo separado
-     porque é dele que saem as cores, a logo e a transição — um destino diz
-     *qual site*, o público diz *que cara ele tem*, e dois destinos
-     compartilham a mesma cara.
+     Visões do celular
+     Qual tela cada menu mostra, qual menu cada tela ativa e quais conjuntos
+     de atalhos o botão de opções de cada tela abre. O Institucional não tem
+     aba, nem no celular nem no desktop: é um grupo de Início (MENU_PAI) —
+     na folha de opções de Início e, no desktop, na faixa de atalhos dele.
      -------------------------------------------------------------------- */
-  var DESTINOS = {
-    educacao: {
-      nome: "Educação e Cultura",
-      publico: "voce",
-      cta: { rotulo: "Cursos Disponíveis", href: "../para-voce/cursos/index.html" }
-    },
-    saude: {
-      nome: "Saúde e Esportes",
-      publico: "voce",
-      cta: { rotulo: "Cursos Disponíveis", href: "../para-voce/cursos/index.html" }
-    },
-    empresa: {
-      nome: "Para empresa",
-      publico: "empresa",
-      cta: { rotulo: "Agende uma consulta", href: "#" }
-    }
+  var VISAO_DO_MENU = {
+    inicio: "inicio",
+    institucional: "inicio",
+    informacoes: "informacoes",
+    programas: "programas",
+    eventos: "eventos"
   };
+  var MENU_DA_VISAO = {
+    inicio: "inicio",
+    informacoes: "informacoes",
+    programas: "programas",
+    eventos: "eventos"
+  };
+  var OPCOES_DA_VISAO = {
+    inicio: ["inicio", "institucional", "mais"],
+    informacoes: ["informacoes"],
+    programas: ["programas"],
+    eventos: ["eventos"]
+  };
+  var MENU_PAI = { institucional: "inicio" };
+  function abaDe(id) { return MENU_PAI[id] || id; }
 
-  var toggle = document.querySelector(".publico-toggle");
-  var opcoesDestino = toggle ? toggle.querySelectorAll("[data-destino]") : [];
-  var cta = document.getElementById("navCta");
   var nivel1 = document.getElementById("menuNivel1");
   var subbar = document.querySelector(".subbar");
   var navbar = document.querySelector(".mainnav");
   var marca = document.querySelector(".mainnav-brand");
-  var crumbRaiz = document.querySelector(".breadcrumb-modern a[data-menu]");
   var crumbMenu = document.getElementById("navCrumbMenu");
   var crumbSub = document.getElementById("navCrumbSub");
 
   if (!nivel1 || !subbar) return;
 
   var conjuntos = subbar.querySelectorAll(".submenu[data-de]");
-  var abas = nivel1.querySelectorAll("a[data-menu]");
+  // As abas do navbar são o nível 1; as da barra de baixo, as visões.
+  var abas = document.querySelectorAll("#menuNivel1 a[data-menu]");
+  var abasVisao = document.querySelectorAll(".mobile-tabbar a[data-visao]");
+  var visoes = document.querySelectorAll(".visao[data-visao]");
   var MENU_RAIZ = "inicio";
+  var celular = window.matchMedia("(max-width: 991.98px)");
+  var menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var destino = document.body.getAttribute("data-destino") || "educacao";
   var menu = MENU_RAIZ;
   var atalho = null;
+  var visao = "inicio";
+  // Onde cada visão estava, para a aba voltar ao mesmo ponto, como nos apps.
+  var rolagem = {};
+
+  var tituloFolha = document.getElementById("nivel2Titulo");
+  var fecharFolha = subbar.querySelector(".nivel2-voltar");
+  var fundoFolha = document.querySelector(".folha-fundo");
+  var botaoOpcoes = document.querySelector(".fab-opcoes");
+  var folhaAberta = false;
 
   function conjuntoDe(id) {
     return subbar.querySelector('.submenu[data-de="' + id + '"]');
   }
 
+  // Um grupo sem aba própria, como o Institucional, tem o nome no rótulo
+  // do conjunto.
   function rotuloMenu(id) {
     var aba = nivel1.querySelector('a[data-menu="' + id + '"]');
-    return aba ? aba.textContent.trim() : "";
+    var conjunto = conjuntoDe(id);
+    if (aba) return aba.textContent.trim();
+    return conjunto ? conjunto.getAttribute("aria-label") || "" : "";
+  }
+
+  // O nome da visão é o rótulo da própria aba — no CTA, o do público.
+  function rotuloVisao(id) {
+    var aba = document.querySelector('.mobile-tabbar a[data-visao="' + id + '"]');
+    var rotulo = aba && aba.querySelector(".tab-cta-label, span:last-child");
+    return rotulo ? rotulo.textContent.trim() : "";
   }
 
   function marcar(links, valor, attr) {
@@ -92,45 +119,9 @@
   }
 
   function escreverHash() {
-    var partes = [destino, menu];
+    var partes = [menu];
     if (atalho) partes.push(atalho);
     history.replaceState(null, "", "#" + partes.join("/"));
-  }
-
-  /* --------------------------------------------------------------------
-     Troca de site
-     -------------------------------------------------------------------- */
-  function irPara(id, gravarHash) {
-    if (!DESTINOS[id]) id = "educacao";
-    destino = id;
-
-    var def = DESTINOS[id];
-    document.body.setAttribute("data-destino", id);
-    // O público é derivado, e não escolhido: é o que faz "Educação e
-    // Cultura" e "Saúde e Esportes" partilharem cores, logo e CTA sem
-    // precisarem saber um do outro.
-    document.body.setAttribute("data-publico", def.publico);
-
-    // aria-pressed, e não uma classe: num grupo de botões que se excluem, é
-    // o atributo que diz ao leitor de tela qual está acionado — e é dele
-    // que o CSS tira a cor da opção escolhida.
-    Array.prototype.forEach.call(opcoesDestino, function (op) {
-      op.setAttribute("aria-pressed", op.getAttribute("data-destino") === id ? "true" : "false");
-    });
-    if (cta) {
-      cta.textContent = def.cta.rotulo;
-      cta.setAttribute("href", def.cta.href);
-    }
-    if (crumbRaiz) crumbRaiz.textContent = def.nome;
-
-    if (gravarHash !== false) escreverHash();
-  }
-
-  if (toggle) {
-    toggle.addEventListener("click", function (e) {
-      var opcao = e.target.closest("[data-destino]");
-      if (opcao) irPara(opcao.getAttribute("data-destino"));
-    });
   }
 
   /* --------------------------------------------------------------------
@@ -148,7 +139,7 @@
     if (link) crumbSub.textContent = link.textContent.trim();
   }
 
-  function ativar(idMenu, idAtalho, gravarHash) {
+  function ativar(idMenu, idAtalho) {
     var conjunto = conjuntoDe(idMenu);
     if (!conjunto) return;
 
@@ -165,16 +156,22 @@
     atalho = escolhido;
     document.body.setAttribute("data-menu", menu);
 
-    marcar(abas, menu, "data-menu");
+    // A aba marcada é a do menu ou, num grupo, a do menu a que ele pertence.
+    marcar(abas, abaDe(menu), "data-menu");
     if (marca) marca.setAttribute("aria-current", menu === MENU_RAIZ ? "true" : "false");
 
     Array.prototype.forEach.call(conjuntos, function (c) {
-      c.classList.toggle("ativo", c.getAttribute("data-de") === menu);
+      // O conjunto do menu e os dos seus grupos: Início traz junto o
+      // Institucional, e o Institucional traz junto o acesso rápido.
+      c.classList.toggle("ativo", abaDe(c.getAttribute("data-de")) === abaDe(menu));
+      // Um atalho só fica marcado no conjunto do menu atual: as Unidades,
+      // por exemplo, existem em Institucional e em Informações.
+      if (c !== conjunto) marcar(c.querySelectorAll("a[data-sub]"), null, "data-sub");
     });
     marcar(opcoes, atalho, "data-sub");
 
     var ativo = atalho && conjunto.querySelector('a[aria-current="true"]');
-    if (ativo) {
+    if (ativo && !folhaAberta) {
       // A barra rola na horizontal e o atalho ativo pode nascer fora da
       // vista. A conta é feita em rects, e não com scrollIntoView, porque
       // este último também mexe na rolagem vertical da página.
@@ -184,24 +181,164 @@
     }
 
     sincronizarCaminho();
+  }
+
+  /* --------------------------------------------------------------------
+     Visões
+     Só a .visao da aba atual aparece; o CSS esconde as outras a partir da
+     classe. Vale para o celular e para o desktop: cada aba é uma página.
+     -------------------------------------------------------------------- */
+  function rotularBotaoOpcoes() {
+    if (botaoOpcoes) botaoOpcoes.setAttribute("aria-label", "Opções de " + rotuloVisao(visao));
+  }
+
+  /* A troca de página não é seca: a página atual some em fade e a nova
+     entra — no celular, a tela inteira em fade, como num app; no desktop,
+     os blocos dela sobem um a um. O desenho do movimento é do CSS
+     (.saindo e .entrando); aqui só a ordem e o tempo. Na carga da página,
+     e para quem pediu menos movimento, a troca é direta. */
+  var SAIDA_MS = 160;
+  var ENTRADA_MS = 700;
+  var pronto = false;
+  var timerSaida = null;
+  var timerEntrada = null;
+
+  function mostrarVisao(id) {
+    if (!MENU_DA_VISAO[id]) id = "inicio";
+    var trocou = id !== visao;
+    if (trocou) rolagem[visao] = window.scrollY;
+    var anterior = visao;
+    visao = id;
+
+    document.body.setAttribute("data-visao", id);
+    marcar(abasVisao, id, "data-visao");
+    rotularBotaoOpcoes();
+
+    // No celular cada aba volta ao ponto em que foi deixada, como nos apps;
+    // a primeira visita começa no topo. No desktop trocar de página é
+    // sempre começar do topo, como num site.
+    function rolar() {
+      window.scrollTo({ top: celular.matches ? rolagem[id] || 0 : 0, behavior: "instant" });
+    }
+    // Celular e desktop: cada aba é uma página nas duas versões.
+    var animar = true;
+
+    function trocar() {
+      Array.prototype.forEach.call(visoes, function (v) {
+        var e = v.getAttribute("data-visao") === id;
+        v.classList.toggle("ativa", e);
+        v.classList.remove("saindo");
+        v.classList.toggle("entrando", e && trocou && animar && pronto);
+      });
+      if (trocou) rolar();
+      clearTimeout(timerEntrada);
+      timerEntrada = setTimeout(function () {
+        Array.prototype.forEach.call(visoes, function (v) { v.classList.remove("entrando"); });
+      }, ENTRADA_MS);
+    }
+
+    clearTimeout(timerSaida);
+    var velha = document.querySelector('.visao.ativa[data-visao="' + anterior + '"]');
+    if (trocou && animar && pronto && velha && !menosMovimento.matches) {
+      velha.classList.add("saindo");
+      timerSaida = setTimeout(trocar, SAIDA_MS);
+    } else {
+      trocar();
+    }
+  }
+
+  function irPara(idVisao, idMenu, idAtalho, gravarHash) {
+    ativar(idMenu, idAtalho);
+    mostrarVisao(idVisao);
     if (gravarHash !== false) escreverHash();
   }
 
+  /* --------------------------------------------------------------------
+     Folha de opções (celular)
+     O botão flutuante abre o nível 2 da visão atual como uma folha que sobe
+     da barra de abas. A folha é a própria .subbar, restilizada pelo CSS a
+     partir da classe no body; dentro dela aparecem só os conjuntos da
+     visão — em Início, o acesso rápido, o institucional e o "Mais", em grupos.
+     Escolher uma opção conclui o passo e fecha a folha.
+     -------------------------------------------------------------------- */
+  function abrirFolha(abrir) {
+    if (folhaAberta === abrir) return;
+    folhaAberta = abrir;
+
+    if (abrir) {
+      var daVisao = OPCOES_DA_VISAO[visao] || [];
+      Array.prototype.forEach.call(conjuntos, function (c) {
+        c.classList.toggle("na-folha", daVisao.indexOf(c.getAttribute("data-de")) !== -1);
+      });
+      if (tituloFolha) tituloFolha.textContent = rotuloVisao(visao);
+    }
+
+    document.body.classList.toggle("nivel2-aberto", abrir);
+    if (botaoOpcoes) botaoOpcoes.setAttribute("aria-expanded", abrir ? "true" : "false");
+
+    if (abrir) {
+      // A folha reaproveita a rolagem da lista: abrir sempre no topo dela.
+      var lista = subbar.querySelector(".container-xl");
+      if (lista) lista.scrollTop = 0;
+      if (fecharFolha) fecharFolha.focus({ preventScroll: true });
+    } else if (botaoOpcoes && subbar.contains(document.activeElement)) {
+      // Quem fechou pelo teclado continua de onde abriu.
+      botaoOpcoes.focus({ preventScroll: true });
+    }
+  }
+
+  if (botaoOpcoes) {
+    botaoOpcoes.addEventListener("click", function () { abrirFolha(!folhaAberta); });
+  }
+  if (fecharFolha) {
+    fecharFolha.addEventListener("click", function () { abrirFolha(false); });
+  }
+  if (fundoFolha) {
+    fundoFolha.addEventListener("click", function () { abrirFolha(false); });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && folhaAberta) abrirFolha(false);
+  });
+  // Girar o aparelho para a horizontal larga leva ao desktop, onde a folha
+  // não existe: ela não pode ficar aberta e travando a rolagem.
+  celular.addEventListener("change", function () { if (!celular.matches) abrirFolha(false); });
+
   document.addEventListener("click", function (e) {
-    var alvo = e.target.closest("a[data-menu], a[data-sub]");
+    var alvo = e.target.closest("a[data-visao], a[data-menu], a[data-sub]");
     if (!alvo) return;
+
+    // Aba da barra de baixo: troca de visão. Tocar de novo na aba atual
+    // volta ao topo dela, como nos apps.
+    var destinoVisao = alvo.getAttribute("data-visao");
+    if (destinoVisao) {
+      e.preventDefault();
+      abrirFolha(false);
+      if (destinoVisao === visao) {
+        window.scrollTo({ top: 0, behavior: menosMovimento.matches ? "auto" : "smooth" });
+        return;
+      }
+      irPara(destinoVisao, MENU_DA_VISAO[destinoVisao], null);
+      return;
+    }
+
+    // Menu do navbar, marca ou migalha.
     var destinoMenu = alvo.getAttribute("data-menu");
     if (destinoMenu) {
       if (!conjuntoDe(destinoMenu)) return;
       e.preventDefault();
-      ativar(destinoMenu, null);
+      irPara(VISAO_DO_MENU[destinoMenu] || "inicio", destinoMenu, null);
       return;
     }
-    // Num atalho, o menu é o da barra em que ele está — não o atual, que
-    // seria o mesmo mas por acidente.
+
+    // Atalho: o menu é o do conjunto em que ele está; fora de um conjunto —
+    // num card da visão —, é o menu atual. A visão só muda se o atalho for
+    // de outra.
     var barra = alvo.closest(".submenu[data-de]");
+    var idMenu = barra ? barra.getAttribute("data-de") : menu;
     e.preventDefault();
-    ativar(barra ? barra.getAttribute("data-de") : menu, alvo.getAttribute("data-sub"));
+    var idVisao = MENU_DA_VISAO[visao] === idMenu ? visao : (VISAO_DO_MENU[idMenu] || visao);
+    irPara(idVisao, idMenu, alvo.getAttribute("data-sub"));
+    abrirFolha(false);
   });
 
   /* --------------------------------------------------------------------
@@ -224,19 +361,273 @@
   window.addEventListener("resize", encaixarBarras);
 
   /* --------------------------------------------------------------------
+     Posts
+     Na home as notícias e os grupos de serviço viram posts do Instagram,
+     no celular e no desktop. O que o post tem a mais que o card — o
+     avatar, a categoria, os pontos, o contador e as setas do carrossel —
+     é posto aqui; o visual e a disposição são do CSS.
+     -------------------------------------------------------------------- */
+  var AVATAR = "../assets/img/logos%20SESI/sesi_color.png";
+
+  function criarAvatar() {
+    var avatar = document.createElement("span");
+    avatar.className = "post-avatar";
+    var img = document.createElement("img");
+    img.src = AVATAR;
+    img.alt = "";
+    avatar.appendChild(img);
+    return avatar;
+  }
+
+  // Notícias: o post ganha o avatar, a categoria — que estava no selo sobre
+  // a foto e vai para baixo do título, no lugar da localização — e o "Ler
+  // notícia completa". Onde cada um fica é a grade do CSS; o título é o
+  // próprio da notícia, que sobe para o cabeçalho.
+  Array.prototype.forEach.call(document.querySelectorAll(".secao-noticias .news-card"), function (card) {
+    var selo = card.querySelector(".news-badge");
+    card.insertBefore(criarAvatar(), card.firstChild);
+    if (selo) {
+      var categoria = document.createElement("span");
+      categoria.className = "post-categoria";
+      categoria.textContent = selo.textContent.trim();
+      card.appendChild(categoria);
+    }
+    var ler = document.createElement("span");
+    ler.className = "post-ler";
+    ler.textContent = "Ler notícia completa";
+    var seta = document.createElement("i");
+    seta.className = "fa-solid fa-arrow-right";
+    seta.setAttribute("aria-hidden", "true");
+    ler.appendChild(seta);
+    card.appendChild(ler);
+  });
+
+  /* --------------------------------------------------------------------
+     Banner (celular)
+     No celular os cards do accordion ficam lado a lado e se passam com o
+     dedo (CSS). Aqui só as bolinhas embaixo, que dizem em qual se está.
+     O CSS as esconde no desktop, onde o accordion segue como sempre.
+     -------------------------------------------------------------------- */
+  var banner = document.querySelector(".hero-accordion");
+  var cardsBanner = banner ? banner.querySelectorAll(".accordion-card") : [];
+
+  if (cardsBanner.length > 1) {
+    var pontosBanner = document.createElement("div");
+    pontosBanner.className = "carrossel-pontos hero-pontos";
+    pontosBanner.setAttribute("aria-hidden", "true");
+    Array.prototype.forEach.call(cardsBanner, function () {
+      pontosBanner.appendChild(document.createElement("span"));
+    });
+    banner.parentNode.insertBefore(pontosBanner, banner.nextSibling);
+
+    var marcarBanner = function () {
+      // O passo é a distância entre dois cards, que inclui o vão entre eles.
+      var passo = cardsBanner[1].offsetLeft - cardsBanner[0].offsetLeft || 1;
+      var n = Math.max(0, Math.min(cardsBanner.length - 1, Math.round(banner.scrollLeft / passo)));
+      Array.prototype.forEach.call(pontosBanner.children, function (p, j) {
+        p.classList.toggle("ativo", j === n);
+      });
+    };
+    banner.addEventListener("scroll", marcarBanner, { passive: true });
+    window.addEventListener("resize", marcarBanner);
+    marcarBanner();
+  }
+
+  /* --------------------------------------------------------------------
+     Posts em carrossel
+     Cada grupo .post-carrossel vira um post de várias fotos que passa
+     sozinho a cada 3 segundos e se arrasta com o dedo; no desktop há as
+     setas. A passagem para enquanto o dedo, o mouse ou o foco do teclado
+     estão nele, quando sai da tela e com a aba em segundo plano; quem
+     pediu menos movimento recebe o carrossel parado. O botão no canto
+     pausa e retoma — conteúdo que se move sozinho precisa de um jeito de
+     parar.
+     -------------------------------------------------------------------- */
+  var INTERVALO_CARROSSEL = 3000;
+
+  Array.prototype.forEach.call(document.querySelectorAll(".post-carrossel"), function (post) {
+    var cabeca = post.querySelector(".service-group-heading");
+    var trilho = post.querySelector(".row");
+    if (!cabeca || !trilho || !trilho.children.length) return;
+    var total = trilho.children.length;
+    var tituloGrupo = cabeca.querySelector("h3");
+
+    // Cabeçalho: o avatar antes do título do grupo, que é a única linha —
+    // como nas notícias, o nome do perfil repetido em todo post não diz
+    // nada. O "Ver todos" ocupa o lugar do "Seguir".
+    cabeca.insertBefore(criarAvatar(), cabeca.firstChild);
+
+    // O trilho ganha um quadro, que é onde o contador e a pausa se apoiam.
+    var quadro = document.createElement("div");
+    quadro.className = "carrossel-quadro";
+    trilho.parentNode.insertBefore(quadro, trilho);
+    quadro.appendChild(trilho);
+    trilho.classList.add("carrossel-trilho");
+    trilho.setAttribute("role", "group");
+    trilho.setAttribute("aria-roledescription", "carrossel");
+    if (tituloGrupo) trilho.setAttribute("aria-label", tituloGrupo.textContent.trim());
+
+    var contadorSlide = document.createElement("span");
+    contadorSlide.className = "carrossel-contador";
+    contadorSlide.setAttribute("aria-hidden", "true");
+    quadro.appendChild(contadorSlide);
+
+    var pausa = document.createElement("button");
+    pausa.type = "button";
+    pausa.className = "carrossel-pausa";
+    pausa.appendChild(document.createElement("i"));
+    quadro.appendChild(pausa);
+
+    // As setas do desktop (o CSS as esconde no celular). Do último a seta
+    // volta ao primeiro, como a passagem sozinha.
+    function criarSeta(classe, rotulo, icone, sentido) {
+      var seta = document.createElement("button");
+      seta.type = "button";
+      seta.className = "carrossel-seta " + classe;
+      seta.setAttribute("aria-label", rotulo);
+      var i = document.createElement("i");
+      i.className = "fa-solid " + icone;
+      i.setAttribute("aria-hidden", "true");
+      seta.appendChild(i);
+      seta.addEventListener("click", function () {
+        irParaSlide((slide + sentido + total) % total);
+        agendar();
+      });
+      quadro.appendChild(seta);
+    }
+    criarSeta("anterior", "Foto anterior", "fa-chevron-left", -1);
+    criarSeta("proximo", "Próxima foto", "fa-chevron-right", 1);
+
+    // Os pontos só mostram onde se está; quem troca de foto é o dedo, e o
+    // teclado percorre os links das fotos.
+    var pontos = document.createElement("div");
+    pontos.className = "carrossel-pontos";
+    pontos.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < total; i++) pontos.appendChild(document.createElement("span"));
+    post.insertBefore(pontos, quadro.nextSibling);
+
+    var slide = 0;
+    var pausado = menosMovimento.matches;
+    var visivel = false;
+    var tocando = false;
+    var focado = false;
+    var sobMouse = false;
+    var timer = null;
+
+    // O contador e as bolinhas mudam já no toque da seta ou do tempo, sem
+    // esperar a rolagem acabar; o arrasto com o dedo os acerta pela rolagem.
+    function irParaSlide(n) {
+      marcarSlide(n);
+      trilho.scrollTo({
+        left: n * trilho.clientWidth,
+        behavior: menosMovimento.matches ? "auto" : "smooth"
+      });
+    }
+
+    function marcarSlide(n) {
+      slide = n;
+      contadorSlide.textContent = (n + 1) + "/" + total;
+      Array.prototype.forEach.call(pontos.children, function (p, j) {
+        p.classList.toggle("ativo", j === n);
+      });
+    }
+
+    function rotularPausa() {
+      pausa.setAttribute("aria-label", (pausado ? "Continuar" : "Pausar") + " carrossel");
+      pausa.firstChild.className = "fa-solid " + (pausado ? "fa-play" : "fa-pause");
+    }
+
+    function agendar() {
+      clearTimeout(timer);
+      if (pausado || !visivel || tocando || focado || sobMouse || document.hidden) return;
+      timer = setTimeout(function () {
+        // Do último volta ao primeiro, para a passagem não parar no fim.
+        irParaSlide((slide + 1) % total);
+        agendar();
+      }, INTERVALO_CARROSSEL);
+    }
+
+    trilho.addEventListener("scroll", function () {
+      var n = Math.round(trilho.scrollLeft / trilho.clientWidth);
+      n = Math.max(0, Math.min(total - 1, n));
+      if (n !== slide) marcarSlide(n);
+    }, { passive: true });
+
+    // Depois de arrastar, a contagem recomeça: a próxima troca vem 3
+    // segundos depois de soltar, e não no meio do gesto.
+    trilho.addEventListener("pointerdown", function () { tocando = true; agendar(); });
+    window.addEventListener("pointerup", function () {
+      if (!tocando) return;
+      tocando = false;
+      agendar();
+    });
+    window.addEventListener("pointercancel", function () {
+      if (!tocando) return;
+      tocando = false;
+      agendar();
+    });
+    // No desktop a foto não troca debaixo do mouse de quem a está olhando.
+    quadro.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse") return;
+      sobMouse = true;
+      agendar();
+    });
+    quadro.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse") return;
+      sobMouse = false;
+      agendar();
+    });
+    // As setas e a pausa são os controles do carrossel: o foco nelas não
+    // segura a passagem.
+    post.addEventListener("focusin", function (e) {
+      if (e.target === pausa || e.target.classList.contains("carrossel-seta")) return;
+      focado = true;
+      agendar();
+    });
+    post.addEventListener("focusout", function () { focado = false; agendar(); });
+
+    pausa.addEventListener("click", function () {
+      pausado = !pausado;
+      rotularPausa();
+      agendar();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entradas) {
+        visivel = entradas[0].isIntersecting;
+        agendar();
+      }, { threshold: 0.6 }).observe(quadro);
+    } else {
+      visivel = true;
+    }
+    document.addEventListener("visibilitychange", agendar);
+
+    marcarSlide(0);
+    rotularPausa();
+    agendar();
+  });
+
+  /* --------------------------------------------------------------------
      Estado inicial e histórico
      -------------------------------------------------------------------- */
   function daUrl(gravarHash) {
-    var m = location.hash.match(/^#(?:(educacao|saude|empresa)\/)?([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/) || [];
-    // O destino entra antes do menu: quem ativa o menu já grava o hash
-    // inteiro, e gravaria o destino errado se viesse depois.
-    irPara(m[1] || destino, false);
-    ativar(conjuntoDe(m[2]) ? m[2] : MENU_RAIZ, m[3] || null, gravarHash);
+    // Os endereços antigos traziam o site antes do menu
+    // (#educacao/programas): o prefixo ainda é aceito, e ignorado.
+    var m = location.hash.match(/^#(?:(?:educacao|saude|empresa)\/)?([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/) || [];
+    // Só menus de verdade: o conjunto "mais" é um grupo da folha, não menu.
+    var idMenu = VISAO_DO_MENU[m[1]] && conjuntoDe(m[1]) ? m[1] : MENU_RAIZ;
+    irPara(VISAO_DO_MENU[idMenu] || "inicio", idMenu, m[2] || null, gravarHash);
   }
 
-  window.addEventListener("popstate", function () { daUrl(false); });
-  window.addEventListener("hashchange", function () { daUrl(false); });
+  window.addEventListener("popstate", function () { abrirFolha(false); daUrl(false); });
+  window.addEventListener("hashchange", function () { abrirFolha(false); daUrl(false); });
 
   encaixarBarras();
   daUrl(false);
+  pronto = true;
+  // As transições de troca de página valem a partir daqui: no primeiro
+  // quadro a página já está no estado do endereço.
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { document.body.classList.add("transicoes"); });
+  });
 })();

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciação Profissional em Informática Básica — SENAI Amapá</title>
+<meta name="description" content="Curso de Iniciação Profissional em Informática Básica no SENAI Amapá: oferta, inscrições, área de atuação e grade curricular.">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../conceito2/conceito.css">
+<!-- cursos.css: o topo e a largura do catálogo; curso.css: esta página. -->
+<link rel="stylesheet" href="cursos.css">
+<link rel="stylesheet" href="curso.css">
+</head>
+<body class="site-senai" data-publico="voce">
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container-xl">
+    <!-- O SESI é a outra casa da instituição, não uma seção desta: sai da
+         lista de links e vem para a esquerda do seletor de público. -->
+    <a class="sesi-link" href="../../conceito2-sesi/index.html">
+      <img src="../../assets/img/logos%20SESI/sesi_branco.png" alt="SESI Amapá">
+    </a>
+
+
+    <div class="topbar-menu">
+      <button class="topbar-toggler" type="button" aria-expanded="false" aria-controls="topbarInstitutional" aria-label="Abrir links institucionais">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="topbar-links institutional" id="topbarInstitutional">
+        <li><a href="#">LGPD</a></li>
+        <li><a href="#">Transparência</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Portal ESG</a></li>
+        <li><a href="#">Intranet</a></li>
+      </ul>
+    </div>
+
+    <div class="accessibility-dropdown">
+      <button class="accessibility-toggle" type="button" aria-expanded="false">
+        <i class="fa-solid fa-universal-access"></i> Acessibilidade <i class="fa-solid fa-chevron-down" style="font-size:.6rem"></i>
+      </button>
+      <div class="accessibility-menu">
+        <button type="button" data-action="font-increase"><i class="fa-solid fa-magnifying-glass-plus"></i> Aumentar fonte</button>
+        <button type="button" data-action="font-decrease"><i class="fa-solid fa-magnifying-glass-minus"></i> Diminuir fonte</button>
+        <button type="button" data-action="contrast"><i class="fa-solid fa-circle-half-stroke"></i> Contraste</button>
+        <a href="#" target="_blank"><i class="fa-solid fa-hands-asl-interpreting"></i> Libras</a>
+        <a href="#" target="_blank"><i class="fa-solid fa-volume-high"></i> Leitor de Tela</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR — NÍVEL 1 =====================
+     4 menus | CTA do público. A marca subiu para o topbar, então esta barra
+     é só navegação. O menu ativo não abre painel: ele troca a faixa de
+     atalhos logo abaixo.
+========================================================== -->
+<header class="mainnav">
+  <div class="container-xl">
+    <div class="nav-backdrop"></div>
+
+    <!-- A marca abre o navbar, em duas versões: a colorida sobre o cinza
+         claro de "Para você" e a negativa sobre o azul de "Para empresa".
+         Estava dentro do <ul>, onde um <a> não é filho válido — agora é
+         irmã dele. -->
+    <a class="marca" href="../../conceito2/index.html" aria-label="SENAI Amapá — Início">
+      <img class="marca-sobre-claro" src="../../assets/img/logos%20SENAI/senai_cor_ass.png" alt="">
+      <img class="marca-sobre-escuro" src="../../assets/img/logos%20SENAI/senai_branco_ass.png" alt="">
+    </a>
+
+    <!-- Público como toggle de duas posições, e não um botão que alterna:
+         com um botão só não dá para saber se o rótulo é onde se está ou
+         para onde se vai. Aqui as duas opções ficam à vista e o polegar
+         branco marca a atual. -->
+    <!-- No celular o toggle sai da barra e vira um dropdown no canto
+         direito: o botão, que só aparece lá, mostra o público atual e abre
+         o toggle como painel. -->
+    <div class="publico-menu">
+      <button class="publico-menu-toggle" type="button" aria-expanded="false" aria-controls="publicoToggle">
+        <span class="publico-menu-atual">Para você</span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="publico-toggle" id="publicoToggle" role="group" aria-label="Escolha o público">
+        <button class="publico-opcao" type="button" data-publico="voce" aria-pressed="true">
+          <i class="fa-solid fa-user" aria-hidden="true"></i><span>Para você</span>
+        </button>
+        <button class="publico-opcao" type="button" data-publico="empresa" aria-pressed="false">
+          <i class="fa-solid fa-building" aria-hidden="true"></i><span>Para empresa</span>
+        </button>
+      </div>
+    </div>
+
+    <ul class="mainnav-menu" id="menuNivel1">
+      <li><a href="../../conceito2/index.html#voce/institucional">Institucional</a></li>
+      <li><a href="../../conceito2/index.html#voce/cursos" aria-current="true">Cursos</a></li>
+      <li><a href="../../conceito2/index.html#voce/programas">Programas</a></li>
+      <li><a href="../../conceito2/index.html#voce/eventos">Eventos</a></li>
+    </ul>
+
+    <div class="cta-buttons">
+      <a class="btn-brand" id="navCta" href="index.html">Cursos Disponíveis</a>
+    </div>
+
+    <div class="nav-search">
+      <button class="nav-search-toggle" type="button" aria-expanded="false" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <div class="search-panel">
+        <form action="#" method="get">
+          <label class="form-label small fw-bold text-uppercase" for="search-input">O que você procura?</label>
+          <div class="input-group mb-2">
+            <input id="search-input" type="search" class="form-control" placeholder="Pesquisar...">
+            <button class="btn btn-brand" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <select class="form-select form-select-sm" name="categoria" aria-label="Categoria da busca">
+            <option selected="">Todas as categorias</option>
+            <option>Notícias</option>
+            <option>Cursos</option>
+            <option>Editais</option>
+            <option>Unidades</option>
+          </select>
+        </form>
+      </div>
+    </div>
+
+    <button class="mainnav-toggler" type="button" aria-expanded="false" aria-controls="menuNivel1" aria-label="Abrir menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== BREADCRUMB ===================== -->
+<section class="breadcrumb-bar">
+  <div class="container-xl">
+    <ul class="breadcrumb-modern">
+      <li><a href="../../conceito2/index.html">Início</a></li>
+      <li><a href="index.html">Cursos Disponíveis</a></li>
+      <li class="current">Informática Básica</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     PÁGINA DE CURSO — modelo
+     Todo o conteúdo abaixo é provisório: textos, carga horária, módulos e
+     datas serão definidos pelas áreas responsáveis pelos cursos. Para criar
+     a página de outro curso, copie este arquivo e troque os dados.
+
+     O SENAI não tem venda on-line: no lugar do botão de inscrição fica a
+     situação das inscrições, e a inscrição é feita na unidade.
+========================================================================== -->
+<main id="main" class="page-surface curso">
+
+<!-- ===================== CABEÇALHO DO CURSO ===================== -->
+<section class="curso-hero">
+  <div class="container-xl">
+    <div class="curso-hero-texto">
+      <p class="curso-modalidade"><i class="fa-solid fa-seedling" aria-hidden="true"></i> Iniciação Profissional em</p>
+      <h1>Informática Básica</h1>
+      <p class="curso-chamada">O primeiro passo no computador para entrar no mundo do trabalho.</p>
+
+      <!-- As três ofertas sempre à vista; as que este curso não tem ficam
+           apagadas, para quem procura EAD saber de cara que não há. -->
+      <div class="curso-ofertas" role="list" aria-label="Tipos de oferta">
+        <span class="curso-oferta disponivel" role="listitem"><i class="fa-solid fa-building" aria-hidden="true"></i> Presencial</span>
+        <span class="curso-oferta" role="listitem" title="Não disponível para este curso"><i class="fa-solid fa-house-laptop" aria-hidden="true"></i> Semipresencial <span class="visually-hidden">(não disponível)</span></span>
+        <span class="curso-oferta" role="listitem" title="Não disponível para este curso"><i class="fa-solid fa-laptop" aria-hidden="true"></i> EAD <span class="visually-hidden">(não disponível)</span></span>
+      </div>
+
+      <ul class="curso-fatos">
+        <li><i class="fa-solid fa-clock" aria-hidden="true"></i><span><strong>40 horas</strong>Carga horária</span></li>
+        <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span><strong>5 semanas</strong>Duração</span></li>
+        <li><i class="fa-solid fa-user-check" aria-hidden="true"></i><span><strong>A partir de 14 anos</strong>Requisito</span></li>
+        <li><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i><span><strong>Gratuito</strong>Investimento</span></li>
+      </ul>
+    </div>
+
+    <!-- A situação das inscrições, no lugar do botão "Inscreva-se". -->
+    <aside class="curso-situacao aberta" aria-label="Inscrições">
+      <p class="curso-situacao-selo"><span class="ponto" aria-hidden="true"></span> Inscrições abertas</p>
+      <p class="curso-situacao-prazo">Até <strong>19 de dezembro</strong> ou enquanto houver vagas</p>
+      <hr>
+      <p class="curso-situacao-como"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> A inscrição é feita na unidade, com documento de identidade e CPF.</p>
+      <ul class="curso-situacao-unidades">
+        <li><strong>Macapá</strong> — Rua Professor Tostes, 1294, Sta. Rita</li>
+        <li><strong>Santana</strong> — Av. B1, S/N, Vila Amazonas</li>
+      </ul>
+      <a class="btn btn-brand curso-situacao-botao" href="#">Ver unidades e horários</a>
+    </aside>
+  </div>
+</section>
+
+<!-- Atalhos para as seções, logo abaixo do cabeçalho do curso. -->
+<nav class="curso-secoes" aria-label="Seções do curso">
+  <div class="container-xl">
+    <a href="#sobre">Sobre o curso</a>
+    <a href="#area">Área de atuação</a>
+    <a href="#grade">Grade curricular</a>
+    <a href="#novidades">Fique por dentro</a>
+  </div>
+</nav>
+
+<!-- Índice da página: flutua na lateral direita, por cima do conteúdo,
+     e não ocupa lugar no fluxo — aparece depois do cabeçalho do curso e
+     marca a seção em que se está (curso.js). As seções abaixo reservam a
+     faixa da direita para ele, e ele some quando o rodapé chega. -->
+<nav class="curso-indice" aria-label="Nesta página">
+  <a href="#sobre"><span class="curso-indice-rotulo">Sobre o curso</span><span class="curso-indice-ponto" aria-hidden="true"></span></a>
+  <a href="#area"><span class="curso-indice-rotulo">Área de atuação</span><span class="curso-indice-ponto" aria-hidden="true"></span></a>
+  <a href="#grade"><span class="curso-indice-rotulo">Grade curricular</span><span class="curso-indice-ponto" aria-hidden="true"></span></a>
+  <a href="#novidades"><span class="curso-indice-rotulo">Fique por dentro</span><span class="curso-indice-ponto" aria-hidden="true"></span></a>
+</nav>
+
+<!-- ===================== SOBRE O CURSO ===================== -->
+<section class="section curso-secao" id="sobre">
+  <div class="container-xl">
+    <div class="section-heading"><h2>Sobre o curso</h2></div>
+    <p class="curso-lead">[Texto provisório — a área responsável vai reescrever.] O curso apresenta o computador a quem está começando: do ligar e desligar ao uso de internet, e-mail, editor de texto e planilhas, com aulas práticas no laboratório e foco nas tarefas do dia a dia do trabalho.</p>
+
+    <div class="curso-pilares">
+      <article class="curso-pilar">
+        <span class="curso-pilar-icone"><i class="fa-solid fa-computer-mouse" aria-hidden="true"></i></span>
+        <h3>Prática desde a primeira aula</h3>
+        <p>Cada aluno no seu computador, no laboratório da unidade. [Texto provisório.]</p>
+      </article>
+      <article class="curso-pilar">
+        <span class="curso-pilar-icone"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
+        <h3>Foco no trabalho</h3>
+        <p>Currículo, e-mail profissional e planilhas simples, como no dia a dia de uma empresa. [Texto provisório.]</p>
+      </article>
+      <article class="curso-pilar">
+        <span class="curso-pilar-icone"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
+        <h3>Certificado SENAI</h3>
+        <p>Ao concluir, o aluno recebe o certificado de Iniciação Profissional. [Texto provisório.]</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÁREA DE ATUAÇÃO ===================== -->
+<section class="section curso-secao curso-secao-suave" id="area">
+  <div class="container-xl curso-area">
+    <div>
+      <div class="section-heading"><h2>Área de atuação</h2></div>
+      <p class="curso-lead">[Texto provisório.] O que se aprende aqui é base para qualquer função que use o computador, e o primeiro degrau para os cursos de qualificação do SENAI.</p>
+      <ul class="curso-area-lista">
+        <li><i class="fa-solid fa-store" aria-hidden="true"></i> Comércio e atendimento</li>
+        <li><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Rotinas de escritório</li>
+        <li><i class="fa-solid fa-warehouse" aria-hidden="true"></i> Apoio à logística e estoque</li>
+        <li><i class="fa-solid fa-industry" aria-hidden="true"></i> Apoio administrativo na indústria</li>
+        <li><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> Continuidade: Operador de Computador, Assistente Administrativo</li>
+      </ul>
+    </div>
+    <figure class="curso-area-foto">
+      <img src="../../assets/img/placeholders/senai-tech-2.jpg" alt="" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== GRADE CURRICULAR =====================
+     Como nos planos de curso do SENAI: a grade é dividida em módulos (o
+     Básico e o Específico), e cada módulo reúne unidades curriculares (UC),
+     com a sua carga horária. Cada UC é um <details>: abre e fecha sem
+     JavaScript, pelo teclado também. -->
+<section class="section curso-secao" id="grade">
+  <div class="container-xl">
+    <div class="section-heading"><h2>Grade curricular</h2></div>
+    <p class="curso-lead">2 módulos · 6 unidades curriculares · 40 horas. [Módulos, unidades e cargas provisórios.]</p>
+    <div class="curso-grade">
+        <section class="grade-modulo" aria-label="Módulo Básico">
+          <header class="grade-modulo-cabeca">
+            <h3>Módulo Básico</h3>
+            <span class="grade-modulo-horas">12h</span>
+            <p>Base para o curso: o computador, o cuidado com ele e com quem o usa.</p>
+          </header>
+          <div class="grade-modulo-ucs">
+            <details class="modulo" open>
+              <summary>
+                <span class="modulo-num">UC 1</span>
+                <span class="modulo-nome">Fundamentos de informática</span>
+                <span class="modulo-horas">8h</span>
+                <i class="fa-solid fa-chevron-down modulo-seta" aria-hidden="true"></i>
+              </summary>
+              <ul>
+                <li>Partes do computador e periféricos</li>
+                <li>Ligar, desligar e cuidar do equipamento</li>
+                <li>Mouse e teclado: atalhos essenciais</li>
+              </ul>
+            </details>
+            <details class="modulo">
+              <summary>
+                <span class="modulo-num">UC 2</span>
+                <span class="modulo-nome">Orientação para o mundo do trabalho</span>
+                <span class="modulo-horas">4h</span>
+                <i class="fa-solid fa-chevron-down modulo-seta" aria-hidden="true"></i>
+              </summary>
+              <ul>
+                <li>Postura e ergonomia diante do computador</li>
+                <li>Ética e segurança da informação no trabalho</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+        <section class="grade-modulo" aria-label="Módulo Específico">
+          <header class="grade-modulo-cabeca">
+            <h3>Módulo Específico</h3>
+            <span class="grade-modulo-horas">28h</span>
+            <p>As ferramentas do dia a dia de quem trabalha com o computador.</p>
+          </header>
+          <div class="grade-modulo-ucs">
+            <details class="modulo">
+              <summary>
+                <span class="modulo-num">UC 3</span>
+                <span class="modulo-nome">Sistema operacional</span>
+                <span class="modulo-horas">6h</span>
+                <i class="fa-solid fa-chevron-down modulo-seta" aria-hidden="true"></i>
+              </summary>
+              <ul>
+                <li>Área de trabalho, janelas e menus</li>
+                <li>Pastas e arquivos: criar, copiar, mover e organizar</li>
+                <li>Pendrive e armazenamento em nuvem</li>
+              </ul>
+            </details>
+            <details class="modulo">
+              <summary>
+                <span class="modulo-num">UC 4</span>
+                <span class="modulo-nome">Internet e comunicação</span>
+                <span class="modulo-horas">6h</span>
+                <i class="fa-solid fa-chevron-down modulo-seta" aria-hidden="true"></i>
+              </summary>
+              <ul>
+                <li>Navegador e pesquisa na web</li>
+                <li>E-mail: enviar, responder e anexar arquivos</li>
+                <li>Golpes, senhas e privacidade</li>
+              </ul>
+            </details>
+            <details class="modulo">
+              <summary>
+                <span class="modulo-num">UC 5</span>
+                <span class="modulo-nome">Editor de texto</span>
+                <span class="modulo-horas">8h</span>
+                <i class="fa-solid fa-chevron-down modulo-seta" aria-hidden="true"></i>
+              </summary>
+              <ul>
+                <li>Digitar, formatar e revisar textos</li>
+                <li>Currículo e documentos do trabalho</li>
+                <li>Imprimir e salvar em PDF</li>
+              </ul>
+            </details>
+            <details class="modulo">
+              <summary>
+                <span class="modulo-num">UC 6</span>
+                <span class="modulo-nome">Planilhas e apresentações</span>
+                <span class="modulo-horas">8h</span>
+                <i class="fa-solid fa-chevron-down modulo-seta" aria-hidden="true"></i>
+              </summary>
+              <ul>
+                <li>Células, fórmulas básicas, tabelas e gráficos</li>
+                <li>Slides com texto e imagens</li>
+                <li>Projeto final: documento, planilha e apresentação</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FIQUE POR DENTRO =====================
+     O visitante deixa o e-mail para ser avisado quando abrir turma nova.
+     Ainda não há sistema por trás: o envio só mostra a confirmação
+     (curso.js). Quando houver, o action do formulário aponta para ele.
+========================================================== -->
+<section class="section curso-secao curso-secao-suave" id="novidades">
+  <div class="container-xl">
+    <div class="curso-aviso">
+      <div class="curso-aviso-texto">
+        <span class="curso-aviso-icone"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+        <h2>Fique por dentro</h2>
+        <p>Deixe seu e-mail e avisamos quando abrirem novas turmas de Informática Básica.</p>
+      </div>
+
+      <form class="curso-aviso-form" action="#" method="post" novalidate>
+        <input type="hidden" name="curso" value="iniciacao-informatica-basica">
+        <label for="avisoEmail">Seu e-mail</label>
+        <div class="curso-aviso-campo">
+          <input id="avisoEmail" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.com" required>
+          <button class="btn btn-brand" type="submit">Quero ser avisado</button>
+        </div>
+
+        <fieldset class="curso-aviso-unidades">
+          <legend>Unidade de preferência (opcional)</legend>
+          <label><input type="checkbox" name="unidade" value="macapa"> Macapá</label>
+          <label><input type="checkbox" name="unidade" value="santana"> Santana</label>
+        </fieldset>
+
+        <label class="curso-aviso-lgpd">
+          <input type="checkbox" name="consentimento" required>
+          <span>Concordo em receber e-mails do SENAI Amapá sobre este curso, conforme a <a href="#">Política de Privacidade</a>. Posso cancelar quando quiser.</span>
+        </label>
+
+        <p class="curso-aviso-retorno" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <!--<div class="container-xl footer-links">
+    <div class="row g-4">
+      <div class="col-6 col-md-4 footer-col">
+        <h5>Cursos</h5>
+        <ul>
+          <li><a href="../../para-voce/cursos/index.html">Cursos disponíveis</a></li>
+          <li><a href="../../para-voce/formacao-profissional/index.html">Formação Profissional</a></li>
+          <li><a href="../../para-voce/modalidades-e-suporte/index.html">Modalidades e Suporte</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4 footer-col">
+        <h5>Institucional</h5>
+        <ul>
+          <li><a href="../../conceito2/index.html#voce/institucional" data-nav="institucional">Quem somos</a></li>
+          <li><a href="../../conceito2/index.html#voce/programas" data-nav="programas">Programas</a></li>
+          <li><a href="../../conceito2/index.html#voce/eventos" data-nav="eventos">Eventos</a></li>
+          <li><a href="../../conceito2/index.html#voce/informacoes" data-nav="informacoes">Unidades e contato</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4 footer-col">
+        <h5>Para empresas</h5>
+        <ul>
+          <li><a href="../../para-empresa/index.html">Serviços para a indústria</a></li>
+          <li><a href="../../para-empresa/educacao-corporativa/index.html">Educação Corporativa</a></li>
+          <li><a href="../../para-empresa/servicos-de-tecnologia-e-inovacao/index.html">Tecnologia e Inovação</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>-->
+
+  <div class="footer-units">
+    <div class="container-xl">
+      <div class="row g-4 justify-content-center text-center text-md-start">
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Macapá</h6>
+          <p>Centro de Formação Profissional<br>Rua Professor Tostes, 1294 - Sta. Rita<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Santana</h6>
+          <p>Centro de Formação Profissional<br>Av. B1, S/N - Vila Amazonas<br><i class="fa-solid fa-phone"></i> (96) 3084-8984</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Unidade Integrada</h6>
+          <p>Unidade Integrada SESI/SENAI - A Banda<br>Av. Ernestino Borges, 257 - Centro<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-xl">
+    <div class="footer-social">
+      <a href="https://www.facebook.com/SENAIamapa/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://twitter.com/senaiamapa" target="_blank" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://instagram.com/amapasenai" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" target="_blank" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+    <div class="footer-copy">
+      <p class="mb-1">Copyright 2026. Todos os Direitos Reservados. SENAI AMAPÁ.</p>
+      <a href="#">Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BARRA DE ABAS (CELULAR) ===================== -->
+<nav class="mobile-tabbar" aria-label="Navegação principal">
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/inicio">
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
+  </a>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/cursos">
+    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Cursos</span>
+  </a>
+  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="index.html" aria-current="true">
+    <span class="tab-cta-circle"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+    <span class="tab-cta-label">Cursos Disponíveis</span>
+  </a>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/programas">
+    <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span>
+  </a>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/eventos">
+    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span>
+  </a>
+</nav>
+
+<script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../../assets/js/main.js"></script>
+<script src="cursos.js"></script>
+<script src="curso.js"></script>
+
+</body></html>

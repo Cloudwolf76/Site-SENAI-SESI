@@ -2,35 +2,43 @@
 <html lang="pt-BR"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cursos — SENAI Amapá</title>
-<meta name="description" content="Encontre o curso certo para você: filtre por categoria, modalidade, cursos abertos ou gratuitos no catálogo do SENAI Amapá.">
+<title>Cursos Disponíveis — SENAI Amapá</title>
+<meta name="description" content="Encontre o curso certo para você: filtre por modalidade, área, oferta ou cursos com inscrições abertas no catálogo do SENAI Amapá.">
 <link rel="icon" href="../../assets/img/favicon.png">
 <link rel="stylesheet" href="../../assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../../assets/vendor/fontawesome/css/all.min.css">
+<!-- A identidade do conceito2: o style.css do site, o conceito.css da home
+     (topo, rodapé, barra de abas) e o cursos.css, só do catálogo. -->
 <link rel="stylesheet" href="../../assets/css/style.css">
-<link rel="stylesheet" href="../../assets/css/glass.css">
-<link rel="stylesheet" href="../../assets/css/nav-secoes.css">
-<link rel="stylesheet" href="../../assets/css/mobile.css">
+<link rel="stylesheet" href="../../conceito2/conceito.css">
+<link rel="stylesheet" href="cursos.css">
 </head>
-<body class="site-senai" data-nav-current="cursos">
+<body class="site-senai" data-publico="voce">
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
 <!-- ===================== TOPBAR ===================== -->
 <div class="topbar">
   <div class="container-xl">
+    <!-- O SESI é a outra casa da instituição, não uma seção desta: sai da
+         lista de links e vem para a esquerda do seletor de público. -->
+    <a class="sesi-link" href="../../conceito2-sesi/index.html">
+      <img src="../../assets/img/logos%20SESI/sesi_branco.png" alt="SESI Amapá">
+    </a>
+
+
     <div class="topbar-menu">
       <button class="topbar-toggler" type="button" aria-expanded="false" aria-controls="topbarInstitutional" aria-label="Abrir links institucionais">
         <i class="fa-solid fa-bars"></i>
       </button>
       <ul class="topbar-links institutional" id="topbarInstitutional">
-      <li><a href="../../sesi-home.html"><img class="sesi-icon-min" src="../../assets/img/sesi_branco.png" alt="SESI Amapá"></a></li>
-      <li><a href="#">LGPD</a></li>
-      <li><a href="#">Transparência</a></li>
-      <li><a href="#">Sustentabilidade</a></li>
-      <li><a href="#">Portal ESG</a></li>
-      <li><a href="#">Intranet</a></li>
+        <li><a href="#">LGPD</a></li>
+        <li><a href="#">Transparência</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Portal ESG</a></li>
+        <li><a href="#">Intranet</a></li>
       </ul>
     </div>
+
     <div class="accessibility-dropdown">
       <button class="accessibility-toggle" type="button" aria-expanded="false">
         <i class="fa-solid fa-universal-access"></i> Acessibilidade <i class="fa-solid fa-chevron-down" style="font-size:.6rem"></i>
@@ -46,35 +54,57 @@
   </div>
 </div>
 
-<!-- ===================== MAIN NAV ===================== -->
+<!-- ===================== NAVBAR — NÍVEL 1 =====================
+     4 menus | CTA do público. A marca subiu para o topbar, então esta barra
+     é só navegação. O menu ativo não abre painel: ele troca a faixa de
+     atalhos logo abaixo.
+========================================================== -->
 <header class="mainnav">
-  <div class="container-xl" id="mainNav">
-    <a class="mainnav-brand" href="../index.html">
-      <img src="../../assets/img/senai_branco.png" alt="SENAI Amapá">
-    </a>
-
+  <div class="container-xl">
     <div class="nav-backdrop"></div>
 
-    <!-- As mesmas abas da index. Aqui elas são links de verdade (esta página
-         é um documento próprio); a aba ativa vem de `data-nav-current` no
-         <body>. -->
-    <ul class="mainnav-menu is-tabs" id="mainMenu">
-      <li><a href="../index.html#inicio" data-nav="inicio">Início</a></li>
-      <li><a href="../index.html#institucional" data-nav="institucional">Institucional</a></li>
-      <li><a href="index.html" data-nav="cursos">Cursos</a></li>
-      <li><a href="../index.html#programas" data-nav="programas">Programas</a></li>
-      <li><a href="../index.html#eventos" data-nav="eventos">Eventos</a></li>
-      <li><a href="../index.html#informacoes" data-nav="informacoes">Informações</a></li>
-      <li class="mainnav-tab-indicator" aria-hidden="true"></li>
-    </ul>
-    <div class="cta-buttons">
-        <a class="btn-brand-alt" href="../../para-empresa/index.html">
-            Para empresas
-        </a>
-        <a class="btn-brand" href="index.html">
-            Cursos Disponíveis
-        </a>
+    <!-- A marca abre o navbar, em duas versões: a colorida sobre o cinza
+         claro de "Para você" e a negativa sobre o azul de "Para empresa".
+         Estava dentro do <ul>, onde um <a> não é filho válido — agora é
+         irmã dele. -->
+    <a class="marca" href="../../conceito2/index.html" aria-label="SENAI Amapá — Início">
+      <img class="marca-sobre-claro" src="../../assets/img/logos%20SENAI/senai_cor_ass.png" alt="">
+      <img class="marca-sobre-escuro" src="../../assets/img/logos%20SENAI/senai_branco_ass.png" alt="">
+    </a>
+
+    <!-- Público como toggle de duas posições, e não um botão que alterna:
+         com um botão só não dá para saber se o rótulo é onde se está ou
+         para onde se vai. Aqui as duas opções ficam à vista e o polegar
+         branco marca a atual. -->
+    <!-- No celular o toggle sai da barra e vira um dropdown no canto
+         direito: o botão, que só aparece lá, mostra o público atual e abre
+         o toggle como painel. -->
+    <div class="publico-menu">
+      <button class="publico-menu-toggle" type="button" aria-expanded="false" aria-controls="publicoToggle">
+        <span class="publico-menu-atual">Para você</span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="publico-toggle" id="publicoToggle" role="group" aria-label="Escolha o público">
+        <button class="publico-opcao" type="button" data-publico="voce" aria-pressed="true">
+          <i class="fa-solid fa-user" aria-hidden="true"></i><span>Para você</span>
+        </button>
+        <button class="publico-opcao" type="button" data-publico="empresa" aria-pressed="false">
+          <i class="fa-solid fa-building" aria-hidden="true"></i><span>Para empresa</span>
+        </button>
+      </div>
     </div>
+
+    <ul class="mainnav-menu" id="menuNivel1">
+      <li><a href="../../conceito2/index.html#voce/institucional">Institucional</a></li>
+      <li><a href="../../conceito2/index.html#voce/cursos" aria-current="true">Cursos</a></li>
+      <li><a href="../../conceito2/index.html#voce/programas">Programas</a></li>
+      <li><a href="../../conceito2/index.html#voce/eventos">Eventos</a></li>
+    </ul>
+
+    <div class="cta-buttons">
+      <a class="btn-brand" id="navCta" href="index.html" aria-current="page">Cursos Disponíveis</a>
+    </div>
+
     <div class="nav-search">
       <button class="nav-search-toggle" type="button" aria-expanded="false" aria-label="Buscar">
         <i class="fa-solid fa-magnifying-glass"></i>
@@ -97,7 +127,7 @@
       </div>
     </div>
 
-    <button class="mainnav-toggler" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Abrir menu">
+    <button class="mainnav-toggler" type="button" aria-expanded="false" aria-controls="menuNivel1" aria-label="Abrir menu">
       <i class="fa-solid fa-bars"></i>
     </button>
   </div>
@@ -107,33 +137,43 @@
 <section class="breadcrumb-bar">
   <div class="container-xl">
     <ul class="breadcrumb-modern">
-      <li><a href="../../index.html">Início</a></li>
-      <li><a href="../index.html#inicio">Para você</a></li>
-      <li class="current">Cursos</li>
+      <li><a href="../../conceito2/index.html">Início</a></li>
+      <li class="current">Cursos Disponíveis</li>
     </ul>
   </div>
 </section>
 
 <main id="main" class="page-surface">
 
-<section class="section pt-0">
+<!-- ===================== CATÁLOGO =====================
+     Os filtros à esquerda e os cursos em quantas colunas couberem na
+     largura da tela. Os filtros: no topo, "Inscrições abertas" e a
+     modalidade; ao lado, a área e a oferta. Os cards sem inscrições
+     abertas (sem "aberto" no data-facets) ficam cinza, como indisponíveis. Quem filtra é o assets/js/main.js, a partir dos
+     data-facet-group / data-facet dos botões e do data-facets de cada card.
+========================================================== -->
+<section class="section catalogo">
   <div class="container-xl">
-    <div class="section-heading">
-      <h2>Encontre o curso certo para você</h2>
-    </div>
-    <p style="max-width:760px;color:var(--color-body);font-size:1.05rem;">Filtre por modalidade, oferta ou o que for mais importante agora — sem precisar ler curso por curso.</p>
+    <header class="catalogo-cabeca">
+      <h1>Cursos Disponíveis</h1>
+      <p>Filtre por modalidade, área, oferta ou o que for mais importante agora — sem precisar ler curso por curso.</p>
+    </header>
 
+    <!-- Os filtros rápidos: a situação (só "Inscrições abertas", que liga e
+         desliga) e, depois do filete, a modalidade, uma por vez. -->
     <div class="courses-toolbar" role="group" aria-label="Filtros rápidos">
-      <button type="button" class="course-filter-chip is-active" data-facet-group="status" data-facet="all">Todos <span class="count"></span></button>
       <button type="button" class="course-filter-chip" data-facet-group="status" data-facet="aberto"><i class="fa-solid fa-lock-open"></i> Inscrições abertas <span class="count"></span></button>
-      <button type="button" class="course-filter-chip" data-facet-group="status" data-facet="gratuito"><i class="fa-solid fa-sack-dollar"></i> Gratuito <span class="count"></span></button>
-      <button type="button" class="course-filter-chip" data-facet-group="status" data-facet="pago"><i class="fa-solid fa-coins"></i> Pago <span class="count"></span></button>
+      <span class="courses-toolbar-filete" aria-hidden="true"></span>
+      <button type="button" class="course-filter-chip is-active" data-facet-group="modalidade" data-facet="all">Todos <span class="count"></span></button>
+      <button type="button" class="course-filter-chip" data-facet-group="modalidade" data-facet="iniciacao"><i class="fa-solid fa-seedling"></i> Iniciação <span class="count"></span></button>
+      <button type="button" class="course-filter-chip" data-facet-group="modalidade" data-facet="qualificacao"><i class="fa-solid fa-award"></i> Qualificação <span class="count"></span></button>
+      <button type="button" class="course-filter-chip" data-facet-group="modalidade" data-facet="aperfeicoamento"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento <span class="count"></span></button>
+      <button type="button" class="course-filter-chip" data-facet-group="modalidade" data-facet="tecnico"><i class="fa-solid fa-user-graduate"></i> Ensino Médio Técnico <span class="sesi-flag" title="Programa SESI + SENAI" aria-label="Programa SESI + SENAI"></span> <span class="count"></span></button>
+      <button type="button" class="course-filter-chip" data-facet-group="modalidade" data-facet="aprendizagem"><i class="fa-solid fa-industry"></i> Aprendizagem Industrial <span class="count"></span></button>
     </div>
 
-    <div class="row g-4">
-
-      <!-- Coluna esquerda: área + modalidade + oferta -->
-      <div class="col-lg-3">
+    <div class="catalogo-corpo">
+      <aside class="catalogo-filtros" aria-label="Filtros">
         <div class="course-area-dropdown" id="areaDropdown">
           <button type="button" class="course-area-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="areaMenu">
             <i class="fa-solid fa-layer-group"></i>
@@ -156,40 +196,25 @@
           </ul>
         </div>
 
-        <h6 class="text-uppercase fw-bold" style="font-size:.78rem;letter-spacing:.08em;color:var(--color-body);margin-bottom:.9rem;">Modalidade</h6>
-        <ul class="courses-categories">
-          <li><button type="button" data-facet-group="modalidade" data-facet="iniciacao"><i class="fa-solid fa-seedling"></i> Iniciação Profissional <span class="count"></span></button></li>
-          <li><button type="button" data-facet-group="modalidade" data-facet="qualificacao"><i class="fa-solid fa-award"></i> Qualificação Profissional <span class="count"></span></button></li>
-          <li><button type="button" data-facet-group="modalidade" data-facet="aperfeicoamento"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento Profissional <span class="count"></span></button></li>
-          <li><button type="button" data-facet-group="modalidade" data-facet="tecnico-padrao"><i class="fa-solid fa-user-graduate"></i> Técnico <span class="count"></span></button></li>
-          <li><button type="button" data-facet-group="modalidade" data-facet="tecnico">
-            <i class="fa-solid fa-user-graduate"></i> Ensino Médio Técnico
-            <span class="sesi-flag" title="Programa SESI + SENAI" aria-label="Programa SESI + SENAI"></span>
-            <span class="count"></span>
-          </button></li>
-          <li><button type="button" data-facet-group="modalidade" data-facet="aprendizagem"><i class="fa-solid fa-industry"></i> Aprendizagem Industrial <span class="count"></span></button></li>
-        </ul>
-
-        <h6 class="text-uppercase fw-bold" style="font-size:.78rem;letter-spacing:.08em;color:var(--color-body);margin:1.6rem 0 .9rem;">Oferta</h6>
+        <h2 class="catalogo-filtro-titulo">Oferta</h2>
         <ul class="courses-categories">
           <li><button type="button" data-facet-group="oferta" data-facet="presencial"><i class="fa-solid fa-building"></i> Presencial <span class="count"></span></button></li>
           <li><button type="button" data-facet-group="oferta" data-facet="semipresencial"><i class="fa-solid fa-house-laptop"></i> Semipresencial <span class="count"></span></button></li>
           <li><button type="button" data-facet-group="oferta" data-facet="ead"><i class="fa-solid fa-laptop"></i> EAD <span class="count"></span></button></li>
         </ul>
-      </div>
+      </aside>
 
-      <!-- Centro: grade de cursos -->
-      <div class="col-lg-6">
+      <div class="catalogo-resultados">
         <p class="courses-results"><span id="coursesCount">25</span> cursos encontrados</p>
 
         <div class="courses-grid" id="coursesGrid">
 
           <article class="course-card" data-facets="iniciacao presencial aberto gratuito ti-software">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
-            <h3>Informática Básica</h3>
+            <h3><a class="course-card-link" href="informatica-basica.html">Informática Básica</a></h3>
             <p>Introdução ao computador, internet e pacote office para o primeiro contato com o mundo do trabalho.</p>
             <div class="course-card-foot">
               <span class="course-status course-status-open"><i class="fa-solid fa-circle"></i> Inscrições abertas</span>
@@ -199,7 +224,7 @@
 
           <article class="course-card" data-facets="iniciacao semipresencial aberto gratuito eletrica">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
             </div>
             <h3>Elétrica Básica</h3>
@@ -212,7 +237,7 @@
 
           <article class="course-card" data-facets="qualificacao presencial aberto pago eletrica">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Eletricista Instalador Predial</h3>
@@ -224,7 +249,7 @@
 
           <article class="course-card" data-facets="qualificacao semipresencial aberto gratuito administracao">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
             </div>
             <h3>Assistente Administrativo</h3>
@@ -237,7 +262,7 @@
 
           <article class="course-card" data-facets="qualificacao presencial pago mecanica">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Solda MIG/MAG</h3>
@@ -249,7 +274,7 @@
 
           <article class="course-card" data-facets="qualificacao ead aberto gratuito ti-hardware">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-laptop"></i> EAD</span>
             </div>
             <h3>Manutenção de Computadores</h3>
@@ -262,7 +287,7 @@
 
           <article class="course-card" data-facets="aperfeicoamento ead aberto gratuito administracao">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-laptop"></i> EAD</span>
             </div>
             <h3>Excel Avançado</h3>
@@ -275,7 +300,7 @@
 
           <article class="course-card" data-facets="aperfeicoamento semipresencial aberto pago seguranca">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
             </div>
             <h3>Segurança do Trabalho (NRs)</h3>
@@ -335,7 +360,7 @@
 
           <article class="course-card" data-facets="iniciacao presencial aberto gratuito madeira-moveis">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Iniciação à Marcenaria</h3>
@@ -348,7 +373,7 @@
 
           <article class="course-card" data-facets="qualificacao presencial aberto pago alimentos">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Confeiteiro</h3>
@@ -360,7 +385,7 @@
 
           <article class="course-card" data-facets="qualificacao presencial aberto pago construcao-civil">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Pedreiro</h3>
@@ -372,7 +397,7 @@
 
           <article class="course-card" data-facets="qualificacao presencial aberto gratuito ti-software">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Operador de Computador</h3>
@@ -385,7 +410,7 @@
 
           <article class="course-card" data-facets="qualificacao semipresencial aberto pago logistica">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
             </div>
             <h3>Almoxarife</h3>
@@ -397,7 +422,7 @@
 
           <article class="course-card" data-facets="aperfeicoamento presencial aberto pago eletrica">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Instalação Elétrica Residencial</h3>
@@ -409,7 +434,7 @@
 
           <article class="course-card" data-facets="aperfeicoamento ead aberto pago eletrica">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-laptop"></i> EAD</span>
             </div>
             <h3>AutoCAD — Projetos Elétricos</h3>
@@ -421,7 +446,7 @@
 
           <article class="course-card" data-facets="aperfeicoamento ead aberto gratuito administracao">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-laptop"></i> EAD</span>
             </div>
             <h3>Gestão de Pessoas e Equipes</h3>
@@ -434,7 +459,7 @@
 
           <article class="course-card" data-facets="aperfeicoamento semipresencial aberto pago logistica">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
             </div>
             <h3>Logística de Petróleo e Gás Natural do Pré-Sal</h3>
@@ -497,8 +522,7 @@
         <p class="courses-empty" id="coursesEmpty">Nenhum curso encontrado para esse filtro. <button type="button" data-reset-filters>Ver todos os cursos</button></p>
       </div>
 
-      <!-- Coluna direita: destaques -->
-      <div class="col-lg-3">
+      <div class="catalogo-destaques">
         <a href="#" class="course-highlight-card">
           <div class="course-highlight-head">
             <span class="course-highlight-icon"><i class="fa-solid fa-file-signature"></i></span>
@@ -516,7 +540,6 @@
           <span class="course-highlight-link">Falar com a gente <i class="fa-solid fa-arrow-right"></i></span>
         </a>
       </div>
-
     </div>
   </div>
 </section>
@@ -525,23 +548,23 @@
 
 <!-- ===================== FOOTER ===================== -->
 <footer class="site-footer">
-  <div class="container-xl footer-links">
+  <!--<div class="container-xl footer-links">
     <div class="row g-4">
       <div class="col-6 col-md-4 footer-col">
         <h5>Cursos</h5>
         <ul>
-          <li><a href="../cursos/index.html">Cursos disponíveis</a></li>
-          <li><a href="../formacao-profissional/index.html">Formação Profissional</a></li>
-          <li><a href="../modalidades-e-suporte/index.html">Modalidades e Suporte</a></li>
+          <li><a href="../../para-voce/cursos/index.html">Cursos disponíveis</a></li>
+          <li><a href="../../para-voce/formacao-profissional/index.html">Formação Profissional</a></li>
+          <li><a href="../../para-voce/modalidades-e-suporte/index.html">Modalidades e Suporte</a></li>
         </ul>
       </div>
       <div class="col-6 col-md-4 footer-col">
         <h5>Institucional</h5>
         <ul>
-          <li><a href="../index.html#institucional">Quem somos</a></li>
-          <li><a href="../index.html#programas">Programas</a></li>
-          <li><a href="../index.html#eventos">Eventos</a></li>
-          <li><a href="../index.html#informacoes">Unidades e contato</a></li>
+          <li><a href="../../conceito2/index.html#voce/institucional" data-nav="institucional">Quem somos</a></li>
+          <li><a href="../../conceito2/index.html#voce/programas" data-nav="programas">Programas</a></li>
+          <li><a href="../../conceito2/index.html#voce/eventos" data-nav="eventos">Eventos</a></li>
+          <li><a href="../../conceito2/index.html#voce/informacoes" data-nav="informacoes">Unidades e contato</a></li>
         </ul>
       </div>
       <div class="col-6 col-md-4 footer-col">
@@ -553,7 +576,7 @@
         </ul>
       </div>
     </div>
-  </div>
+  </div>-->
 
   <div class="footer-units">
     <div class="container-xl">
@@ -588,29 +611,29 @@
   </div>
 </footer>
 
-<!-- ===================== BARRA DE ABAS (MOBILE) ===================== -->
+<!-- ===================== BARRA DE ABAS (CELULAR) =====================
+     As abas levam à home; o botão central é esta página. -->
 <nav class="mobile-tabbar" aria-label="Navegação principal">
-  <a class="mobile-tab is-active" href="index.html">
-    <i class="fa-solid fa-graduation-cap"></i><span>Cursos</span>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/inicio">
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
   </a>
-  <a class="mobile-tab" href="../index.html#programas">
-    <i class="fa-solid fa-medal"></i><span>Programas</span>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/cursos">
+    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Cursos</span>
   </a>
-  <a class="mobile-tab mobile-tab-home" href="../index.html#inicio">
-    <span class="tab-home-circle"><img src="../../assets/img/favicon.png" alt=""></span>
-    <span class="tab-home-label">Início</span>
+  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="index.html" aria-current="true">
+    <span class="tab-cta-circle"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+    <span class="tab-cta-label">Cursos Disponíveis</span>
   </a>
-  <a class="mobile-tab" href="../index.html#eventos">
-    <i class="fa-solid fa-calendar-days"></i><span>Eventos</span>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/programas">
+    <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span>
   </a>
-  <a class="mobile-tab" href="../index.html#informacoes">
-    <i class="fa-solid fa-circle-info"></i><span>Informações</span>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/eventos">
+    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span>
   </a>
 </nav>
 
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="../../assets/js/main.js"></script>
-<script src="../../assets/js/glass.js"></script>
-<script src="../../assets/js/nav-secoes.js"></script>
+<script src="cursos.js"></script>
 
 </body></html>

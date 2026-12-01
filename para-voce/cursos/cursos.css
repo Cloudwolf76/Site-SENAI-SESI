@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Cursos Disponíveis — o catálogo na identidade do conceito2
+   O topo, o rodapé e a barra de abas vêm do conceito2/conceito.css; os
+   componentes do catálogo (chips, área, cards) do assets/css/style.css.
+   Aqui só a disposição e o acabamento do catálogo.
+   ========================================================================== */
+
+/* O navbar gruda no topo da tela. O template o prende a 62px (a altura
+   do topbar antigo), e na home quem zera isso é o conceito.js, que não
+   roda aqui — sem isto ele descia 16px e cobria o breadcrumb. */
+.mainnav { top: 0; }
+
+/* Ponta a ponta com 5% de folga de cada lado, como as barras do topo, em
+   vez dos 1320px do .container-xl: numa tela larga cabem mais colunas. */
+.catalogo .container-xl,
+.breadcrumb-bar .container-xl {
+  width: 90%;
+  max-width: none;
+  padding-inline: 0;
+}
+.catalogo { padding-top: 1.5rem; }
+
+.catalogo-cabeca { margin-bottom: 1.25rem; }
+.catalogo-cabeca h1 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 800;
+}
+.catalogo-cabeca p { max-width: 760px; margin: 0; font-size: 1.02rem; }
+
+.catalogo-filtro-titulo {
+  margin: 1.6rem 0 0.9rem;
+  color: var(--color-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Os cursos em quantas colunas couberem: cada card tem no mínimo 310px —
+   a largura em que o par de pílulas mais longo, "Aprendizagem Industrial"
+   e "Presencial", cabe numa linha — e as colunas repartem o que sobra. No
+   celular isso dá uma coluna só. */
+.catalogo .courses-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+}
+
+/* O card do curso disponível é um bloco branco com o relevo do botão CTA,
+   na diagonal: a luz vem de cima à esquerda, então a espessura aparece
+   na direita e na base — uma faixa interna mais escura nesses dois lados
+   e uma sombra curta deslocada para lá —, e o canto oposto ganha um
+   brilho fino. */
+.catalogo .course-card {
+  border: 1px solid #e3e7ef;
+  border-radius: var(--radius-lg);
+  background-color: #fff;
+  box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+              inset 1px 1px 0 #fff,
+              2px 3px 6px rgba(13, 44, 102, 0.07);
+}
+/* Ao passar o mouse o bloco sobe na mesma diagonal: anda para cima e
+   para a esquerda, na direção da luz, e a sombra se alonga para a
+   direita e para baixo, como de uma peça que se descolou da mesa. */
+.catalogo .course-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+              inset 1px 1px 0 #fff,
+              6px 8px 16px rgba(13, 44, 102, 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalogo .course-card:hover { transform: none; }
+}
+
+/* Indisponível — sem inscrições abertas, o que inclui os que dependem de
+   edital —: o cinza chapado, sem relevo, e o texto um pouco apagado. */
+.catalogo .course-card:not([data-facets~="aberto"]) {
+  background-color: var(--color-bg-soft);
+  box-shadow: none;
+}
+/* O indisponível também sobe na diagonal, mas sem sombra: continua chapado. */
+.catalogo .course-card:not([data-facets~="aberto"]):hover { box-shadow: none; }
+.catalogo .course-card:not([data-facets~="aberto"]) h3,
+.catalogo .course-card:not([data-facets~="aberto"]) p { opacity: 0.75; }
+
+/* O filete entre "Inscrições abertas" e as modalidades. */
+.courses-toolbar-filete {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 1px;
+  height: 1.6rem;
+  margin-inline: 0.2rem;
+  background-color: var(--color-border);
+}
+
+.catalogo-destaques { display: grid; gap: 1rem; margin-top: 2rem; }
+.catalogo-destaques .course-highlight-card { margin: 0; }
+
+/* Desktop: os filtros e os destaques numa coluna estreita à esquerda, e os
+   cursos no resto da largura. No celular os três vêm em fila, nessa ordem:
+   filtros, cursos, destaques. */
+@media (min-width: 992px) {
+  .catalogo-corpo {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    grid-template-areas: "filtros resultados"
+                         "destaques resultados";
+    grid-template-rows: auto 1fr;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .catalogo-filtros { grid-area: filtros; }
+  .catalogo-resultados { grid-area: resultados; }
+  .catalogo-destaques { grid-area: destaques; }
+}
+@media (max-width: 991.98px) {
+  .catalogo-resultados { margin-top: 1.5rem; }
+}
+
+/* As pílulas do card numa linha só. A da oferta não tem fundo — é um
+   rótulo com ícone ao lado da pílula da modalidade —, então o recuo
+   lateral dela só gastaria largura; com ele quase
+   zerado e o card um pouco menos acolchoado, os pares de pílulas cabem
+   numa linha no card mais estreito (310px). */
+.catalogo .course-card { padding-inline: 1rem; }
+.catalogo .course-tag-modality { padding-inline: 0.15rem; background: transparent; }
+
+/* O nome do curso leva à página dele, e o card inteiro é clicável: o link
+   do título se estende por cima do card. */
+.catalogo .course-card { position: relative; }
+.course-card-link { color: inherit; text-decoration: none; }
+.course-card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.course-card-link:hover { color: var(--brand); }
+.course-card-link:focus-visible { outline: none; }
+.course-card-link:focus-visible::after { outline: 3px solid var(--brand); outline-offset: 2px; }

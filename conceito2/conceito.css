@@ -479,20 +479,25 @@ body[data-publico="empresa"] .breadcrumb-modern li + li::before { color: rgba(25
    no fim dela encaixa acima do rodapé, sem cobri-lo. A faixa em si não
    pega cliques — só o cartão —, para as laterais transparentes não
    bloquearem o conteúdo que passa por baixo. */
+/* A galeria e o WhatsApp lado a lado, os dois juntos nos mesmos 90% de
+   largura do resto da página. */
 .stories-bar {
   position: sticky;
   bottom: 0;
   z-index: 1020;
-  padding: 1rem 0 1rem;
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: 1rem 5%;
   pointer-events: none;
 }
 
 .stories-cartao {
   display: flex;
   align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
   gap: 1rem;
-  width: 90%;
-  margin-inline: auto;
   padding: 0.6rem 0.75rem 0.6rem 1.25rem;
   pointer-events: auto;
   /* O mesmo cartão do nível 2, translúcido: por baixo dele passa a página. */
@@ -633,14 +638,46 @@ body[data-publico="empresa"] .breadcrumb-modern li + li::before { color: rgba(25
 
 /* --- Recolhida: só a cabeça e o botão, encostados à direita ------------- */
 .stories-bar.recolhida .stories-cartao {
-  width: fit-content;
+  flex: 0 0 auto;
   margin-left: auto;
-  margin-right: 5%;
   padding-block: 0.5rem;
 }
 .stories-bar.recolhida .stories-trilho { display: none; }
 .stories-recolher i { transition: transform 0.2s ease; }
 .stories-bar.recolhida .stories-recolher i { transform: rotate(180deg); }
+
+/* --- WhatsApp ---------------------------------------------------------------
+   Um quadrado com o mesmo canto e a mesma sombra da galeria — as duas
+   peças flutuam juntas —, no verde do WhatsApp, que é o que o identifica
+   de relance. Centrado na altura dela; o tamanho é o da galeria
+   recolhida, para os dois ficarem do mesmo tamanho quando ela fecha. */
+.whatsapp-flutuante {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  align-self: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  pointer-events: auto;
+  border-radius: var(--radius-lg);
+  background-color: #25d366;
+  color: #fff;
+  font-size: 1.75rem;
+  box-shadow: 0 0.9rem 2.2rem var(--cartao-sombra),
+              0 0.15rem 0.45rem var(--cartao-sombra-perto);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.whatsapp-flutuante:hover {
+  background-color: #1ebe5a;
+  color: #fff;
+  transform: translateY(-2px);
+}
+.whatsapp-flutuante:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-flutuante { transition: none; }
+  .whatsapp-flutuante:hover { transform: none; }
+}
 
 /* --- Visualizador --------------------------------------------------------- */
 html.story-aberto { overflow: hidden; }
@@ -677,6 +714,17 @@ html.story-aberto { overflow: hidden; }
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08),
               0 0 60px rgba(var(--brand-rgb), 0.25);
   animation: story-entra 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* No desktop o quadro é 16:9, o formato das fotos dos eventos e da tela:
+   elas enchem o quadro em vez de virarem uma faixa no meio de um retrato.
+   A largura é a menor entre o que sobra ao lado das setas e o que cabe em
+   85% da altura da tela. */
+@media (min-width: 992px) {
+  .story-quadro {
+    width: min(calc(100vw - 10rem), calc(85vh * 16 / 9), 1400px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 }
 @keyframes story-entra {
   from { opacity: 0; transform: scale(0.94); }
@@ -813,35 +861,6 @@ html.story-aberto { overflow: hidden; }
   box-shadow: 0 0 16px rgba(var(--brand-rgb), 0.55);
 }
 
-/* --- Legenda dos destaques ---------------------------------------------
-   O destaque é um card do banner: a foto cobre o quadro, e o texto e o
-   botão do card vêm por cima, na base. Fica acima das zonas de toque, para
-   o botão receber o clique, e com mais tempo por foto — tem o que ler. */
-.story-legenda {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 3;
-  padding: 4rem 1.1rem 1.4rem;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78) 40%);
-  color: #fff;
-}
-.story-legenda[hidden] { display: none; }
-.story-legenda-titulo {
-  margin: 0.7rem 0 0.4rem;
-  color: #fff;
-  font-size: 1.3rem;
-  font-weight: 800;
-  line-height: 1.2;
-}
-.story-legenda-texto { margin: 0 0 1rem; font-size: 0.92rem; opacity: 0.9; }
-.story-legenda .btn { display: block; width: 100%; text-align: center; }
-
-.story-viewer.com-legenda .story-foto { object-fit: cover; }
-.story-viewer.com-legenda .story-contador { display: none; }
-.story-viewer.com-legenda .story-segmento.atual > span { animation-duration: 8s; }
-
 @media (prefers-reduced-motion: reduce) {
   .story-quadro { animation: none; }
   .story-anel { transition: none; }
@@ -861,7 +880,6 @@ html.story-aberto { overflow: hidden; }
   }
   .story-seta { display: none; }
   .story-topo { padding-top: calc(0.75rem + env(safe-area-inset-top, 0px)); }
-  .story-legenda { padding-bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ==========================================================================
@@ -896,17 +914,10 @@ html.story-aberto { overflow: hidden; }
 .folha-fundo,
 .nivel2-topo { display: none; }
 
-/* O mesmo para o que os posts da home têm a mais que os cards: os
-   destaques no lugar do banner, o cabeçalho com o perfil e os controles do
-   carrossel. No desktop os cards seguem como estão. */
-.destaques,
-.post-avatar,
-.post-categoria,
-.post-ler,
-.news-resumo,
-.carrossel-contador,
-.carrossel-pausa,
-.carrossel-pontos { display: none; }
+/* O mesmo para o que a home do celular tem a mais: a galeria em stories no
+   topo (no desktop é a barra presa à base) e as bolinhas do banner (no
+   desktop ele é o accordion). Os posts valem para as duas versões. */
+.galeria-inicio { display: none; }
 
 /* -----------------------------------------------------------------------
    Visões
@@ -914,6 +925,39 @@ html.story-aberto { overflow: hidden; }
    celular. No celular é o bloco do MOBILE que diz qual aparece.
    ----------------------------------------------------------------------- */
 .visao:not([data-visao="inicio"]) { display: none; }
+
+/* -----------------------------------------------------------------------
+   Troca de página
+   A página que sai some num fade curto; a que entra aparece — no celular a
+   tela inteira em fade, como num app, e no desktop os blocos sobem um a
+   um, em cascata. As classes são postas e tiradas pelo conceito.js.
+   ----------------------------------------------------------------------- */
+.visao.saindo {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+@keyframes visao-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes visao-sobe {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 991.98px) {
+  .visao.entrando { animation: visao-fade 0.24s ease both; }
+}
+@media (min-width: 992px) {
+  .visao.entrando > * { animation: visao-sobe 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .visao.entrando > :nth-child(2) { animation-delay: 0.06s; }
+  .visao.entrando > :nth-child(3) { animation-delay: 0.12s; }
+  .visao.entrando > :nth-child(n+4) { animation-delay: 0.18s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visao.saindo { transition: none; }
+  .visao.entrando,
+  .visao.entrando > * { animation: none; }
+}
 
 /* O CTA de cada público tem a sua tela; mostra-se a do público atual. */
 body[data-publico="voce"] [data-so-publico="empresa"],
@@ -931,6 +975,11 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
    template, pensado para a home larga, separaria demais. */
 .section.visao-secao { padding-block: 1rem; }
 .visao .service-group-heading { margin-bottom: 0.9rem; }
+/* Numa linha de cards, o mais alto (título em três linhas) dita a altura
+   dos vizinhos: a faixa do título estica até o fim do card, em vez de
+   deixar um vão branco embaixo dela. */
+.visao .service-card { display: flex; flex-direction: column; }
+.visao .service-card .service-title { flex: 1 1 auto; }
 
 /* As três formas de estudar, lado a lado, como os botões de um app. */
 .modalidades {
@@ -1425,68 +1474,441 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
 }
 
 /* =======================================================================
-   HOME DO CELULAR COMO PERFIL DO INSTAGRAM
-   O banner vira a fileira de destaques fixados, as notícias viram posts e
-   os grupos marcados com .post-carrossel viram posts em carrossel. Os
-   posts ficam na largura de um post de verdade e centrados, para no
-   tablet não virarem fotos de tela inteira.
+   POSTS
+   Nas duas versões as notícias e os grupos marcados com .post-carrossel
+   são posts do Instagram: um cartão branco-acinzentado de cantos
+   arredondados, que se destaca do fundo branco da página, com o avatar e
+   o título no cabeçalho, a foto e a legenda. O que o post tem a mais que o
+   card — avatar, categoria, "Ler notícia completa", contador, pausa,
+   setas e bolinhas — é posto pelo conceito.js.
+
+   Daqui vale para as duas versões; como os posts se arrumam — um por linha
+   no celular, lado a lado no desktop — vem logo abaixo e no bloco da home
+   do celular.
+   ======================================================================= */
+.post-avatar {
+  display: block;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg,
+              var(--brand),
+              color-mix(in srgb, var(--brand) 45%, #fff),
+              var(--brand-dark),
+              var(--brand));
+}
+.post-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background-color: #fff;
+  object-fit: contain;
+}
+
+/* O cartão do post: o cinza bem claro do tema e um filete, sem sombra —
+   quem separa o post do fundo é a cor, como o banner. */
+.secao-noticias .news-card,
+.post-carrossel {
+  overflow: hidden;
+  border: 1px solid #e5e9f1;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-soft);
+  box-shadow: none;
+}
+
+/* --- Notícias como posts -------------------------------------------------
+   O card vira uma grade, e o corpo dele some como caixa (display:
+   contents) para o título subir ao cabeçalho, no lugar do nome do perfil:
+   avatar e título em negrito, a categoria embaixo; depois a foto, a
+   legenda com o perfil e o resumo, e o "Ler notícia completa" à direita.
+   A linha da foto é a elástica: no desktop o post em destaque estica até
+   a altura dos quatro ao lado, e quem cresce é a foto.
+   ------------------------------------------------------------------------- */
+.secao-noticias .news-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto 1fr auto auto;
+  grid-template-areas: "avatar titulo"
+                       "avatar categoria"
+                       "foto foto"
+                       "legenda legenda"
+                       "ler ler";
+  align-items: center;
+  column-gap: 0.65rem;
+}
+.secao-noticias .news-card:hover { transform: none; box-shadow: none; }
+.secao-noticias .news-card .news-body { display: contents; }
+
+.secao-noticias .news-card .post-avatar {
+  grid-area: avatar;
+  margin: 0.75rem 0 0.75rem 0.85rem;
+}
+.secao-noticias .news-card h3,
+.secao-noticias .news-card h4 {
+  grid-area: titulo;
+  align-self: end;
+  margin: 0;
+  padding: 0.75rem 0.85rem 0 0;
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.post-categoria {
+  display: block;
+  grid-area: categoria;
+  align-self: start;
+  padding: 0.1rem 0.85rem 0.75rem 0;
+  color: var(--color-body);
+  font-size: 0.72rem;
+}
+
+.secao-noticias .news-card .news-img,
+.secao-noticias .news-featured .news-img {
+  grid-area: foto;
+  align-self: stretch;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+/* A categoria subiu para o cabeçalho do post. */
+.secao-noticias .news-badge { display: none; }
+
+/* A legenda: a data da notícia em negrito, no lugar do perfil, e o resumo
+   logo depois, cortado em duas linhas como as legendas longas do feed. */
+.news-resumo {
+  display: -webkit-box;
+  grid-area: legenda;
+  margin: 0;
+  padding: 0.7rem 0.85rem 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.news-resumo time {
+  margin-right: 0.35rem;
+  font-weight: 800;
+}
+
+.post-ler {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  grid-area: ler;
+  padding: 0.45rem 0.85rem 0.9rem;
+  color: var(--brand);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.post-ler i { font-size: 0.7rem; transition: transform 0.15s ease; }
+.secao-noticias .news-card:hover .post-ler i { transform: translateX(3px); }
+
+/* --- Grupos em carrossel -------------------------------------------------
+   Avatar, o nome do grupo em negrito — uma linha só, como o título das
+   notícias — e o "Ver todos" no lugar do "Seguir".
+   ------------------------------------------------------------------------- */
+.post-carrossel .service-group-heading {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "avatar titulo link";
+  align-items: center;
+  column-gap: 0.65rem;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+}
+.post-carrossel .service-group-heading .dot { display: none; }
+.post-carrossel .post-avatar { grid-area: avatar; }
+.page-surface .post-carrossel .service-group-heading h3 {
+  grid-area: titulo;
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.post-carrossel .service-group-link {
+  grid-area: link;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.carrossel-quadro { position: relative; }
+.post-carrossel .carrossel-trilho {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  margin: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.post-carrossel .carrossel-trilho::-webkit-scrollbar { display: none; }
+.post-carrossel .carrossel-trilho > [class*="col-"] {
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin-top: 0;
+  padding: 0;
+  scroll-snap-align: start;
+}
+.post-carrossel .service-card {
+  position: relative;
+  border-radius: 0;
+  box-shadow: none;
+}
+.post-carrossel .service-card:hover { transform: none; box-shadow: none; }
+.post-carrossel .service-card .service-img { aspect-ratio: 1 / 1; }
+/* O nome do serviço vira a etiqueta sobre a foto. */
+.post-carrossel .service-card .service-title {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  max-width: calc(100% - 4.5rem);
+  padding: 0.45rem 0.85rem;
+  border-radius: 50rem;
+  font-size: 0.82rem;
+}
+
+/* Com descrição (.service-desc), o slide ganha legenda embaixo da foto.
+   A etiqueta do nome continua sobre a foto: foto e nome dividem a mesma
+   célula da grade, em vez de a etiqueta se apoiar no fundo do card, que
+   agora é o fim da legenda. */
+.post-carrossel .service-card:has(.service-desc) {
+  display: grid;
+  grid-template-areas: "foto" "legenda";
+  align-content: start;
+  background: transparent;
+}
+.post-carrossel .service-card:has(.service-desc) .service-img { grid-area: foto; }
+.post-carrossel .service-card:has(.service-desc) .service-title {
+  position: static;
+  grid-area: foto;
+  align-self: end;
+  justify-self: start;
+  margin: 0 0 0.75rem 0.75rem;
+}
+.service-desc {
+  grid-area: legenda;
+  margin: 0;
+  padding: 0.7rem 0.85rem 0;
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+/* A pausa fica no canto da foto, e não no da legenda: a foto é quadrada,
+   então a altura dela é a largura do quadro (100cqw). */
+.carrossel-quadro { container-type: inline-size; }
+.carrossel-quadro:has(.service-desc) .carrossel-pausa {
+  bottom: auto;
+  top: calc(100cqw - 34px - 0.75rem);
+}
+
+/* O contador "1/4" e a pausa, sobre a foto, como no Instagram. */
+.carrossel-contador {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 50rem;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+.carrossel-pausa,
+.carrossel-seta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+}
+.carrossel-pausa {
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 34px;
+  height: 34px;
+  background-color: rgba(0, 0, 0, 0.6);
+  font-size: 0.75rem;
+}
+.carrossel-pausa:focus-visible,
+.carrossel-seta:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* As setas são do desktop, onde não há dedo para arrastar — no celular,
+   como no Instagram, não aparecem. Brancas, no meio da altura da foto,
+   e só com o mouse sobre ela ou com o foco do teclado. */
+.carrossel-seta {
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.carrossel-seta.anterior { left: 0.75rem; }
+.carrossel-seta.proximo { right: 0.75rem; }
+.carrossel-quadro:hover .carrossel-seta,
+.carrossel-seta:focus-visible { opacity: 1; }
+
+.carrossel-pontos {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  padding: 0.65rem 0 0.8rem;
+}
+.carrossel-pontos span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #c7ccd6;
+  transition: background-color 0.2s ease;
+}
+.carrossel-pontos span.ativo { background-color: var(--brand); }
+
+/* --- Desktop: os posts lado a lado ---------------------------------------
+   As notícias mantêm o arranjo de sempre — a principal à esquerda e quatro
+   em dois por dois à direita —, agora como posts: a principal estica até a
+   altura das quatro, e a foto dela ocupa o que sobrar. Os três carrosséis
+   ficam lado a lado, um post por coluna, como um perfil.
+   ------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+  /* As bolinhas do banner: no desktop ele é o accordion. */
+  .hero-pontos { display: none; }
+
+  .secao-noticias .news-card { height: 100%; }
+  .secao-noticias .news-card:hover { box-shadow: var(--shadow-soft); }
+  .secao-noticias .news-card .news-img { aspect-ratio: 4 / 3; }
+  .secao-noticias .news-featured .news-img {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  .secao-noticias .news-featured .news-img img { position: absolute; inset: 0; }
+  .secao-noticias .news-featured h3 { font-size: 1.05rem; }
+
+  /* Os três posts da linha com a mesma altura, a do mais alto: cada um
+     cresce até a da sua descrição mais longa, e alinhados pelo topo eles
+     terminavam em alturas diferentes. O post é uma coluna em que o quadro
+     estica e as bolinhas ficam no rodapé. */
+  .secao-carrosseis .container-xl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  .secao-carrosseis .post-carrossel {
+    display: flex;
+    flex-direction: column;
+  }
+  .secao-carrosseis .carrossel-quadro {
+    display: flex;
+    flex: 1 1 auto;
+  }
+  .secao-carrosseis .carrossel-trilho { flex: 1 1 auto; }
+  .secao-carrosseis .service-group + .service-group { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-ler i,
+  .carrossel-seta { transition: none; }
+}
+
+/* =======================================================================
+   HOME DO CELULAR COMO UM APP
+   A galeria de eventos em stories abre a home, o banner vira uma fileira
+   de cards que se passam com o dedo, as notícias viram posts e os grupos
+   marcados com .post-carrossel viram posts em carrossel, um por linha.
    ======================================================================= */
 @media (max-width: 991.98px) {
-  /* --- Destaques -------------------------------------------------------- */
-  .hero-gallery { display: none; }
-  .destaques { display: block; padding-top: 0.75rem; }
-  .destaques-lista { padding: 0.35rem 0.25rem 0.25rem; }
-  /* O destaque de perfil tem o anel neutro, e não o colorido de "novo". */
-  .story.destaque .story-anel,
-  .story.destaque:hover .story-anel {
-    background: color-mix(in srgb, var(--corpo-titulo) 22%, transparent);
-    box-shadow: none;
-  }
+  /* --- Galeria em stories ----------------------------------------------- */
+  .galeria-inicio { display: block; padding-top: 0.75rem; }
+  .galeria-inicio .stories-lista { padding: 0.35rem 0.25rem 0.25rem; }
 
-  /* --- Cabeçalho de post ------------------------------------------------ */
-  .post-avatar {
-    display: block;
-    flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
-    padding: 2px;
-    border-radius: 50%;
-    background: conic-gradient(from 210deg,
-                var(--brand),
-                color-mix(in srgb, var(--brand) 45%, #fff),
-                var(--brand-dark),
-                var(--brand));
-  }
-  .post-avatar img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 4px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background-color: #fff;
-    object-fit: contain;
-  }
-
-  /* --- Notícias como posts ---------------------------------------------
-     Um post de verdade: de ponta a ponta da tela, sem cartão, cantos nem
-     sombra — os posts se separam por um filete, como no feed. No tablet
-     ficam na largura de um post e centrados.
-
-     O card vira uma grade, e o corpo dele some como caixa (display:
-     contents) para o título subir ao cabeçalho, no lugar do nome do perfil:
-     avatar e título em negrito, a categoria embaixo; depois a foto, a
-     legenda com o perfil e o resumo, e o "Ler notícia completa" à direita.
-     ----------------------------------------------------------------------- */
-  .secao-noticias .container-xl {
-    width: 100%;
-    max-width: 100%;
+  /* --- Banner ------------------------------------------------------------
+     Os cards do accordion lado a lado, cada um com a largura da tela menos
+     uma margem estreita, cantos arredondados e o conteúdo sempre à vista:
+     aqui o card inteiro é o slide, e não há o que expandir. Sem a
+     inclinação do desktop, que cortaria as pontas. O arrasto encaixa um
+     card por vez; as bolinhas embaixo dizem em qual se está. */
+  .hero-gallery { padding-top: 0.5rem; }
+  .hero-gallery #card-accordion {
+    width: calc(100% - 1.5rem);
+    max-width: none;
+    min-width: 0;
     padding-inline: 0;
   }
-  .secao-noticias .section-heading { width: 90%; margin-inline: auto; }
+  .hero-accordion {
+    flex-direction: row;
+    gap: 0.5rem;
+    height: auto;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .hero-accordion::-webkit-scrollbar { display: none; }
+  .accordion-card,
+  .accordion-card.active {
+    flex: 0 0 100%;
+    min-height: 340px;
+    border-radius: var(--radius-lg);
+    cursor: default;
+    transform: none;
+    transition: none;
+    scroll-snap-align: center;
+  }
+  .accordion-card img { transform: none; }
+  .accordion-vertical-label { display: none; }
+  .accordion-content,
+  .accordion-card.active .accordion-content {
+    max-width: none;
+    padding: 1.4rem 1.25rem;
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+  }
+  .accordion-content > *,
+  .accordion-content .btn-brand:hover,
+  .accordion-content .btn-brand:focus { transform: none; }
+  .hero-pontos { display: flex; padding-bottom: 0.25rem; }
+
+  /* --- Posts, um por linha --------------------------------------------
+     Como o banner: a largura da tela menos uma margem estreita, um embaixo
+     do outro, separados pelo mesmo vão. No tablet ficam na largura de um
+     post de verdade e centrados, para não virarem fotos de tela inteira.
+     O visual do post é o do bloco POSTS, comum às duas versões. */
+  .secao-noticias .container-xl,
+  .secao-carrosseis .container-xl {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0.75rem;
+  }
+  .secao-noticias .section-heading {
+    width: 100%;
+    max-width: 470px;
+    margin-inline: auto;
+    padding-inline: 0.25rem;
+  }
   .secao-noticias .row {
     --bs-gutter-x: 0;
-    --bs-gutter-y: 0;
+    --bs-gutter-y: 0.75rem;
     margin-inline: 0;
   }
   .secao-noticias .row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
@@ -1496,209 +1918,10 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
     max-width: 470px;
     margin-inline: auto;
   }
-  .secao-noticias .news-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-areas: "avatar titulo"
-                         "avatar categoria"
-                         "foto foto"
-                         "legenda legenda"
-                         "ler ler";
-    align-items: center;
-    column-gap: 0.65rem;
-    border-radius: 0;
-    border-bottom: 1px solid var(--trilha);
-    box-shadow: none;
-  }
-  .secao-noticias .news-card:hover { transform: none; box-shadow: none; }
-  .secao-noticias .news-card .news-body { display: contents; }
+  .secao-carrosseis .service-group + .service-group { margin-top: 0.75rem; }
 
-  .secao-noticias .news-card .post-avatar {
-    grid-area: avatar;
-    margin: 0.75rem 0 0.75rem 0.85rem;
-  }
-  .secao-noticias .news-card h3,
-  .secao-noticias .news-card h4 {
-    grid-area: titulo;
-    align-self: end;
-    margin: 0;
-    padding: 0.75rem 0.85rem 0 0;
-    color: var(--color-ink);
-    font-size: 0.9rem;
-    font-weight: 800;
-    line-height: 1.3;
-  }
-  .post-categoria {
-    display: block;
-    grid-area: categoria;
-    align-self: start;
-    padding: 0.1rem 0.85rem 0.75rem 0;
-    color: var(--color-body);
-    font-size: 0.72rem;
-  }
-
-  .secao-noticias .news-card .news-img,
-  .secao-noticias .news-featured .news-img {
-    grid-area: foto;
-    aspect-ratio: 1 / 1;
-    border-radius: 0;
-  }
-  /* A categoria subiu para o cabeçalho do post. */
-  .secao-noticias .news-badge { display: none; }
-
-  /* A legenda: o perfil em negrito e o resumo logo depois, cortado em duas
-     linhas como as legendas longas do feed. */
-  .news-resumo {
-    display: -webkit-box;
-    grid-area: legenda;
-    margin: 0;
-    padding: 0.7rem 0.85rem 0;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    color: var(--color-ink);
-    font-size: 0.85rem;
-    line-height: 1.45;
-  }
-  .news-resumo::before {
-    content: "amapasenai";
-    margin-right: 0.35rem;
-    font-weight: 800;
-  }
-
-  .post-ler {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.35rem;
-    grid-area: ler;
-    padding: 0.45rem 0.85rem 0.9rem;
-    color: var(--brand);
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-  .post-ler i { font-size: 0.7rem; }
-
-  /* --- Grupos em carrossel --------------------------------------------- */
-  .post-carrossel {
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    background-color: #fff;
-    box-shadow: var(--shadow-soft);
-  }
-  .service-group.post-carrossel + .service-group { margin-top: 1.75rem; }
-
-  /* Avatar, o nome do grupo em negrito — uma linha só, como o título das
-     notícias — e o "Ver todos" no lugar do "Seguir". */
-  .post-carrossel .service-group-heading {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: "avatar titulo link";
-    align-items: center;
-    column-gap: 0.65rem;
-    margin: 0;
-    padding: 0.75rem 0.85rem;
-  }
-  .post-carrossel .service-group-heading .dot { display: none; }
-  .post-carrossel .post-avatar { grid-area: avatar; }
-  .page-surface .post-carrossel .service-group-heading h3 {
-    grid-area: titulo;
-    margin: 0;
-    color: var(--color-ink);
-    font-size: 0.9rem;
-    font-weight: 800;
-    line-height: 1.3;
-  }
-  .post-carrossel .service-group-link {
-    grid-area: link;
-    margin: 0;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .carrossel-quadro { position: relative; }
-  .post-carrossel .carrossel-trilho {
-    --bs-gutter-x: 0;
-    --bs-gutter-y: 0;
-    display: flex;
-    flex-wrap: nowrap;
-    margin: 0;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .post-carrossel .carrossel-trilho::-webkit-scrollbar { display: none; }
-  .post-carrossel .carrossel-trilho > [class*="col-"] {
-    flex: 0 0 100%;
-    max-width: 100%;
-    padding: 0;
-    scroll-snap-align: start;
-  }
-  .post-carrossel .service-card {
-    position: relative;
-    border-radius: 0;
-    box-shadow: none;
-  }
-  .post-carrossel .service-card:hover { transform: none; box-shadow: none; }
-  .post-carrossel .service-card .service-img { aspect-ratio: 1 / 1; }
-  /* O nome do serviço vira a etiqueta sobre a foto. */
-  .post-carrossel .service-card .service-title {
-    position: absolute;
-    left: 0.75rem;
-    bottom: 0.75rem;
-    max-width: calc(100% - 4.5rem);
-    padding: 0.45rem 0.85rem;
-    border-radius: 50rem;
-    font-size: 0.82rem;
-  }
-
-  /* O contador "1/4" e a pausa, sobre a foto, como no Instagram. */
-  .carrossel-contador {
-    display: block;
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 50rem;
-    background-color: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 700;
-    pointer-events: none;
-  }
-  .carrossel-pausa {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    width: 34px;
-    height: 34px;
-    border: 0;
-    border-radius: 50%;
-    background-color: rgba(0, 0, 0, 0.6);
-    color: #fff;
-    font-size: 0.75rem;
-  }
-  .carrossel-pausa:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
-  .carrossel-pontos {
-    display: flex;
-    justify-content: center;
-    gap: 5px;
-    padding: 0.65rem 0 0.8rem;
-  }
-  .carrossel-pontos span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: #c7ccd6;
-    transition: background-color 0.2s ease;
-  }
-  .carrossel-pontos span.ativo { background-color: var(--brand); }
+  /* O dedo arrasta; as setas são do desktop. */
+  .carrossel-seta { display: none; }
 }
 
 /* -----------------------------------------------------------------------

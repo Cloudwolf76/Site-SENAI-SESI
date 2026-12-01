@@ -282,22 +282,59 @@
     if (botaoOpcoes) botaoOpcoes.setAttribute("aria-label", "Opções de " + rotuloVisao(visao));
   }
 
+  /* A troca de página não é seca: a página atual some em fade e a nova
+     entra — no celular, a tela inteira em fade, como num app; no desktop,
+     os blocos dela sobem um a um. O desenho do movimento é do CSS
+     (.saindo e .entrando); aqui só a ordem e o tempo. Na carga da página,
+     e para quem pediu menos movimento, a troca é direta. */
+  var SAIDA_MS = 160;
+  var ENTRADA_MS = 700;
+  var pronto = false;
+  var timerSaida = null;
+  var timerEntrada = null;
+
   function mostrarVisao(id) {
     if (!MENU_DA_VISAO[id]) id = "inicio";
     var trocou = id !== visao;
     if (trocou) rolagem[visao] = window.scrollY;
+    var anterior = visao;
     visao = id;
 
     document.body.setAttribute("data-visao", id);
-    Array.prototype.forEach.call(visoes, function (v) {
-      v.classList.toggle("ativa", v.getAttribute("data-visao") === id);
-    });
     marcar(abasVisao, id, "data-visao");
     rotularBotaoOpcoes();
 
     // Cada aba volta ao ponto em que foi deixada; a primeira visita começa
     // no topo. No desktop a página é uma só e a rolagem não é da visão.
-    if (trocou && celular.matches) window.scrollTo(0, rolagem[id] || 0);
+    function rolar() {
+      if (celular.matches) window.scrollTo({ top: rolagem[id] || 0, behavior: "instant" });
+    }
+    // Só no celular: no desktop a página é sempre a de Início, e animar a
+    // troca a faria piscar.
+    var animar = celular.matches;
+
+    function trocar() {
+      Array.prototype.forEach.call(visoes, function (v) {
+        var e = v.getAttribute("data-visao") === id;
+        v.classList.toggle("ativa", e);
+        v.classList.remove("saindo");
+        v.classList.toggle("entrando", e && trocou && animar && pronto);
+      });
+      if (trocou) rolar();
+      clearTimeout(timerEntrada);
+      timerEntrada = setTimeout(function () {
+        Array.prototype.forEach.call(visoes, function (v) { v.classList.remove("entrando"); });
+      }, ENTRADA_MS);
+    }
+
+    clearTimeout(timerSaida);
+    var velha = document.querySelector('.visao.ativa[data-visao="' + anterior + '"]');
+    if (trocou && animar && pronto && velha && !menosMovimento.matches) {
+      velha.classList.add("saindo");
+      timerSaida = setTimeout(trocar, SAIDA_MS);
+    } else {
+      trocar();
+    }
   }
 
   function irPara(idVisao, idMenu, idAtalho, gravarHash) {
@@ -415,11 +452,11 @@
   window.addEventListener("resize", encaixarBarras);
 
   /* --------------------------------------------------------------------
-     Posts (celular)
-     Na home do celular as notícias e os grupos de serviço viram posts do
-     Instagram. O que o post tem a mais que o card — o avatar e o nome do
-     perfil, os pontos e o contador do carrossel — é posto aqui, e o CSS só
-     o mostra no celular: no desktop os cards continuam os mesmos.
+     Posts
+     Na home as notícias e os grupos de serviço viram posts do Instagram,
+     no celular e no desktop. O que o post tem a mais que o card — o
+     avatar, a categoria, os pontos, o contador e as setas do carrossel —
+     é posto aqui; o visual e a disposição são do CSS.
      -------------------------------------------------------------------- */
   var AVATAR = "../assets/img/logos%20SENAI/senai_cor.png";
 
@@ -457,13 +494,45 @@
   });
 
   /* --------------------------------------------------------------------
+     Banner (celular)
+     No celular os cards do accordion ficam lado a lado e se passam com o
+     dedo (CSS). Aqui só as bolinhas embaixo, que dizem em qual se está.
+     O CSS as esconde no desktop, onde o accordion segue como sempre.
+     -------------------------------------------------------------------- */
+  var banner = document.querySelector(".hero-accordion");
+  var cardsBanner = banner ? banner.querySelectorAll(".accordion-card") : [];
+
+  if (cardsBanner.length > 1) {
+    var pontosBanner = document.createElement("div");
+    pontosBanner.className = "carrossel-pontos hero-pontos";
+    pontosBanner.setAttribute("aria-hidden", "true");
+    Array.prototype.forEach.call(cardsBanner, function () {
+      pontosBanner.appendChild(document.createElement("span"));
+    });
+    banner.parentNode.insertBefore(pontosBanner, banner.nextSibling);
+
+    var marcarBanner = function () {
+      // O passo é a distância entre dois cards, que inclui o vão entre eles.
+      var passo = cardsBanner[1].offsetLeft - cardsBanner[0].offsetLeft || 1;
+      var n = Math.max(0, Math.min(cardsBanner.length - 1, Math.round(banner.scrollLeft / passo)));
+      Array.prototype.forEach.call(pontosBanner.children, function (p, j) {
+        p.classList.toggle("ativo", j === n);
+      });
+    };
+    banner.addEventListener("scroll", marcarBanner, { passive: true });
+    window.addEventListener("resize", marcarBanner);
+    marcarBanner();
+  }
+
+  /* --------------------------------------------------------------------
      Posts em carrossel
      Cada grupo .post-carrossel vira um post de várias fotos que passa
-     sozinho a cada 3 segundos e se arrasta com o dedo. A passagem para
-     enquanto o dedo ou o foco do teclado estão nele, quando sai da tela e
-     com a aba em segundo plano; quem pediu menos movimento recebe o
-     carrossel parado. O botão no canto pausa e retoma — conteúdo que se
-     move sozinho precisa de um jeito de parar.
+     sozinho a cada 3 segundos e se arrasta com o dedo; no desktop há as
+     setas. A passagem para enquanto o dedo, o mouse ou o foco do teclado
+     estão nele, quando sai da tela e com a aba em segundo plano; quem
+     pediu menos movimento recebe o carrossel parado. O botão no canto
+     pausa e retoma — conteúdo que se move sozinho precisa de um jeito de
+     parar.
      -------------------------------------------------------------------- */
   var INTERVALO_CARROSSEL = 3000;
 
@@ -500,6 +569,26 @@
     pausa.appendChild(document.createElement("i"));
     quadro.appendChild(pausa);
 
+    // As setas do desktop (o CSS as esconde no celular). Do último a seta
+    // volta ao primeiro, como a passagem sozinha.
+    function criarSeta(classe, rotulo, icone, sentido) {
+      var seta = document.createElement("button");
+      seta.type = "button";
+      seta.className = "carrossel-seta " + classe;
+      seta.setAttribute("aria-label", rotulo);
+      var i = document.createElement("i");
+      i.className = "fa-solid " + icone;
+      i.setAttribute("aria-hidden", "true");
+      seta.appendChild(i);
+      seta.addEventListener("click", function () {
+        irParaSlide((slide + sentido + total) % total);
+        agendar();
+      });
+      quadro.appendChild(seta);
+    }
+    criarSeta("anterior", "Foto anterior", "fa-chevron-left", -1);
+    criarSeta("proximo", "Próxima foto", "fa-chevron-right", 1);
+
     // Os pontos só mostram onde se está; quem troca de foto é o dedo, e o
     // teclado percorre os links das fotos.
     var pontos = document.createElement("div");
@@ -513,7 +602,18 @@
     var visivel = false;
     var tocando = false;
     var focado = false;
+    var sobMouse = false;
     var timer = null;
+
+    // O contador e as bolinhas mudam já no toque da seta ou do tempo, sem
+    // esperar a rolagem acabar; o arrasto com o dedo os acerta pela rolagem.
+    function irParaSlide(n) {
+      marcarSlide(n);
+      trilho.scrollTo({
+        left: n * trilho.clientWidth,
+        behavior: menosMovimento.matches ? "auto" : "smooth"
+      });
+    }
 
     function marcarSlide(n) {
       slide = n;
@@ -530,13 +630,10 @@
 
     function agendar() {
       clearTimeout(timer);
-      if (pausado || !visivel || tocando || focado || document.hidden || !celular.matches) return;
+      if (pausado || !visivel || tocando || focado || sobMouse || document.hidden) return;
       timer = setTimeout(function () {
         // Do último volta ao primeiro, para a passagem não parar no fim.
-        trilho.scrollTo({
-          left: ((slide + 1) % total) * trilho.clientWidth,
-          behavior: menosMovimento.matches ? "auto" : "smooth"
-        });
+        irParaSlide((slide + 1) % total);
         agendar();
       }, INTERVALO_CARROSSEL);
     }
@@ -560,8 +657,21 @@
       tocando = false;
       agendar();
     });
+    // No desktop a foto não troca debaixo do mouse de quem a está olhando.
+    quadro.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse") return;
+      sobMouse = true;
+      agendar();
+    });
+    quadro.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse") return;
+      sobMouse = false;
+      agendar();
+    });
+    // As setas e a pausa são os controles do carrossel: o foco nelas não
+    // segura a passagem.
     post.addEventListener("focusin", function (e) {
-      if (e.target === pausa) return;
+      if (e.target === pausa || e.target.classList.contains("carrossel-seta")) return;
       focado = true;
       agendar();
     });
@@ -582,7 +692,6 @@
       visivel = true;
     }
     document.addEventListener("visibilitychange", agendar);
-    celular.addEventListener("change", agendar);
 
     marcarSlide(0);
     rotularPausa();
@@ -611,4 +720,5 @@
 
   encaixarBarras();
   daUrl(false);
+  pronto = true;
 })();

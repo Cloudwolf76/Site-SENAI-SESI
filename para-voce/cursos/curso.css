@@ -1,0 +1,446 @@
+/* ==========================================================================
+   Página de curso — modelo (Informática Básica)
+   Na identidade do conceito2: os blocos brancos com o relevo diagonal dos
+   cards do catálogo (luz de cima à esquerda, espessura à direita e embaixo),
+   as pílulas na cor da marca e as seções alternando branco e o cinza claro
+   do tema. O topo e o rodapé vêm do conceito.css e do cursos.css.
+   ========================================================================== */
+.curso {
+  --relevo: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+            inset 1px 1px 0 #fff,
+            2px 3px 6px rgba(13, 44, 102, 0.07);
+  --bloco-borda: 1px solid #e3e7ef;
+  --aberta: #1a9c56;
+}
+
+/* A largura das barras do topo, como no catálogo. */
+.curso .container-xl {
+  width: 90%;
+  max-width: none;
+  padding-inline: 0;
+}
+
+/* --- Cabeçalho do curso -------------------------------------------------- */
+.curso-hero {
+  padding: 2rem 0 2.5rem;
+  background: linear-gradient(180deg, #fff 0%, var(--color-bg-soft) 100%);
+}
+.curso-hero .container-xl {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 992px) {
+  .curso-hero .container-xl { grid-template-columns: minmax(0, 1fr) 380px; gap: 3rem; }
+}
+
+.curso-modalidade {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50rem;
+  background: rgba(var(--brand-rgb), 0.12);
+  color: var(--brand);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.curso-hero h1 {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-ink);
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+.curso-chamada { margin: 0 0 1.5rem; max-width: 36rem; font-size: 1.12rem; }
+
+/* As ofertas: a disponível é a pílula cheia, com o relevo do CTA; as
+   outras ficam apagadas e riscadas. */
+.curso-ofertas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+.curso-oferta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border: var(--bloco-borda);
+  border-radius: 50rem;
+  background: var(--color-bg-soft);
+  color: var(--color-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.curso-oferta.disponivel {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+  opacity: 1;
+  text-decoration: none;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.18), inset 1px 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Os fatos do curso, em blocos. */
+.curso-fatos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .curso-fatos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.curso-fatos li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem;
+  border: var(--bloco-borda);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--relevo);
+}
+.curso-fatos i { color: var(--brand); font-size: 1.25rem; }
+.curso-fatos span { display: flex; flex-direction: column; font-size: 0.75rem; line-height: 1.25; }
+.curso-fatos strong { color: var(--color-ink); font-size: 0.95rem; font-weight: 800; }
+
+/* A situação das inscrições — o lugar do "Inscreva-se". O filete de cima
+   é a cor da situação: verde aberta, cinza fechada. */
+.curso-situacao {
+  padding: 1.5rem;
+  border: var(--bloco-borda);
+  border-top: 5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--relevo);
+}
+.curso-situacao.aberta { border-top-color: var(--aberta); }
+.curso-situacao-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  color: var(--color-body);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.curso-situacao.aberta .curso-situacao-selo { color: var(--aberta); }
+.curso-situacao-selo .ponto {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 20%, transparent);
+}
+.curso-situacao-prazo { margin: 0; font-size: 0.9rem; }
+.curso-situacao hr { margin: 1rem 0; border-color: var(--color-border); opacity: 1; }
+.curso-situacao-como { display: flex; gap: 0.5rem; margin: 0 0 0.6rem; font-size: 0.88rem; }
+.curso-situacao-como i { margin-top: 0.2rem; color: var(--brand); }
+.curso-situacao-unidades { margin: 0 0 1.1rem; padding-left: 1.5rem; font-size: 0.82rem; }
+.curso-situacao-botao { display: block; width: 100%; text-align: center; }
+
+/* --- Atalhos das seções -------------------------------------------------- */
+.curso-secoes {
+  border-bottom: 1px solid var(--color-border);
+  background: #fff;
+}
+.curso-secoes .container-xl {
+  display: flex;
+  gap: 0.25rem;
+  width: 90%;
+  max-width: none;
+  padding-inline: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.curso-secoes a {
+  flex: 0 0 auto;
+  padding: 0.9rem 1rem;
+  border-bottom: 3px solid transparent;
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.curso-secoes a:hover { border-bottom-color: var(--brand); color: var(--brand); }
+
+/* --- Índice flutuante ------------------------------------------------------
+   Preso à lateral direita da tela, fora do fluxo: não depende de como a
+   página está diagramada. Todas as seções à vista, com nome e ponto; a
+   atual em destaque, na cor da marca. Só aparece depois do cabeçalho do
+   curso e some quando o rodapé chega (curso.js).
+
+   As seções da página reservam à direita só o que falta para ele caber:
+   o índice (~9rem) mais a distância dele à borda (1rem) e um respiro
+   (1.25rem), menos os 5% de margem que a página já tem desse lado. */
+@media (min-width: 992px) {
+  .curso-secao .container-xl { padding-right: max(0px, calc(11.5rem - 5vw)); }
+}
+.curso-indice {
+  position: fixed;
+  top: 50%;
+  right: 1rem;
+  z-index: 1025;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  padding: 0.4rem;
+  border: 1px solid #e3e7ef;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, #fff 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+              2px 3px 10px rgba(13, 44, 102, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0.75rem, -50%);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.curso-indice.visivel { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+.curso-indice a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  min-height: 2.25rem;
+  padding: 0 0.55rem;
+  border-radius: var(--radius-md);
+  color: var(--color-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.curso-indice-ponto {
+  flex: 0 0 auto;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #c7ccd6;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.curso-indice a[aria-current="true"] { color: var(--brand); }
+.curso-indice a[aria-current="true"] .curso-indice-ponto { background: var(--brand); transform: scale(1.35); }
+.curso-indice a:hover { background: var(--color-bg-soft); color: var(--brand); }
+.curso-indice a:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; }
+/* No celular só os pontos — com os nomes o índice cobriria metade da
+   tela. As seções reservam a faixa estreita deles, e tocar num ponto leva
+   à seção. */
+@media (max-width: 991.98px) {
+  .curso-secao .container-xl { width: auto; margin-left: 5%; padding-right: 3.1rem; }
+  .curso-indice { right: 0.3rem; padding: 0.25rem; }
+  .curso-indice a { padding: 0 0.45rem; min-height: 2.6rem; }
+  .curso-indice-rotulo { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .curso-indice, .curso-indice-ponto { transition: none; }
+}
+
+/* --- Seções -------------------------------------------------------------- */
+.curso-secao { scroll-margin-top: 6rem; }
+.curso-secao-suave { background: var(--color-bg-soft); }
+.curso-lead { max-width: 48rem; margin-bottom: 1.75rem; font-size: 1.05rem; }
+
+/* Sobre: os três pilares. */
+.curso-pilares {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.curso-pilar {
+  padding: 1.5rem;
+  border: var(--bloco-borda);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--relevo);
+}
+.curso-pilar-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(var(--brand-rgb), 0.12);
+  color: var(--brand);
+  font-size: 1.3rem;
+}
+.curso-pilar h3 { margin: 0; color: var(--color-ink); font-size: 1.08rem; font-weight: 800; line-height: 1.25; }
+.curso-pilar p { margin: 0; font-size: 0.92rem; }
+
+/* Ícone e título na mesma linha, a descrição embaixo, na largura toda. */
+.curso-pilar,
+.curso-aviso-texto {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  column-gap: 0.85rem;
+  row-gap: 0.75rem;
+}
+.curso-pilar > p,
+.curso-aviso-texto > p { grid-column: 1 / -1; }
+.curso-pilar-icone,
+.curso-aviso-icone { margin-bottom: 0; }
+
+/* Área de atuação: a lista ao lado da foto. */
+.curso-area { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 992px) {
+  .curso-area { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem; }
+}
+.curso-area-lista { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.curso-area-lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  border: var(--bloco-borda);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--relevo);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.curso-area-lista i { width: 1.25rem; color: var(--brand); text-align: center; }
+.curso-area-foto { margin: 0; }
+.curso-area-foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 8px 0 rgba(var(--brand-rgb), 0.18);
+}
+
+/* Grade curricular: os módulos lado a lado no desktop (um embaixo do
+   outro no celular), cada um com o seu cabeçalho e as unidades
+   curriculares em <details>. */
+.curso-grade {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 992px) {
+  .curso-grade { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+}
+.grade-modulo {
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-soft);
+}
+.grade-modulo-cabeca {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+.grade-modulo-cabeca h3 { margin: 0; color: var(--color-ink); font-size: 1.25rem; font-weight: 800; }
+.grade-modulo-horas {
+  padding: 0.3rem 0.8rem;
+  border-radius: 50rem;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.grade-modulo-cabeca p { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; }
+.grade-modulo-ucs { display: grid; gap: 0.6rem; }
+.modulo {
+  border: var(--bloco-borda);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--relevo);
+}
+.modulo summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+.modulo summary::-webkit-details-marker { display: none; }
+.modulo summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-lg); }
+.modulo-num { color: var(--brand); font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+.modulo-nome { color: var(--color-ink); font-weight: 800; }
+.modulo-horas {
+  padding: 0.2rem 0.6rem;
+  border-radius: 50rem;
+  background: var(--color-bg-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.modulo-seta { color: var(--color-body); font-size: 0.8rem; transition: transform 0.2s ease; }
+.modulo[open] .modulo-seta { transform: rotate(180deg); }
+.modulo ul { margin: 0; padding: 0 1.25rem 1.1rem 2.6rem; font-size: 0.92rem; }
+.modulo li + li { margin-top: 0.3rem; }
+
+/* Fique por dentro: o aviso de turma nova. Um bloco branco com relevo,
+   o convite de um lado e o formulário do outro. */
+.curso-aviso {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: center;
+  padding: 2rem;
+  border: var(--bloco-borda);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--relevo);
+}
+@media (min-width: 992px) {
+  .curso-aviso { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); padding: 2.5rem; }
+}
+.curso-aviso-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  background: rgba(var(--brand-rgb), 0.12);
+  color: var(--brand);
+  font-size: 1.3rem;
+}
+.curso-aviso h2 { margin: 0; color: var(--color-ink); font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; }
+.curso-aviso-texto p { margin: 0; font-size: 1.02rem; }
+
+.curso-aviso-form > label[for] { display: block; margin-bottom: 0.4rem; color: var(--color-ink); font-size: 0.85rem; font-weight: 700; }
+.curso-aviso-campo { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.curso-aviso-campo input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+}
+.curso-aviso-campo input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.18); }
+.curso-aviso-campo input[aria-invalid="true"] { border-color: #c0392b; }
+.curso-aviso-campo .btn { flex: 0 0 auto; }
+
+.curso-aviso-unidades { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 1rem 0 0; padding: 0; border: 0; }
+.curso-aviso-unidades legend { float: none; width: 100%; margin-bottom: 0.3rem; font-size: 0.82rem; font-weight: 700; color: var(--color-ink); }
+.curso-aviso-unidades label,
+.curso-aviso-lgpd { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.85rem; }
+.curso-aviso-lgpd { margin-top: 1rem; color: var(--color-body); }
+.curso-aviso-lgpd a { color: var(--brand); font-weight: 700; }
+.curso-aviso form input[type="checkbox"] { margin-top: 0.2rem; accent-color: var(--brand); }
+
+.curso-aviso-retorno { margin: 0.9rem 0 0; font-size: 0.9rem; font-weight: 700; }
+.curso-aviso-retorno:empty { display: none; }
+.curso-aviso-retorno.erro { color: #c0392b; }
+.curso-aviso-retorno.ok { color: #1a9c56; }
+
+@media (prefers-reduced-motion: reduce) {
+  .modulo-seta { transition: none; }
+}

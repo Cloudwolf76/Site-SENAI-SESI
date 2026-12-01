@@ -234,20 +234,24 @@
 ========================================================== -->
 <div class="visao ativa" data-visao="inicio">
 
-<!-- ===================== DESTAQUES (CELULAR) =====================
-     No celular o banner em accordion dá lugar aos destaques fixados de um
-     perfil do Instagram: um círculo por card, que abre o card como story.
-     A lista é montada pelo stories.js a partir do accordion logo abaixo,
-     então o conteúdo do banner continua escrito uma vez só. No desktop
-     ela não aparece, e o accordion segue como está.
+<!-- ===================== GALERIA EM STORIES (CELULAR) =====================
+     No desktop a galeria de fotos dos eventos é a barra de stories presa à
+     base da tela. No celular a mesma galeria abre a home, nos círculos do
+     topo, como os stories de um app — a linguagem é a mesma nas duas
+     versões. Os círculos são cópias dos da barra, feitas pelo stories.js
+     (toda .eventos-galeria recebe as suas), e abrem o mesmo visualizador.
 ========================================================== -->
-<section class="destaques" aria-label="Destaques">
+<section class="galeria-inicio" aria-label="Galeria de eventos">
   <div class="container-xl">
-    <ul class="stories-lista destaques-lista"></ul>
+    <ul class="stories-lista eventos-galeria"></ul>
   </div>
 </section>
 
-<!-- ===================== BANNER ===================== -->
+<!-- ===================== BANNER =====================
+     No desktop, o accordion inclinado. No celular os mesmos cards viram
+     banners lado a lado, com cantos arredondados e margem estreita, que se
+     passam com o dedo; as bolinhas embaixo são postas pelo conceito.js.
+========================================================== -->
 <section class="hero-gallery">
   <div class="container-xl" id="card-accordion">
     <div class="hero-accordion">
@@ -300,14 +304,15 @@
 </section>
 
 <!-- ===================== NOTÍCIAS =====================
-     No celular cada notícia vira um post do Instagram, em coluna única: o
-     título sobe para o cabeçalho, com a categoria embaixo, e o resumo
-     (.news-resumo) é a legenda do post. O avatar, a categoria e o "Ler
-     notícia completa" são postos pelo conceito.js. No desktop o resumo não
-     aparece.
+     Cada notícia é um post do Instagram — em coluna única no celular, no
+     arranjo de sempre no desktop: o título sobe para o cabeçalho, com a
+     categoria embaixo, e o resumo (.news-resumo) é a legenda do post,
+     aberta pela data da notícia (<time>, no formato "4 de novembro"). O
+     avatar, a categoria e o "Ler notícia completa" são postos pelo
+     conceito.js.
 
-     Os resumos abaixo são textos provisórios do protótipo: troque pelos de
-     cada notícia.
+     Os resumos e as datas abaixo são provisórios do protótipo: troque
+     pelos de cada notícia — a data no texto e no datetime.
 ========================================================== -->
 <section class="section secao-noticias">
   <div class="container-xl">
@@ -324,7 +329,7 @@
           </div>
           <div class="news-body">
             <h3>SENAI AP e Firjan promovem Fórum para conectar empresas ao mercado de óleo e gás</h3>
-            <p class="news-resumo">O encontro reúne empresas amapaenses e grandes operadoras do setor em rodadas de negócio. Veja como a sua empresa pode participar.</p>
+            <p class="news-resumo"><time datetime="2026-11-28">28 de novembro</time> O encontro reúne empresas amapaenses e grandes operadoras do setor em rodadas de negócio. Veja como a sua empresa pode participar.</p>
           </div>
         </a>
       </div>
@@ -338,7 +343,7 @@
               </div>
               <div class="news-body">
                 <h4>SENAI AP retifica edital do curso técnico em Petróleo e Gás; veja as novas datas</h4>
-                <p class="news-resumo">O cronograma do processo seletivo mudou. Confira as novas datas de inscrição e de resultado antes de se candidatar.</p>
+                <p class="news-resumo"><time datetime="2026-11-25">25 de novembro</time> O cronograma do processo seletivo mudou. Confira as novas datas de inscrição e de resultado antes de se candidatar.</p>
               </div>
             </a>
           </div>
@@ -350,7 +355,7 @@
               </div>
               <div class="news-body">
                 <h4>SENAI AP leva cursos gratuitos para Tartarugalzinho</h4>
-                <p class="news-resumo">A unidade móvel leva qualificação profissional gratuita ao município. Veja os cursos oferecidos e como se inscrever.</p>
+                <p class="news-resumo"><time datetime="2026-11-19">19 de novembro</time> A unidade móvel leva qualificação profissional gratuita ao município. Veja os cursos oferecidos e como se inscrever.</p>
               </div>
             </a>
           </div>
@@ -362,7 +367,7 @@
               </div>
               <div class="news-body">
                 <h4>Amapá define equipe que vai representar o estado na Olimpíada do Conhecimento</h4>
-                <p class="news-resumo">Os competidores vão disputar a etapa nacional pelo Amapá. Conheça a equipe e as ocupações em que cada um compete.</p>
+                <p class="news-resumo"><time datetime="2026-11-12">12 de novembro</time> Os competidores vão disputar a etapa nacional pelo Amapá. Conheça a equipe e as ocupações em que cada um compete.</p>
               </div>
             </a>
           </div>
@@ -374,7 +379,7 @@
               </div>
               <div class="news-body">
                 <h4>SENAI Amapá firma parceria para qualificação de mão de obra local</h4>
-                <p class="news-resumo">O acordo amplia a oferta de cursos para trabalhadores da região. Entenda o que muda e quem pode participar.</p>
+                <p class="news-resumo"><time datetime="2026-11-04">4 de novembro</time> O acordo amplia a oferta de cursos para trabalhadores da região. Entenda o que muda e quem pode participar.</p>
               </div>
             </a>
           </div>
@@ -385,9 +390,10 @@
 </section>
 
 <!-- ===================== SERVIÇOS ===================== -->
-<!-- Os grupos marcados com .post-carrossel viram, no celular, um post em
-     carrossel que passa sozinho a cada 3 segundos (conceito.js). -->
-<section class="section">
+<!-- Os grupos marcados com .post-carrossel viram um post em carrossel que
+     passa sozinho a cada 3 segundos (conceito.js): um por linha no celular,
+     os três lado a lado no desktop (.secao-carrosseis). -->
+<section class="section secao-carrosseis">
   <div class="container-xl">
 
     <div class="service-group post-carrossel">
@@ -616,7 +622,7 @@
         <div class="courses-grid visao-cursos">
           <article class="course-card">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Informática Básica</h3>
@@ -628,7 +634,7 @@
           </article>
           <article class="course-card">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
             </div>
             <h3>Elétrica Básica</h3>
@@ -640,7 +646,7 @@
           </article>
           <article class="course-card">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
             </div>
             <h3>Assistente Administrativo</h3>
@@ -652,7 +658,7 @@
           </article>
           <article class="course-card">
             <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação Profissional</span>
+              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
             </div>
             <h3>Eletricista Instalador Predial</h3>
@@ -899,6 +905,13 @@
       <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
     </button>
   </div>
+
+  <!-- WhatsApp, flutuando ao lado da galeria (só no desktop: no celular a
+       barra some e o canto é do botão de opções). O número entra no href,
+       no formato https://wa.me/5596XXXXXXXXX. -->
+  <a class="whatsapp-flutuante" href="#" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
 </section>
 
 <!-- O visualizador: um só, preenchido pelo stories.js com o evento aberto. -->
@@ -934,15 +947,6 @@
          teclado e leitor de tela, quem faz isso são as setas laterais. -->
     <div class="story-toque anterior" aria-hidden="true"></div>
     <div class="story-toque proximo" aria-hidden="true"></div>
-
-    <!-- Só nos destaques: o texto e o botão do card do banner, por cima
-         da foto. O stories.js preenche e mostra. -->
-    <div class="story-legenda" hidden>
-      <span class="badge-brand story-legenda-selo"></span>
-      <h3 class="story-legenda-titulo"></h3>
-      <p class="story-legenda-texto"></p>
-      <a class="btn btn-brand story-legenda-link" href="#"></a>
-    </div>
 
     <p class="story-contador" aria-live="polite"></p>
   </div>

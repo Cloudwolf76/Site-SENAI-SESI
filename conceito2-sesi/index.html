@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conceito 2 — SESI Amapá</title>
-<meta name="description" content="Conceito 2 no SESI: mesma estrutura do conceito do SENAI, com a cor e as marcas da casa.">
+<meta name="description" content="Conceito 2 no SESI Educação e Cultura: mesma estrutura do conceito do SENAI, com a cor e as marcas da casa.">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="conceito.css">
 </head>
-<body class="site-sesi" data-menu="inicio" data-destino="educacao" data-publico="voce">
+<body class="site-sesi" data-menu="inicio" data-visao="inicio" data-publico="voce">
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
 <!-- ===================== TOPBAR ===================== -->
@@ -29,9 +29,6 @@
       <button class="topbar-toggler" type="button" aria-expanded="false" aria-controls="topbarInstitutional" aria-label="Abrir links institucionais">
         <i class="fa-solid fa-bars"></i>
       </button>
-      <li>
-          teste
-      </li>
       <ul class="topbar-links institutional" id="topbarInstitutional">
         <li><a href="#">LGPD</a></li>
         <li><a href="#">Transparência</a></li>
@@ -74,33 +71,17 @@
       <img class="marca-sobre-escuro" src="../assets/img/logos%20SESI/sesi_branco_ass.png" alt="">
     </a>
 
-    <!-- O SESI tem três sites: dois para pessoa física e um para empresas.
-         Um seletor de três posições, e não dois encadeados: são três
-         destinos, então é uma escolha só. O filete antes do terceiro
-         segmento marca que os dois primeiros formam o par de pessoa física,
-         e o ícone de prédio diz que ali muda o público, não o tema. -->
-    <div class="publico-toggle" role="group" aria-label="Escolha o site">
-      <button class="publico-opcao" type="button" data-destino="educacao" aria-pressed="true">
-        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Educação e Cultura</span>
-      </button>
-      <button class="publico-opcao" type="button" data-destino="saude" aria-pressed="false">
-        <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span>Saúde e Esportes</span>
-      </button>
-      <button class="publico-opcao" type="button" data-destino="empresa" aria-pressed="false">
-        <i class="fa-solid fa-building" aria-hidden="true"></i><span>Para empresa</span>
-      </button>
-    </div>
-
+    <!-- Sem seletor de público: este é só o site de Educação e Cultura.
+         Saúde e Esportes terá um site à parte. -->
     <ul class="mainnav-menu" id="menuNivel1">
-      <li><a href="#institucional" data-menu="institucional">Institucional</a></li>
-      <li><a href="#cursos" data-menu="cursos">Cursos</a></li>
+      <li><a href="#inicio" data-menu="inicio">Início</a></li>
+      <li><a href="#informacoes" data-menu="informacoes">Informações</a></li>
       <li><a href="#programas" data-menu="programas">Programas</a></li>
       <li><a href="#eventos" data-menu="eventos">Eventos</a></li>
     </ul>
 
-
     <div class="cta-buttons">
-      <a class="btn-brand" id="navCta" href="../para-voce/cursos/index.html">Cursos Disponíveis</a>
+      <a class="btn-brand" id="navCta" href="matricula.html">Matrícula</a>
     </div>
 
     <div class="nav-search">
@@ -136,9 +117,19 @@
      abaixo do header, agora são o segundo nível da barra: cada menu do
      nível 1 tem o seu conjunto e só ele fica visível.
 =========================================================== -->
-<div class="subbar">
+<div class="subbar" id="nivel2Folha">
+  <!-- Só aparece no celular, quando a faixa vira a folha aberta pelo botão
+       de opções: é o topo dela, com o nome da visão e o fechar. -->
+  <div class="nivel2-topo">
+    <h2 class="nivel2-titulo" id="nivel2Titulo"></h2>
+    <button class="nivel2-voltar" type="button" aria-label="Fechar opções">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
   <div class="container-xl">
-      <ul class="submenu" data-de="inicio">
+      <!-- O aria-label de cada conjunto é também o título do grupo na folha
+           de Início, que junta o acesso rápido, o institucional e o "Mais". -->
+      <ul class="submenu" data-de="inicio" aria-label="Acesso rápido">
         <li><a class="atalho" href="#inicio/portal-do-aluno" data-sub="portal-do-aluno"><i class="fa-solid fa-bag-shopping"></i><span>Portal do Aluno</span></a></li>
         <li><a class="atalho" href="#inicio/portal-docente" data-sub="portal-docente"><i class="fa-solid fa-graduation-cap"></i><span>Portal Docente</span></a></li>
         <li><a class="atalho" href="#inicio/editais-de-cursos" data-sub="editais-de-cursos"><i class="fa-solid fa-file-lines"></i><span>Editais de Cursos</span></a></li>
@@ -150,42 +141,43 @@
         <li><a class="atalho" href="#inicio/hub-de-inovacao" data-sub="hub-de-inovacao"><i class="fa-solid fa-cube"></i><span>HUB de Inovação</span></a></li>
       </ul>
 
-      <ul class="submenu" data-de="institucional">
-        <li><a class="atalho" href="#institucional/quem-somos" data-sub="quem-somos"><i class="fa-solid fa-industry"></i><span>Quem somos</span></a></li>
+      <ul class="submenu" data-de="institucional" aria-label="Institucional">
         <li><a class="atalho" href="#institucional/missao-visao-e-valores" data-sub="missao-visao-e-valores"><i class="fa-solid fa-bullseye"></i><span>Missão, Visão e Valores</span></a></li>
-        <li><a class="atalho" href="#institucional/transparencia" data-sub="transparencia"><i class="fa-solid fa-scale-balanced"></i><span>Transparência</span></a></li>
-        <li><a class="atalho" href="#institucional/trabalhe-conosco" data-sub="trabalhe-conosco"><i class="fa-solid fa-user-check"></i><span>Trabalhe Conosco</span></a></li>
-        <li><a class="atalho" href="#institucional/validador" data-sub="validador"><i class="fa-solid fa-stamp"></i><span>Validador</span></a></li>
         <li><a class="atalho" href="#institucional/unidades" data-sub="unidades"><i class="fa-solid fa-location-dot"></i><span>Unidades</span></a></li>
-        <li><a class="atalho" href="#institucional/fale-conosco" data-sub="fale-conosco"><i class="fa-solid fa-comments"></i><span>Fale Conosco</span></a></li>
       </ul>
 
-      <ul class="submenu" data-de="cursos">
-        <li><a class="atalho" href="#cursos/cursos-disponiveis" data-sub="cursos-disponiveis"><i class="fa-solid fa-graduation-cap"></i><span>Cursos Disponíveis</span></a></li>
-        <li><a class="atalho" href="#cursos/editais-de-cursos" data-sub="editais-de-cursos"><i class="fa-solid fa-file-lines"></i><span>Editais de Cursos</span></a></li>
-        <li><a class="atalho" href="#cursos/formacao-profissional" data-sub="formacao-profissional"><i class="fa-solid fa-compass"></i><span>Formação Profissional</span></a></li>
-        <li><a class="atalho" href="#cursos/aprendizagem-industrial" data-sub="aprendizagem-industrial"><i class="fa-solid fa-industry"></i><span>Aprendizagem Industrial</span></a></li>
-        <li><a class="atalho" href="#cursos/presencial" data-sub="presencial"><i class="fa-solid fa-school"></i><span>Presencial</span></a></li>
-        <li><a class="atalho" href="#cursos/semipresencial" data-sub="semipresencial"><span class="icon-duo"><i class="fa-solid fa-school"></i><i class="fa-solid fa-house-laptop"></i></span><span>Semipresencial</span></a></li>
-        <li><a class="atalho" href="#cursos/ead" data-sub="ead"><i class="fa-solid fa-house-laptop"></i><span>EAD</span></a></li>
-        <li><a class="atalho" href="#cursos/portal-do-aluno" data-sub="portal-do-aluno"><i class="fa-solid fa-bag-shopping"></i><span>Portal do Aluno</span></a></li>
+      <!-- Os links institucionais do topbar, que no celular sai de cena:
+           aqui eles entram na folha de Início, no grupo "Mais". São páginas
+           próprias, e não atalhos — sem data-sub, o conceito.js deixa o link
+           navegar. Mantenha esta lista igual à do topbar. -->
+      <ul class="submenu" data-de="mais" aria-label="Mais">
+        <li><a class="atalho" href="#"><i class="fa-solid fa-user-shield"></i><span>LGPD</span></a></li>
+        <li><a class="atalho" href="#"><i class="fa-solid fa-scale-balanced"></i><span>Transparência</span></a></li>
+        <li><a class="atalho" href="#"><i class="fa-solid fa-seedling"></i><span>Sustentabilidade</span></a></li>
+        <li><a class="atalho" href="#"><i class="fa-solid fa-globe"></i><span>Portal ESG</span></a></li>
+        <li><a class="atalho" href="#"><i class="fa-solid fa-network-wired"></i><span>Intranet</span></a></li>
+      </ul>
+
+      <ul class="submenu" data-de="informacoes">
+        <li><a class="atalho" href="#informacoes/etapas" data-sub="etapas"><i class="fa-solid fa-layer-group"></i><span>Etapas</span></a></li>
+        <li><a class="atalho" href="#informacoes/unidades" data-sub="unidades"><i class="fa-solid fa-location-dot"></i><span>Unidades</span></a></li>
+        <li><a class="atalho" href="#informacoes/contato" data-sub="contato"><i class="fa-solid fa-phone"></i><span>Contato</span></a></li>
       </ul>
 
       <ul class="submenu" data-de="programas">
-        <li><a class="atalho" href="#programas/worldskills" data-sub="worldskills"><i class="fa-solid fa-trophy"></i><span>WorldSkills</span></a></li>
-        <li><a class="atalho" href="#programas/saga-senai" data-sub="saga-senai"><i class="fa-solid fa-gamepad"></i><span>Saga SENAI</span></a></li>
-        <li><a class="atalho" href="#programas/psai" data-sub="psai"><i class="fa-solid fa-universal-access"></i><span>PSAI</span></a></li>
-        <li><a class="atalho" href="#programas/programa-mais-aprendiz" data-sub="programa-mais-aprendiz"><i class="fa-solid fa-user-plus"></i><span>Programa + Aprendiz</span></a></li>
-        <li><a class="atalho" href="#programas/unidades-moveis" data-sub="unidades-moveis"><i class="fa-solid fa-truck"></i><span>Unidades Móveis</span></a></li>
-        <li><a class="atalho" href="#programas/olimpiada-do-conhecimento" data-sub="olimpiada-do-conhecimento"><i class="fa-solid fa-medal"></i><span>Olimpíada do Conhecimento</span></a></li>
+        <li><a class="atalho" href="#programas/steam" data-sub="steam"><i class="fa-solid fa-flask"></i><span>STEAM</span></a></li>
+        <li><a class="atalho" href="#programas/robotica-educacional" data-sub="robotica-educacional"><i class="fa-solid fa-robot"></i><span>Robótica Educacional e competições</span></a></li>
+        <li><a class="atalho" href="#programas/nas" data-sub="nas"><i class="fa-solid fa-people-group"></i><span>NAS</span></a></li>
+        <li><a class="atalho" href="#programas/nei" data-sub="nei"><i class="fa-solid fa-puzzle-piece"></i><span>NEI</span></a></li>
+        <li><a class="atalho" href="#programas/lazuli-news" data-sub="lazuli-news"><i class="fa-solid fa-newspaper"></i><span>Lazúli News</span></a></li>
       </ul>
 
       <ul class="submenu" data-de="eventos">
-        <li><a class="atalho" href="#eventos/agenda-de-eventos" data-sub="agenda-de-eventos"><i class="fa-solid fa-calendar-days"></i><span>Agenda de Eventos</span></a></li>
-        <li><a class="atalho" href="#eventos/feirao-da-empregabilidade" data-sub="feirao-da-empregabilidade"><i class="fa-solid fa-briefcase"></i><span>Feirão da Empregabilidade</span></a></li>
-        <li><a class="atalho" href="#eventos/inova-senai" data-sub="inova-senai"><i class="fa-solid fa-lightbulb"></i><span>Inova SENAI</span></a></li>
-        <li><a class="atalho" href="#eventos/forum-de-oleo-e-gas" data-sub="forum-de-oleo-e-gas"><i class="fa-solid fa-oil-well"></i><span>Fórum de Óleo e Gás</span></a></li>
-        <li><a class="atalho" href="#eventos/mundo-senai" data-sub="mundo-senai"><i class="fa-solid fa-earth-americas"></i><span>Mundo SENAI</span></a></li>
+        <li><a class="atalho" href="#eventos/feira-de-ciencias" data-sub="feira-de-ciencias"><i class="fa-solid fa-flask-vial"></i><span>Feira de Ciências</span></a></li>
+        <li><a class="atalho" href="#eventos/colonia-de-ferias" data-sub="colonia-de-ferias"><i class="fa-solid fa-sun"></i><span>Colônia de férias</span></a></li>
+        <li><a class="atalho" href="#eventos/jornada-pedagogica" data-sub="jornada-pedagogica"><i class="fa-solid fa-chalkboard-user"></i><span>Jornada Pedagógica</span></a></li>
+        <li><a class="atalho" href="#eventos/encontros-com-familias" data-sub="encontros-com-familias"><i class="fa-solid fa-people-roof"></i><span>Encontros com famílias</span></a></li>
+        <li><a class="atalho" href="#eventos/visitas-agendadas" data-sub="visitas-agendadas"><i class="fa-solid fa-school"></i><span>Visitas agendadas à escola</span></a></li>
       </ul>
   </div>
 </div>
@@ -203,7 +195,32 @@
 
 <main id="main" class="page-surface">
 
-<!-- ===================== BANNER ===================== -->
+<!-- ===================== VISÕES =====================
+     Cada .visao é uma das telas da barra de abas do celular, e só a .ativa
+     aparece. No desktop a página continua sendo só a de Início: as outras
+     visões nunca são mostradas lá, e o navbar segue trocando apenas a faixa
+     de atalhos.
+========================================================== -->
+<div class="visao ativa" data-visao="inicio">
+
+<!-- ===================== GALERIA EM STORIES (CELULAR) =====================
+     No desktop a galeria de fotos dos eventos é a barra de stories presa à
+     base da tela. No celular a mesma galeria abre a home, nos círculos do
+     topo, como os stories de um app — a linguagem é a mesma nas duas
+     versões. Os círculos são cópias dos da barra, feitas pelo stories.js
+     (toda .eventos-galeria recebe as suas), e abrem o mesmo visualizador.
+========================================================== -->
+<section class="galeria-inicio" aria-label="Galeria de eventos">
+  <div class="container-xl">
+    <ul class="stories-lista eventos-galeria"></ul>
+  </div>
+</section>
+
+<!-- ===================== BANNER =====================
+     No desktop, o accordion inclinado. No celular os mesmos cards viram
+     banners lado a lado, com cantos arredondados e margem estreita, que se
+     passam com o dedo; as bolinhas embaixo são postas pelo conceito.js.
+========================================================== -->
 <section class="hero-gallery">
   <div class="container-xl" id="card-accordion">
     <div class="hero-accordion">
@@ -255,8 +272,18 @@
   </div>
 </section>
 
-<!-- ===================== NOTÍCIAS ===================== -->
-<section class="section">
+<!-- ===================== NOTÍCIAS =====================
+     Cada notícia é um post do Instagram — em coluna única no celular, no
+     arranjo de sempre no desktop: o título sobe para o cabeçalho, com a
+     categoria embaixo, e o resumo (.news-resumo) é a legenda do post,
+     aberta pela data da notícia (<time>, no formato "4 de novembro"). O
+     avatar, a categoria e o "Ler notícia completa" são postos pelo
+     conceito.js.
+
+     Os resumos e as datas abaixo são provisórios do protótipo: troque
+     pelos de cada notícia — a data no texto e no datetime.
+========================================================== -->
+<section class="section secao-noticias">
   <div class="container-xl">
     <div class="section-heading">
       <h2>Notícias</h2>
@@ -271,6 +298,7 @@
           </div>
           <div class="news-body">
             <h3>SENAI AP e Firjan promovem Fórum para conectar empresas ao mercado de óleo e gás</h3>
+            <p class="news-resumo"><time datetime="2026-11-28">28 de novembro</time> O encontro reúne empresas amapaenses e grandes operadoras do setor em rodadas de negócio. Veja como a sua empresa pode participar.</p>
           </div>
         </a>
       </div>
@@ -284,6 +312,7 @@
               </div>
               <div class="news-body">
                 <h4>SENAI AP retifica edital do curso técnico em Petróleo e Gás; veja as novas datas</h4>
+                <p class="news-resumo"><time datetime="2026-11-25">25 de novembro</time> O cronograma do processo seletivo mudou. Confira as novas datas de inscrição e de resultado antes de se candidatar.</p>
               </div>
             </a>
           </div>
@@ -295,6 +324,7 @@
               </div>
               <div class="news-body">
                 <h4>SENAI AP leva cursos gratuitos para Tartarugalzinho</h4>
+                <p class="news-resumo"><time datetime="2026-11-19">19 de novembro</time> A unidade móvel leva qualificação profissional gratuita ao município. Veja os cursos oferecidos e como se inscrever.</p>
               </div>
             </a>
           </div>
@@ -306,6 +336,7 @@
               </div>
               <div class="news-body">
                 <h4>Amapá define equipe que vai representar o estado na Olimpíada do Conhecimento</h4>
+                <p class="news-resumo"><time datetime="2026-11-12">12 de novembro</time> Os competidores vão disputar a etapa nacional pelo Amapá. Conheça a equipe e as ocupações em que cada um compete.</p>
               </div>
             </a>
           </div>
@@ -317,6 +348,7 @@
               </div>
               <div class="news-body">
                 <h4>SENAI Amapá firma parceria para qualificação de mão de obra local</h4>
+                <p class="news-resumo"><time datetime="2026-11-04">4 de novembro</time> O acordo amplia a oferta de cursos para trabalhadores da região. Entenda o que muda e quem pode participar.</p>
               </div>
             </a>
           </div>
@@ -326,117 +358,105 @@
   </div>
 </section>
 
-<!-- ===================== SERVIÇOS ===================== -->
-<section class="section" ;">
+<!-- ===================== SERVIÇOS =====================
+     As três áreas do SESI, cada uma um post em carrossel que passa sozinho
+     a cada 3 segundos (conceito.js): um por linha no celular, os três lado
+     a lado no desktop (.secao-carrosseis). A descrição de cada serviço
+     (.service-desc) é a legenda do slide, embaixo da foto.
+
+     As fotos são provisórias, do banco de placeholders do protótipo.
+========================================================== -->
+<section class="section secao-carrosseis">
   <div class="container-xl">
 
-    <div class="service-group">
+    <div class="service-group post-carrossel">
       <div class="service-group-heading">
         <span class="dot"></span>
-        <h3>Tecnologia e Inovação</h3>
+        <h3>Segurança e Saúde</h3>
         <a href="#" class="service-group-link">Ver todos</a>
       </div>
       <div class="row g-4">
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-1.jpg" alt="Alimentos e Bebidas"></div>
-            <p class="service-title">Alimentos e Bebidas</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-3.jpg" alt="Programas Legais"></div>
+            <p class="service-title">Programas Legais</p>
+            <p class="service-desc">Programas de Saúde e Segurança no Trabalho implementados pelo SESI nas empresas.</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-2.jpg" alt="Construção Civil"></div>
-            <p class="service-title">Construção Civil</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-4.jpg" alt="Gestão em SST"></div>
+            <p class="service-title">Gestão em SST</p>
+            <p class="service-desc">O Programa de Gestão em SST (Segurança e Saúde do Trabalho) do SESI ajuda na busca das indústrias por caminhos para redução de custos, atuando de forma preventiva e levando orientações aos empresários.</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-3.jpg" alt="Eficiência Energética"></div>
-            <p class="service-title">Eficiência Energética</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-4.jpg" alt="Inclusão Profissional"></div>
-            <p class="service-title">Inclusão Profissional</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-3.jpg" alt="Serviços Médicos Ocupacionais"></div>
+            <p class="service-title">Serviços Médicos Ocupacionais</p>
+            <p class="service-desc">Procedimentos ocupacionais de medicina do trabalho, incluindo exames complementares. O SESI oferece para as empresas os serviços de exames ocupacionais, garantindo o bem-estar de seus trabalhadores.</p>
           </a>
         </div>
       </div>
     </div>
-    <div class="service-group">
+
+    <div class="service-group post-carrossel">
       <div class="service-group-heading">
         <span class="dot"></span>
-        <h3>Programas e Iniciativas</h3>
+        <h3>Promoção da Saúde</h3>
         <a href="#" class="service-group-link">Ver todos</a>
       </div>
       <div class="row g-4">
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-1.jpg" alt="Ações Inclusivas"></div>
-            <p class="service-title">Ações Inclusivas</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-2.jpg" alt="Atividades físico-esportivas"></div>
+            <p class="service-title">Atividades físico-esportivas</p>
+            <p class="service-desc">O SESI oferta diversas modalidades esportivas por meio de escolinhas de futsal, vôlei, natação, hidroginástica, ballet e outros.</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-2.jpg" alt="Olimpíada do Conhecimento"></div>
-            <p class="service-title">Olimpíada do Conhecimento</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-1.jpg" alt="Programa Ginástica na Empresa"></div>
+            <p class="service-title">Programa Ginástica na Empresa</p>
+            <p class="service-desc">Programa de atividade física preventivo, socioeducativo e lúdico, desenvolvido de forma coletiva pelo trabalhador, no tempo e no local de seu trabalho, tem duração de 12 a 15 minutos diários.</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-3.jpg" alt="Mundo SENAI"></div>
-            <p class="service-title">Mundo SENAI</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-4.jpg" alt="Unidades Móveis"></div>
-            <p class="service-title">Unidades Móveis</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-1.jpg" alt="Alimentação Saudável na Indústria"></div>
+            <p class="service-title">Alimentação Saudável na Indústria</p>
+            <p class="service-desc">O programa oferecido pelo SESI contribui para a mudança de comportamento alimentar do trabalhador, em busca da saúde e qualidade de vida.</p>
           </a>
         </div>
       </div>
     </div>
-    <div class="service-group">
+
+    <div class="service-group post-carrossel">
       <div class="service-group-heading">
         <span class="dot"></span>
-        <h3>Educação Profissional</h3>
-        <a href="../para-voce/cursos/index.html" class="service-group-link">Ver todos</a>
+        <h3>Educação</h3>
+        <a href="#" class="service-group-link">Ver todos</a>
       </div>
       <div class="row g-4">
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-1.jpg" alt="Aprendizagem Industrial"></div>
-            <p class="service-title">Aprendizagem Industrial</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-1.jpg" alt="Nova EJA"></div>
+            <p class="service-title">Nova EJA</p>
+            <p class="service-desc">Metodologia de ensino ofertada pelo SESI para a Educação de Jovens e Adultos.</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-2.jpg" alt="Iniciação Profissional"></div>
-            <p class="service-title">Iniciação Profissional</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-2.jpg" alt="Novo Ensino Médio"></div>
+            <p class="service-title">Novo Ensino Médio</p>
+            <p class="service-desc">Projeto pedagógico do ensino médio que une educação básica e formação profissional em uma única oferta.</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-4">
           <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-3.jpg" alt="Qualificação Profissional"></div>
-            <p class="service-title">Qualificação Profissional</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-4.jpg" alt="Aperfeiçoamento Profissional"></div>
-            <p class="service-title">Aperfeiçoamento Profissional</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-5.jpg" alt="Cursos Técnicos"></div>
-            <p class="service-title">Cursos Técnicos</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-6.jpg" alt="Cursos semipresenciais e EAD"></div>
-            <p class="service-title">Cursos semipresenciais e EAD</p>
+            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-3.jpg" alt="Projetos Educacionais"></div>
+            <p class="service-title">Projetos Educacionais</p>
+            <p class="service-desc">A Escola SESI desenvolve inúmeros projetos voltados para os alunos da Educação Infantil ao Ensino Médio.</p>
           </a>
         </div>
       </div>
@@ -445,7 +465,328 @@
   </div>
 </section>
 
+</div><!-- /visao inicio -->
+
+<!-- ===================== VISÃO: INFORMAÇÕES =====================
+     Conteúdo provisório: as etapas de ensino, as unidades e o contato. -->
+<div class="visao" data-visao="informacoes">
+  <header class="visao-cabeca">
+    <div class="container-xl">
+      <h1>Informações</h1>
+      <p>Etapas de ensino, unidades e como falar com a escola.</p>
+    </div>
+  </header>
+
+  <section class="section visao-secao">
+    <div class="container-xl">
+      <div class="service-group-heading">
+        <span class="dot"></span>
+        <h3>Etapas</h3>
+      </div>
+      <!-- Quatro etapas na grade (1x4 no desktop, 2x2 no celular) e o EJA,
+           o quinto, embaixo na largura toda. -->
+      <ul class="modalidades etapas">
+        <li><a class="modalidade" href="#informacoes/etapas" data-sub="etapas"><i class="fa-solid fa-children" aria-hidden="true"></i><span>Educação Infantil</span></a></li>
+        <li><a class="modalidade" href="#informacoes/etapas" data-sub="etapas"><i class="fa-solid fa-pencil" aria-hidden="true"></i><span>Fundamental I</span></a></li>
+        <li><a class="modalidade" href="#informacoes/etapas" data-sub="etapas"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Fundamental II</span></a></li>
+        <li><a class="modalidade" href="#informacoes/etapas" data-sub="etapas"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Ensino Médio</span></a></li>
+        <li><a class="modalidade" href="#informacoes/etapas" data-sub="etapas"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><span>EJA</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section visao-secao">
+    <div class="container-xl">
+      <ul class="visao-lista">
+        <li><a href="#informacoes/unidades" data-sub="unidades"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Unidades</span></a></li>
+        <li><a href="#informacoes/contato" data-sub="contato"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Contato</span></a></li>
+      </ul>
+      <a class="btn btn-brand visao-botao" href="matricula.html">Matrículas 2027</a>
+    </div>
+  </section>
+
+  <!-- Os links institucionais do topbar, que no celular não aparece: aqui
+       eles têm um lugar. Só no celular (.so-celular) — no desktop já estão
+       no topbar. Os href entram quando as páginas existirem. -->
+  <section class="section visao-secao so-celular">
+    <div class="container-xl">
+      <div class="service-group-heading">
+        <span class="dot"></span>
+        <h3>Institucional</h3>
+      </div>
+      <ul class="visao-lista">
+        <li><a href="#"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span>LGPD</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Transparência</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>Sustentabilidade</span></a></li>
+        <li><a href="#"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>Portal ESG</span></a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== VISÃO: PROGRAMAS ===================== -->
+<div class="visao" data-visao="programas">
+  <header class="visao-cabeca">
+    <div class="container-xl">
+      <h1>Programas</h1>
+      <p>Ciência, tecnologia e projetos que levam a escola além da sala de aula.</p>
+    </div>
+  </header>
+
+  <section class="section visao-secao">
+    <div class="container-xl">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#programas/steam" data-sub="steam">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-1.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">STEAM</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#programas/robotica-educacional" data-sub="robotica-educacional">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-2.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">Robótica Educacional e competições</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#programas/nas" data-sub="nas">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-1.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">NAS</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#programas/nei" data-sub="nei">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-1.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">NEI</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#programas/lazuli-news" data-sub="lazuli-news">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-news-4.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">Lazúli News</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== VISÃO: EVENTOS =====================
+     A galeria em stories, que no desktop é a barra presa à base da tela,
+     aqui abre a visão. Os círculos não são escritos de novo: o conceito.js
+     copia os da .stories-bar, e tocar num deles abre o mesmo visualizador.
+     Os eventos continuam cadastrados num lugar só.
+========================================================== -->
+<div class="visao" data-visao="eventos">
+  <header class="visao-cabeca">
+    <div class="container-xl">
+      <h1>Eventos</h1>
+      <p>O que vem por aí e as fotos do que já aconteceu.</p>
+    </div>
+  </header>
+
+  <section class="section visao-secao">
+    <div class="container-xl">
+      <div class="service-group-heading">
+        <span class="dot"></span>
+        <h3>Galeria</h3>
+      </div>
+      <ul class="stories-lista eventos-galeria" aria-label="Fotos dos eventos"></ul>
+    </div>
+  </section>
+
+  <section class="section visao-secao">
+    <div class="container-xl">
+      <div class="service-group-heading">
+        <span class="dot"></span>
+        <h3>Inscrições abertas</h3>
+      </div>
+      <a class="news-card news-featured" href="#eventos/colonia-de-ferias" data-sub="colonia-de-ferias">
+        <div class="news-img">
+          <img src="../assets/img/placeholders/senai-banner-1.jpg" alt="" loading="lazy">
+          <span class="badge-brand news-badge">Evento</span>
+        </div>
+        <div class="news-body">
+          <h3>Colônia de férias</h3>
+          <p class="evento-resumo">Brincadeiras, esportes e oficinas para as crianças aproveitarem as férias na escola. Vagas limitadas.</p>
+          <span class="evento-mais">Saiba mais <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section visao-secao">
+    <div class="container-xl">
+      <div class="service-group-heading">
+        <span class="dot"></span>
+        <h3>Na agenda</h3>
+      </div>
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#eventos/feira-de-ciencias" data-sub="feira-de-ciencias">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-news-3.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">Feira de Ciências</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#eventos/jornada-pedagogica" data-sub="jornada-pedagogica">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-2.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">Jornada Pedagógica</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#eventos/encontros-com-familias" data-sub="encontros-com-familias">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-banner-3.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">Encontros com famílias</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="service-card" href="#eventos/visitas-agendadas" data-sub="visitas-agendadas">
+            <div class="service-img"><img src="../assets/img/placeholders/senai-edu-2.jpg" alt="" loading="lazy"></div>
+            <p class="service-title">Visitas agendadas à escola</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
 </main>
+
+<!-- ===================== GALERIA EM STORIES =====================
+     A galeria de fotos dos eventos, no formato de stories: um círculo por
+     evento, numa barra que acompanha a rolagem colada à base da tela. Fica
+     antes do rodapé, e não fixa, para no fim da página encaixar acima dele
+     em vez de cobri-lo.
+
+     Cada evento é um <button class="story">: o nome é o próprio rótulo, a
+     data vai em data-data e as fotos em data-fotos, separadas por vírgula,
+     na ordem em que passam. A primeira é também a capa do círculo.
+     Acrescentar um evento é acrescentar um <li>; o stories.js lê a lista.
+========================================================== -->
+<section class="stories-bar" aria-label="Galeria de eventos">
+  <div class="stories-cartao">
+
+    <div class="stories-trilho">
+      <button class="stories-rolar anterior" type="button" aria-label="Eventos anteriores" disabled>
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <ul class="stories-lista">
+        <li>
+          <button class="story" type="button" data-data="16 set 2026" data-fotos="../assets/img/placeholders/senai-banner-2.jpg, ../assets/img/placeholders/senai-news-1.jpg, ../assets/img/placeholders/senai-news-2.jpg, ../assets/img/placeholders/senai-tech-1.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-banner-2.jpg" alt=""></span>
+            <span class="story-nome">Fórum de Óleo e Gás</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="5 set 2026" data-fotos="../assets/img/placeholders/senai-news-3.jpg, ../assets/img/placeholders/senai-edu-1.jpg, ../assets/img/placeholders/senai-edu-2.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-news-3.jpg" alt=""></span>
+            <span class="story-nome">Feirão da Empregabilidade</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="28 ago 2026" data-fotos="../assets/img/placeholders/senai-tech-2.jpg, ../assets/img/placeholders/senai-tech-3.jpg, ../assets/img/placeholders/senai-tech-4.jpg, ../assets/img/placeholders/senai-banner-1.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-tech-2.jpg" alt=""></span>
+            <span class="story-nome">Inova SENAI</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="20 ago 2026" data-fotos="../assets/img/placeholders/senai-prog-1.jpg, ../assets/img/placeholders/senai-prog-2.jpg, ../assets/img/placeholders/senai-edu-3.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-prog-1.jpg" alt=""></span>
+            <span class="story-nome">WorldSkills</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="9 ago 2026" data-fotos="../assets/img/placeholders/senai-banner-3.jpg, ../assets/img/placeholders/senai-edu-4.jpg, ../assets/img/placeholders/senai-news-4.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-banner-3.jpg" alt=""></span>
+            <span class="story-nome">Mundo SENAI</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="25 jul 2026" data-fotos="../assets/img/placeholders/senai-prog-3.jpg, ../assets/img/placeholders/senai-prog-4.jpg, ../assets/img/placeholders/senai-edu-5.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-prog-3.jpg" alt=""></span>
+            <span class="story-nome">Olimpíada do Conhecimento</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="12 jul 2026" data-fotos="../assets/img/placeholders/senai-banner-4.jpg, ../assets/img/placeholders/senai-edu-6.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-banner-4.jpg" alt=""></span>
+            <span class="story-nome">Saga SENAI</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="30 jun 2026" data-fotos="../assets/img/placeholders/senai-news-5.jpg, ../assets/img/placeholders/senai-edu-1.jpg, ../assets/img/placeholders/senai-prog-1.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-news-5.jpg" alt=""></span>
+            <span class="story-nome">Formatura da Aprendizagem Industrial</span>
+          </button>
+        </li>
+      </ul>
+      <button class="stories-rolar proximo" type="button" aria-label="Mais eventos">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="stories-cabeca">
+      <i class="fa-solid fa-images" aria-hidden="true"></i>
+      <div>
+        <strong>Galeria</strong>
+        <span>Fotos dos eventos</span>
+      </div>
+    </div>
+
+    <button class="stories-recolher" type="button" aria-expanded="true" aria-label="Recolher galeria">
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- WhatsApp, flutuando ao lado da galeria (só no desktop: no celular a
+       barra some e o canto é do botão de opções). O número entra no href,
+       no formato https://wa.me/5596XXXXXXXXX. -->
+  <a class="whatsapp-flutuante" href="#" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+  </a>
+</section>
+
+<!-- O visualizador: um só, preenchido pelo stories.js com o evento aberto. -->
+<div class="story-viewer" role="dialog" aria-modal="true" aria-labelledby="storyTitulo" hidden>
+  <div class="story-fundo"></div>
+
+  <button class="story-seta anterior" type="button" aria-label="Foto anterior">
+    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+  </button>
+
+  <div class="story-quadro">
+    <div class="story-desfoque" aria-hidden="true"></div>
+    <img class="story-foto" src="" alt="">
+
+    <div class="story-topo">
+      <div class="story-progresso" aria-hidden="true"></div>
+      <div class="story-info">
+        <span class="story-anel"><img class="story-capa" src="" alt=""></span>
+        <div class="story-textos">
+          <strong id="storyTitulo"></strong>
+          <span class="story-data"></span>
+        </div>
+        <button class="story-botao story-pausar" type="button" aria-label="Pausar">
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+        </button>
+        <button class="story-botao story-fechar" type="button" aria-label="Fechar galeria">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toque à esquerda volta, à direita avança, como nos stories. Para
+         teclado e leitor de tela, quem faz isso são as setas laterais. -->
+    <div class="story-toque anterior" aria-hidden="true"></div>
+    <div class="story-toque proximo" aria-hidden="true"></div>
+
+    <p class="story-contador" aria-live="polite"></p>
+  </div>
+
+  <button class="story-seta proximo" type="button" aria-label="Próxima foto">
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+  </button>
+</div>
 
 <!-- ===================== FOOTER ===================== -->
 <footer class="site-footer">
@@ -512,8 +853,43 @@
   </div>
 </footer>
 
+<!-- ===================== BARRA DE ABAS (MOBILE) =====================
+     No celular a página é um app de cinco visões, como o Instagram: cada aba
+     troca o conteúdo inteiro do <main>, e não abre mais um menu. Início vem
+     primeiro porque é o que se espera de um app — antes, voltar à home era
+     tocar na marca, o que ninguém adivinha. O Institucional deixou de ser
+     aba e passou a ser um grupo dentro das opções de Início.
+
+     O círculo central é o CTA do público e também é uma visão; o conceito.js
+     troca rótulo e ícone junto com o do navbar. O href fica como reserva
+     para quem não tem JavaScript.
+========================================================== -->
+<nav class="mobile-tabbar" aria-label="Navegação principal">
+  <a class="mobile-tab" href="#inicio" data-visao="inicio">
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
+  </a>
+  <a class="mobile-tab" href="#informacoes" data-visao="informacoes">
+    <i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Informações</span>
+  </a>
+  <!-- O botão central é o mesmo CTA do navbar e leva direto à página de
+       Matrícula (matricula.html, nos dois sites de pessoa física). Não é
+       uma visão. -->
+  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="matricula.html">
+    <span class="tab-cta-circle"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></span>
+    <span class="tab-cta-label">Matrícula</span>
+  </a>
+  <a class="mobile-tab" href="#programas" data-visao="programas">
+    <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span>
+  </a>
+  <a class="mobile-tab" href="#eventos" data-visao="eventos">
+    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span>
+  </a>
+</nav>
+
+
 <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="../assets/js/main.js"></script>
 <script src="conceito.js"></script>
+<script src="stories.js"></script>
 
 </body></html>
