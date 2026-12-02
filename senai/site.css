@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Conceito 2 — variação do conceito/ com o topo reorganizado
-   Três diferenças em relação ao primeiro:
+   SENAI Amapá — a identidade do site (o template do style.css com o topo reorganizado)
+   Três diferenças em relação a ele:
 
    - o topbar também é fixo, então as três barras sobem juntas e param no
      topo empilhadas;
@@ -9,7 +9,7 @@
    - o público é um toggle de duas posições, não um botão que alterna.
 
    Navegação em dois níveis sobre a identidade do site
-   Tudo que é cor, tipografia e componente vem de assets:1/css/style.css. Aqui
+   Tudo que é cor, tipografia e componente vem de assets/css/style.css. Aqui
    só existe o que o template não tem:
 
    1. a aba de público no topbar (pessoa / empresa);
@@ -18,7 +18,7 @@
       de cards abaixo do header e aqui viram a segunda barra, trocando de
       conjunto conforme o menu ativo.
 
-   Comportamento em conceito.js. O resto (busca, acessibilidade, banner em
+   Comportamento em site.js. O resto (busca, acessibilidade, banner em
    accordion, menu mobile) continua vindo de assets/js/main.js.
    ========================================================================== */
 
@@ -117,7 +117,7 @@ body[data-publico="empresa"] {
 /* O padding vertical sai do container e vai para os itens: a aba precisa
    poder tocar a borda de baixo do topbar, que é onde o navbar começa. */
 /* As três barras são fixas e param empilhadas: o topbar em 0, e o navbar e
-   a faixa nos deslocamentos que o conceito.js mede. O z-index cresce de
+   a faixa nos deslocamentos que o site.js mede. O z-index cresce de
    baixo para cima, para a barra de cima passar por cima da de baixo. */
 .topbar {
   /*position: sticky;
@@ -280,7 +280,7 @@ body[data-publico="empresa"] .publico-toggle::before { transform: translateY(100
 /* ==========================================================================
    NÍVEL 1 — o menu marca a seção, em vez de abrir painel
    ========================================================================== */
-/* O `top` vem medido do topbar pelo conceito.js; o valor aqui é só a
+/* O `top` vem medido do topbar pelo site.js; o valor aqui é só a
    reserva para quando não houver JS. */
 .mainnav {
   background-color: var(--superficie-nav);
@@ -328,7 +328,7 @@ body[data-publico="empresa"] .publico-toggle::before { transform: translateY(100
   position: sticky;
   /* Acompanha o navbar quando a página rola: as duas barras sobem juntas e o
      segundo nível nunca fica órfão do primeiro. O valor exato é a altura
-     medida do navbar, escrita pelo conceito.js; este é só o palpite para
+     medida do navbar, escrita pelo site.js; este é só o palpite para
      quando não houver JS. */
   top: 138px;
   z-index: 1029;
@@ -1065,7 +1065,7 @@ html.story-aberto { overflow: hidden; }
    Troca de página
    A página que sai some num fade curto; a que entra aparece — no celular a
    tela inteira em fade, como num app, e no desktop os blocos sobem um a
-   um, em cascata. As classes são postas e tiradas pelo conceito.js.
+   um, em cascata. As classes são postas e tiradas pelo site.js.
    ----------------------------------------------------------------------- */
 .visao.saindo {
   opacity: 0;
@@ -1468,7 +1468,7 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
     display: flex;
     flex-direction: column;
     position: fixed;
-    /* O conceito.js escreve o `top` da faixa em linha; aqui ela não é mais
+    /* O site.js escreve o `top` da faixa em linha; aqui ela não é mais
        faixa, e quem a prende é a base. */
     top: auto !important;
     left: 0;
@@ -1801,7 +1801,7 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
    arredondados, que se destaca do fundo branco da página, com o avatar e
    o título no cabeçalho, a foto e a legenda. O que o post tem a mais que o
    card — avatar, categoria, "Ler notícia completa", contador, pausa,
-   setas e bolinhas — é posto pelo conceito.js.
+   setas e bolinhas — é posto pelo site.js.
 
    Daqui vale para as duas versões; como os posts se arrumam — um por linha
    no celular, lado a lado no desktop — vem logo abaixo e no bloco da home

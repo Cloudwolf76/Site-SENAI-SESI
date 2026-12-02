@@ -1,28 +1,28 @@
 /**
- * Conceito 2 — navegação em dois níveis, com o topo reorganizado
+ * Site — navegação em dois níveis, com o topo reorganizado
  *
- * O estado é um par (menu, atalho) dentro de um público. O nível 1 — as abas
- * do navbar — troca o conjunto de atalhos da barra de baixo; o nível 2 é o
- * atalho escolhido dentro daquele conjunto; e o público, na aba do topbar,
- * troca a superfície do navbar e o CTA.
+ * O estado é um par (menu, atalho). O nível 1 — as abas do navbar — troca a
+ * página e o conjunto de atalhos da barra de baixo; o nível 2 é o atalho
+ * escolhido dentro daquele conjunto.
  *
- * No celular há ainda a visão: a página é um app de cinco telas, uma por aba
- * da barra de baixo, e só a tela da aba atual aparece. A visão quase sempre
- * é a do menu — a exceção é o Institucional, que vive dentro de Início, e o
- * CTA central, que é uma visão sem menu próprio. O botão flutuante abre, de
- * baixo para cima, o nível 2 da visão em que se está.
+ * No celular há ainda a visão: a página é um app de quatro telas, uma por
+ * aba da barra de baixo, e só a tela da aba atual aparece; o botão central
+ * (Matrícula) é um link para a página, e não uma tela. A visão é a do menu
+ * — a exceção é o Institucional, que vive dentro de Início. Cada tela já
+ * mostra as opções do seu menu, então aqui não há botão de opções: o
+ * código da folha fica, mas sem o botão nada a abre.
  *
  * Os rótulos não estão aqui: quantos atalhos cada menu tem e como se chamam
  * está no HTML, em <ul class="submenu" data-de="...">. Acrescentar um menu é
  * acrescentar um <li> no nível 1 e um <ul> no nível 2 — o script lê os dois.
  *
- * A URL guarda o estado inteiro como #publico/menu/atalho, então recarregar,
- * voltar no histórico ou compartilhar o link cai no mesmo lugar. A visão do
- * CTA, que não tem menu, aparece no lugar dele como "cursos-disponiveis".
+ * A URL guarda o estado inteiro como #menu/atalho, então recarregar, voltar
+ * no histórico ou compartilhar o link cai no mesmo lugar.
  *
- * Muda em relação ao conceito/: a marca vive no topbar, o topbar também é
- * fixo (então há três alturas a encaixar, não uma) e o público é um toggle
- * de duas posições em vez de um botão que alterna.
+ * Esta é a casa do SESI, e é só o site de Educação e Cultura: Saúde e
+ * Esportes terá um site à parte. Por isso não há seletor de público — o
+ * body fica sempre em data-publico="voce", de onde o CSS tira as cores — e
+ * o CTA (Matrícula) está escrito no HTML.
  *
  * O resto do comportamento da página — busca, acessibilidade, links
  * institucionais e o banner em accordion — continua vindo de
@@ -32,76 +32,38 @@
   "use strict";
 
   /* --------------------------------------------------------------------
-     Público — "Para você" / "Para empresa"
-     As duas opções ficam à vista no toggle; o script só marca qual está
-     apertada. Não há mais rótulo nem ícone a reescrever.
-     -------------------------------------------------------------------- */
-  var PUBLICOS = {
-    voce: {
-      nome: "Para você",
-      cta: { rotulo: "Cursos Disponíveis", href: "../para-voce/cursos/index.html", icone: "fa-book-open" }
-    },
-    empresa: {
-      nome: "Para empresa",
-      cta: { rotulo: "Agende uma consulta", href: "#", icone: "fa-calendar-check" }
-    }
-  };
-
-  /* --------------------------------------------------------------------
      Visões do celular
      Qual tela cada menu mostra, qual menu cada tela ativa e quais conjuntos
      de atalhos o botão de opções de cada tela abre. O Institucional não tem
-     aba: é um grupo dentro das opções de Início.
+     aba, nem no celular nem no desktop: é um grupo de Início (MENU_PAI) —
+     na folha de opções de Início e, no desktop, na faixa de atalhos dele.
      -------------------------------------------------------------------- */
-  /* Cada público tem a sua árvore de menus, e cada menu é uma página
-     (visão) com o mesmo nome. Início e Eventos são dos dois públicos.
-     Os menus que não cabem na barra do celular dividem a última aba, que
-     abre um menu para cima (tabbar.js): Programas e Eventos em "Para
-     você"; Hub de Inovação, Observatório, Programas e Eventos em "Para
-     empresa". */
-  var MENUS = [
-    "inicio",
-    // Para você
-    "educacao-profissional", "espaco-do-estudante", "programas",
-    // Para empresa
-    "educacao-corporativa", "solucoes-para-industria", "hub-de-inovacao",
-    "observatorio-da-industria", "programas-industria",
-    // Os dois
-    "eventos"
-  ];
-  var VISAO_DO_MENU = { institucional: "inicio" };
-  var MENU_DA_VISAO = { destaque: "inicio" };
+  var VISAO_DO_MENU = {
+    inicio: "inicio",
+    institucional: "inicio",
+    informacoes: "informacoes",
+    programas: "programas",
+    eventos: "eventos"
+  };
+  var MENU_DA_VISAO = {
+    inicio: "inicio",
+    informacoes: "informacoes",
+    programas: "programas",
+    eventos: "eventos"
+  };
   var OPCOES_DA_VISAO = {
     inicio: ["inicio", "institucional", "mais"],
-    destaque: []
+    informacoes: ["informacoes"],
+    programas: ["programas"],
+    eventos: ["eventos"]
   };
-  MENUS.forEach(function (id) {
-    VISAO_DO_MENU[id] = id;
-    MENU_DA_VISAO[id] = id;
-    if (!OPCOES_DA_VISAO[id]) OPCOES_DA_VISAO[id] = [id];
-  });
-  // O Institucional não tem aba, nem no celular nem no desktop: é um grupo
-  // de Início, e quem está nele vê a aba de Início marcada.
   var MENU_PAI = { institucional: "inicio" };
   function abaDe(id) { return MENU_PAI[id] || id; }
-  // Endereços de antes da árvore nova, para links antigos não caírem no
-  // Início: o menu Cursos virou Educação Profissional.
-  var MENU_ANTIGO = { cursos: "educacao-profissional" };
-  // O nome da visão do CTA no endereço, onde as outras levam o do menu.
-  var HASH_DESTAQUE = "cursos-disponiveis";
 
-  var toggle = document.querySelector(".publico-toggle");
-  var opcoesPublico = toggle ? toggle.querySelectorAll("[data-publico]") : [];
-  var cta = document.getElementById("navCta");
-  var tabCta = document.getElementById("tabCta");
-  var publicoMenu = document.querySelector(".publico-menu");
-  var publicoBotao = publicoMenu ? publicoMenu.querySelector(".publico-menu-toggle") : null;
-  var publicoAtual = publicoMenu ? publicoMenu.querySelector(".publico-menu-atual") : null;
   var nivel1 = document.getElementById("menuNivel1");
   var subbar = document.querySelector(".subbar");
   var navbar = document.querySelector(".mainnav");
   var marca = document.querySelector(".mainnav-brand");
-  var crumbRaiz = document.querySelector(".breadcrumb-modern a[data-menu]");
   var crumbMenu = document.getElementById("navCrumbMenu");
   var crumbSub = document.getElementById("navCrumbSub");
 
@@ -116,7 +78,6 @@
   var celular = window.matchMedia("(max-width: 991.98px)");
   var menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var publico = document.body.getAttribute("data-publico") || "voce";
   var menu = MENU_RAIZ;
   var atalho = null;
   var visao = "inicio";
@@ -129,35 +90,21 @@
   var botaoOpcoes = document.querySelector(".fab-opcoes");
   var folhaAberta = false;
 
-  // Um menu existe no público atual se uma das abas dele não é exclusiva
-  // do outro público. O Institucional, sem aba, vale o que vale Início.
-  function menuNoPublico(id) {
-    var abasDoMenu = nivel1.querySelectorAll('a[data-menu="' + abaDe(id) + '"]');
-    return Array.prototype.some.call(abasDoMenu, function (a) {
-      var dono = a.closest("[data-so-publico]");
-      return !dono || dono.getAttribute("data-so-publico") === publico;
-    });
-  }
-
   function conjuntoDe(id) {
     return subbar.querySelector('.submenu[data-de="' + id + '"]');
   }
 
+  // Um grupo sem aba própria, como o Institucional, tem o nome no rótulo
+  // do conjunto.
   function rotuloMenu(id) {
     var aba = nivel1.querySelector('a[data-menu="' + id + '"]');
-    if (aba) return aba.textContent.trim();
-    // Um grupo sem aba (o Institucional) tem o nome no próprio conjunto.
     var conjunto = conjuntoDe(id);
-    return conjunto ? (conjunto.getAttribute("aria-label") || "") : "";
+    if (aba) return aba.textContent.trim();
+    return conjunto ? conjunto.getAttribute("aria-label") || "" : "";
   }
 
-  // O nome da visão é o do menu dela, por extenso — as abas de baixo usam
-  // rótulos curtos ("Educação", "Estudante"). No CTA, o do público.
+  // O nome da visão é o rótulo da própria aba — no CTA, o do público.
   function rotuloVisao(id) {
-    if (id !== "destaque" && MENU_DA_VISAO[id]) {
-      var nome = rotuloMenu(MENU_DA_VISAO[id]);
-      if (nome) return nome;
-    }
     var aba = document.querySelector('.mobile-tabbar a[data-visao="' + id + '"]');
     var rotulo = aba && aba.querySelector(".tab-cta-label, span:last-child");
     return rotulo ? rotulo.textContent.trim() : "";
@@ -172,82 +119,9 @@
   }
 
   function escreverHash() {
-    var partes = [publico, visao === "destaque" ? HASH_DESTAQUE : menu];
+    var partes = [menu];
     if (atalho) partes.push(atalho);
     history.replaceState(null, "", "#" + partes.join("/"));
-  }
-
-  /* --------------------------------------------------------------------
-     Público
-     -------------------------------------------------------------------- */
-  function trocarPublico(id, gravarHash) {
-    if (!PUBLICOS[id]) id = "voce";
-    publico = id;
-    document.body.setAttribute("data-publico", id);
-
-    var def = PUBLICOS[id];
-    // aria-pressed, e não uma classe: num par de botões que se excluem, é o
-    // atributo que diz ao leitor de tela qual está acionado — e é dele que
-    // o CSS tira a cor da opção escolhida.
-    Array.prototype.forEach.call(opcoesPublico, function (op) {
-      op.setAttribute("aria-pressed", op.getAttribute("data-publico") === id ? "true" : "false");
-    });
-    if (cta) {
-      cta.textContent = def.cta.rotulo;
-      cta.setAttribute("href", def.cta.href);
-    }
-    // O botão central da barra de baixo é o mesmo CTA, com ícone.
-    if (tabCta) {
-      tabCta.setAttribute("href", def.cta.href);
-      var rotuloTab = tabCta.querySelector(".tab-cta-label");
-      var iconeTab = tabCta.querySelector(".tab-cta-circle i");
-      if (rotuloTab) rotuloTab.textContent = def.cta.rotulo;
-      if (iconeTab) iconeTab.className = "fa-solid " + def.cta.icone;
-    }
-    if (crumbRaiz) crumbRaiz.textContent = def.nome;
-    if (publicoAtual) publicoAtual.textContent = def.nome;
-    rotularBotaoOpcoes();
-
-    if (gravarHash !== false) escreverHash();
-  }
-
-  if (toggle) {
-    toggle.addEventListener("click", function (e) {
-      var opcao = e.target.closest("[data-publico]");
-      if (!opcao) return;
-      trocarPublico(opcao.getAttribute("data-publico"));
-      // Cada público tem os seus menus: se a página atual não existe no
-      // outro, a troca leva ao Início dele.
-      if (visao !== "destaque" && !menuNoPublico(menu)) irPara("inicio", MENU_RAIZ, null);
-      // No celular o toggle é o painel do dropdown: escolher fecha.
-      abrirPublicoMenu(false);
-    });
-  }
-
-  /* --------------------------------------------------------------------
-     Dropdown do público (só no celular)
-     No desktop o botão não aparece e a classe não muda nada; no celular
-     ela é o que mostra o toggle, como painel sob o botão.
-     -------------------------------------------------------------------- */
-  function abrirPublicoMenu(abrir) {
-    if (!publicoMenu || !publicoBotao) return;
-    publicoMenu.classList.toggle("aberto", abrir);
-    publicoBotao.setAttribute("aria-expanded", abrir ? "true" : "false");
-  }
-
-  if (publicoBotao) {
-    publicoBotao.addEventListener("click", function () {
-      abrirPublicoMenu(!publicoMenu.classList.contains("aberto"));
-    });
-    document.addEventListener("click", function (e) {
-      if (!e.target.closest(".publico-menu")) abrirPublicoMenu(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && publicoMenu.classList.contains("aberto")) {
-        abrirPublicoMenu(false);
-        publicoBotao.focus();
-      }
-    });
   }
 
   /* --------------------------------------------------------------------
@@ -287,9 +161,11 @@
     if (marca) marca.setAttribute("aria-current", menu === MENU_RAIZ ? "true" : "false");
 
     Array.prototype.forEach.call(conjuntos, function (c) {
-      c.classList.toggle("ativo", c.getAttribute("data-de") === menu);
-      // Um atalho só fica marcado no conjunto do menu atual: o Validador,
-      // por exemplo, existe em Início e em Institucional.
+      // O conjunto do menu e os dos seus grupos: Início traz junto o
+      // Institucional, e o Institucional traz junto o acesso rápido.
+      c.classList.toggle("ativo", abaDe(c.getAttribute("data-de")) === abaDe(menu));
+      // Um atalho só fica marcado no conjunto do menu atual: as Unidades,
+      // por exemplo, existem em Institucional e em Informações.
       if (c !== conjunto) marcar(c.querySelectorAll("a[data-sub]"), null, "data-sub");
     });
     marcar(opcoes, atalho, "data-sub");
@@ -309,9 +185,8 @@
 
   /* --------------------------------------------------------------------
      Visões
-     Só a .visao da aba atual aparece, no celular e no desktop; o CSS
-     esconde as outras a partir da classe. No desktop a faixa de atalhos
-     só fica aberta em Início.
+     Só a .visao da aba atual aparece; o CSS esconde as outras a partir da
+     classe. Vale para o celular e para o desktop: cada aba é uma página.
      -------------------------------------------------------------------- */
   function rotularBotaoOpcoes() {
     if (botaoOpcoes) botaoOpcoes.setAttribute("aria-label", "Opções de " + rotuloVisao(visao));
@@ -457,8 +332,7 @@
 
     // Atalho: o menu é o do conjunto em que ele está; fora de um conjunto —
     // num card da visão —, é o menu atual. A visão só muda se o atalho for
-    // de outra: no CTA, as opções são as de Cursos, e escolher uma delas
-    // não deve tirar o visitante dali.
+    // de outra.
     var barra = alvo.closest(".submenu[data-de]");
     var idMenu = barra ? barra.getAttribute("data-de") : menu;
     e.preventDefault();
@@ -493,7 +367,7 @@
      avatar, a categoria, os pontos, o contador e as setas do carrossel —
      é posto aqui; o visual e a disposição são do CSS.
      -------------------------------------------------------------------- */
-  var AVATAR = "../assets/img/logos%20SENAI/senai_cor.png";
+  var AVATAR = "../assets/img/logos%20SESI/sesi_color.png";
 
   function criarAvatar() {
     var avatar = document.createElement("span");
@@ -737,18 +611,12 @@
      Estado inicial e histórico
      -------------------------------------------------------------------- */
   function daUrl(gravarHash) {
-    var m = location.hash.match(/^#(?:(voce|empresa)\/)?([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/) || [];
-    // O público entra antes do menu: quem ativa o menu já grava o hash
-    // inteiro, e gravaria o público errado se viesse depois.
-    trocarPublico(m[1] || publico, false);
-    if (m[2] === HASH_DESTAQUE) {
-      irPara("destaque", MENU_DA_VISAO.destaque, m[3] || null, gravarHash);
-      return;
-    }
+    // Os endereços antigos traziam o site antes do menu
+    // (#educacao/programas): o prefixo ainda é aceito, e ignorado.
+    var m = location.hash.match(/^#(?:(?:educacao|saude|empresa)\/)?([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/) || [];
     // Só menus de verdade: o conjunto "mais" é um grupo da folha, não menu.
-    var pedido = MENU_ANTIGO[m[2]] || m[2];
-    var idMenu = VISAO_DO_MENU[pedido] && conjuntoDe(pedido) && menuNoPublico(pedido) ? pedido : MENU_RAIZ;
-    irPara(VISAO_DO_MENU[idMenu] || "inicio", idMenu, m[3] || null, gravarHash);
+    var idMenu = VISAO_DO_MENU[m[1]] && conjuntoDe(m[1]) ? m[1] : MENU_RAIZ;
+    irPara(VISAO_DO_MENU[idMenu] || "inicio", idMenu, m[2] || null, gravarHash);
   }
 
   window.addEventListener("popstate", function () { abrirFolha(false); daUrl(false); });

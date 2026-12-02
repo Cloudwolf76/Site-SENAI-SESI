@@ -9,11 +9,11 @@
  * ficam à vista no navbar.
  *
  * Aqui só o abrir e fechar. Para onde cada opção leva é o próprio link: na
- * home, o conceito.js troca de visão; nas outras páginas, o link navega. A
+ * home, o site.js troca de visão; nas outras páginas, o link navega. A
  * aba fica marcada pelo CSS, quando uma das opções é a página atual
- * (aria-current, que o conceito.js põe).
+ * (aria-current, que o site.js põe).
  *
- * Usado pela home (conceito2/index.html) e pelas páginas de cursos.
+ * Usado pela home (senai/index.html) e pelas páginas de cursos.
  */
 (function () {
   "use strict";

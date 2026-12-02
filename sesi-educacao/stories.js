@@ -1,5 +1,5 @@
 /**
- * Conceito 2 — galeria de eventos em formato de stories
+ * Galeria de eventos em formato de stories
  *
  * Um círculo por evento; clicar num deles abre o visualizador, que passa as
  * fotos do evento uma a uma, com as barrinhas de progresso no topo, e ao fim
@@ -36,7 +36,7 @@
   var contador = viewer.querySelector(".story-contador");
   var pausar = viewer.querySelector(".story-pausar");
 
-  var CHAVE_VISTOS = "conceito2-stories-vistos";
+  var CHAVE_VISTOS = "sesi-educacao-stories-vistos";
 
   var eventos = Array.prototype.map.call(barra.querySelectorAll(".story"), function (botao) {
     return {

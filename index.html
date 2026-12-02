@@ -2,35 +2,239 @@
 <html lang="pt-BR"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SENAI Amapá — protótipo</title>
+<title>SENAI e SESI Amapá</title>
+<meta name="description" content="Escolha o site: SENAI Amapá, SESI Educação e Cultura ou SESI Saúde.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/favicon.png">
-<!-- A raiz é só a porta de entrada do protótipo: quem chega aqui vai para o
-     conceito2, que é a versão em uso. O redirecionamento é feito em três
-     camadas porque o GitHub Pages não tem redirecionamento de servidor:
-     o <meta refresh> atende quem tem JavaScript desligado, o script atende
-     quem o tem (e sem deixar esta página no histórico, para o "voltar" do
-     navegador não cair num laço), e o link cobre quem bloqueia os dois. -->
-<meta http-equiv="refresh" content="0; url=conceito2/">
-<script>location.replace("conceito2/");</script>
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- Página de entrada: a pessoa escolhe o site. O SENAI fica à esquerda e o
+     SESI à direita — no celular, um embaixo do outro, nessa ordem. O SESI tem
+     duas casas: Educação e Cultura, que já existe, e Saúde, que ainda vai
+     ser feita e por isso aparece como "Em breve", sem link.
+
+     A identidade é a dos sites: cartões brancos com o relevo diagonal (a
+     espessura à direita e embaixo, e ao passar o mouse sobem na direção da
+     luz), ícone e título na mesma linha, a cor de cada marca. A foto de
+     fundo fica sob um véu azul translúcido com desfoque. -->
 <style>
   body {
-    margin: 0;
     min-height: 100vh;
+    margin: 0;
+    background: var(--color-blue-darker) url("assets/img/pessoas.jpg") center / cover no-repeat fixed;
+    color: #fff;
+  }
+  /* O véu: cor chapada translúcida e desfoque sobre a foto. */
+  .portal-veu {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 35, 80, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .portal {
+    position: relative;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    width: 90%;
+    max-width: 1000px;
+    margin-inline: auto;
+    padding: 3rem 0;
+  }
+
+  .portal-cabeca { margin-bottom: 2rem; text-align: center; }
+  .portal-cabeca h1 {
+    margin: 0 0 0.5rem;
+    color: #fff;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+  }
+  .portal-cabeca p { margin: 0; font-size: 1.05rem; color: rgba(255, 255, 255, 0.85); }
+
+  .portal-escolhas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .portal-escolhas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+  }
+
+  /* O cartão de cada marca: branco, com o relevo diagonal dos cards dos
+     sites. Sobre o fundo escuro a sombra de fora é mais forte. */
+  .portal-cartao {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    border: 1px solid #e3e7ef;
+    border-radius: var(--radius-lg);
+    background-color: #fff;
+    box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+                inset 1px 1px 0 #fff,
+                4px 8px 24px rgba(2, 10, 26, 0.35);
+    color: var(--color-body);
+    text-decoration: none;
+  }
+  .portal-cartao.senai { --marca: var(--color-senai); --marca-escura: var(--color-senai-dark); --marca-rgb: 232, 73, 16; }
+  .portal-cartao.sesi  { --marca: var(--color-sesi);  --marca-escura: var(--color-sesi-dark);  --marca-rgb: 82, 174, 50; }
+
+  /* O cartão é uma coluna flex, que estica os filhos na largura: a marca
+     não pode esticar, senão perde a proporção. Ela fica com a largura que
+     a altura lhe dá, e nunca maior que o cartão. */
+  .portal-logo {
+    display: block;
+    align-self: flex-start;
+    height: 44px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+    margin-bottom: 1.25rem;
+  }
+  .portal-texto { margin: 0 0 1.5rem; font-size: 0.98rem; }
+
+  /* O SENAI é um site só: o cartão inteiro é o link, e o pé dele tem a
+     cara do botão de ação. */
+  a.portal-cartao { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  a.portal-cartao:hover,
+  a.portal-cartao:focus-visible {
+    transform: translate(-3px, -3px);
+    box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+                inset 1px 1px 0 #fff,
+                8px 14px 30px rgba(2, 10, 26, 0.45);
+  }
+  .portal-entrar {
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    color: #1c2733;
-    background-color: #f4f6fa;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding: 0.85rem 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--marca);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
   }
-  img { width: 200px; height: auto; }
-  a { color: #164194; font-weight: 700; }
+  a.portal-cartao:hover .portal-entrar { background-color: var(--marca-escura); }
+
+  /* O SESI tem duas casas: cada uma é uma opção dentro do cartão, com o
+     ícone e o nome na mesma linha e a descrição embaixo. */
+  .portal-opcoes { display: grid; gap: 0.75rem; margin-top: auto; }
+  .portal-opcao {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.85rem;
+    row-gap: 0.15rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid #e3e7ef;
+    border-radius: var(--radius-md);
+    background-color: #fff;
+    box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+                inset 1px 1px 0 #fff,
+                2px 3px 6px rgba(13, 44, 102, 0.07);
+    color: var(--color-body);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .portal-opcao-icone {
+    grid-row: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: var(--radius-md);
+    background-color: rgba(var(--marca-rgb), 0.12);
+    color: var(--marca);
+    font-size: 1.15rem;
+  }
+  .portal-opcao strong { color: var(--color-ink); font-size: 1.02rem; }
+  .portal-opcao small { grid-column: 2; font-size: 0.86rem; }
+  .portal-opcao-seta { grid-row: span 2; color: var(--marca); }
+  a.portal-opcao:hover,
+  a.portal-opcao:focus-visible {
+    transform: translate(-3px, -3px);
+    border-color: rgba(var(--marca-rgb), 0.5);
+    box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+                inset 1px 1px 0 #fff,
+                6px 8px 16px rgba(13, 44, 102, 0.12);
+  }
+  /* Ainda não existe: cinza, sem link, com o selo "Em breve". */
+  .portal-opcao.indisponivel {
+    background-color: var(--color-bg-soft);
+    box-shadow: none;
+    cursor: default;
+  }
+  .portal-opcao.indisponivel .portal-opcao-icone { background-color: #e6e9ef; color: #8a93a3; }
+  .portal-opcao.indisponivel strong,
+  .portal-opcao.indisponivel small { opacity: 0.75; }
+  .portal-selo {
+    grid-row: span 2;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: #e6e9ef;
+    color: #5b6475;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  a.portal-cartao:focus-visible,
+  a.portal-opcao:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.portal-cartao:hover, a.portal-cartao:focus-visible,
+    a.portal-opcao:hover, a.portal-opcao:focus-visible { transform: none; }
+  }
+  @media (max-width: 575.98px) {
+    .portal { padding: 2rem 0; }
+    .portal-cartao { padding: 1.35rem; }
+    .portal-logo { height: 38px; }
+  }
 </style>
 </head>
 <body>
-  <img src="assets/img/logos%20SENAI/senai_cor_ass.png" alt="SENAI Amapá">
-  <p>Abrindo o protótipo… <a href="conceito2/">Entrar agora</a></p>
+
+<div class="portal-veu" aria-hidden="true"></div>
+
+<main class="portal">
+  <header class="portal-cabeca">
+    <h1>Bem-vindo!</h1>
+    <p>Escolha o site que você quer acessar.</p>
+  </header>
+
+  <div class="portal-escolhas">
+    <a class="portal-cartao senai" href="senai/index.html">
+      <img class="portal-logo" src="assets/img/logos%20SENAI/senai_cor_ass.png" alt="SENAI — Serviço Nacional de Aprendizagem Industrial">
+      <p class="portal-texto">Educação profissional, cursos técnicos e soluções para a indústria.</p>
+      <span class="portal-entrar">Entrar no site do SENAI <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+
+    <section class="portal-cartao sesi" aria-label="SESI">
+      <img class="portal-logo" src="assets/img/logos%20SESI/sesi_color_ass.png" alt="SESI — Serviço Social da Indústria">
+      <p class="portal-texto">A Escola SESI e a saúde e segurança de quem trabalha na indústria.</p>
+      <div class="portal-opcoes">
+        <a class="portal-opcao" href="sesi-educacao/index.html">
+          <span class="portal-opcao-icone"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+          <strong>SESI Educação</strong>
+          <i class="fa-solid fa-arrow-right portal-opcao-seta" aria-hidden="true"></i>
+          <small>Escola SESI, educação e cultura</small>
+        </a>
+        <div class="portal-opcao indisponivel" aria-disabled="true">
+          <span class="portal-opcao-icone"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+          <strong>SESI Saúde</strong>
+          <span class="portal-selo">Em breve</span>
+          <small>Saúde e segurança na indústria</small>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
 </body></html>

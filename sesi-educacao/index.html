@@ -2,15 +2,15 @@
 <html lang="pt-BR"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conceito 2 — SESI Amapá</title>
-<meta name="description" content="Conceito 2 no SESI Educação e Cultura: mesma estrutura do conceito do SENAI, com a cor e as marcas da casa.">
+<title>SESI Amapá — Educação e Cultura</title>
+<meta name="description" content="SESI Amapá — Educação e Cultura: Escola SESI, programas e eventos.">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
-<!-- A identidade vem inteira do site; conceito.css só acrescenta os dois
+<!-- A identidade vem inteira do site; site.css só acrescenta os dois
      níveis da barra, a aba de público e os atalhos em faixa. -->
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="conceito.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body class="site-sesi" data-menu="inicio" data-visao="inicio" data-publico="voce">
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -20,7 +20,7 @@
   <div class="container-xl">
     <!-- O SENAI é a outra casa da instituição, não uma seção desta: fica
          fora da lista de links, à esquerda do seletor de público. -->
-    <a class="senai-link" href="../conceito2/index.html">
+    <a class="senai-link" href="../senai/index.html">
       <img src="../assets/img/logos%20SENAI/senai_branco.png" alt="SENAI Amapá">
     </a>
 
@@ -148,7 +148,7 @@
 
       <!-- Os links institucionais do topbar, que no celular sai de cena:
            aqui eles entram na folha de Início, no grupo "Mais". São páginas
-           próprias, e não atalhos — sem data-sub, o conceito.js deixa o link
+           próprias, e não atalhos — sem data-sub, o site.js deixa o link
            navegar. Mantenha esta lista igual à do topbar. -->
       <ul class="submenu" data-de="mais" aria-label="Mais">
         <li><a class="atalho" href="#"><i class="fa-solid fa-user-shield"></i><span>LGPD</span></a></li>
@@ -219,7 +219,7 @@
 <!-- ===================== BANNER =====================
      No desktop, o accordion inclinado. No celular os mesmos cards viram
      banners lado a lado, com cantos arredondados e margem estreita, que se
-     passam com o dedo; as bolinhas embaixo são postas pelo conceito.js.
+     passam com o dedo; as bolinhas embaixo são postas pelo site.js.
 ========================================================== -->
 <section class="hero-gallery">
   <div class="container-xl" id="card-accordion">
@@ -278,7 +278,7 @@
      categoria embaixo, e o resumo (.news-resumo) é a legenda do post,
      aberta pela data da notícia (<time>, no formato "4 de novembro"). O
      avatar, a categoria e o "Ler notícia completa" são postos pelo
-     conceito.js.
+     site.js.
 
      Os resumos e as datas abaixo são provisórios do protótipo: troque
      pelos de cada notícia — a data no texto e no datetime.
@@ -291,7 +291,7 @@
     </div>
     <div class="row g-4">
       <div class="col-lg-6">
-        <a class="news-card news-featured" href="../senai-noticia.html">
+        <a class="news-card news-featured" href="#">
           <div class="news-img">
             <img src="../assets/img/placeholders/senai-news-1.jpg" alt="Fórum de fornecedores">
             <span class="badge-brand news-badge">Institucional</span>
@@ -305,7 +305,7 @@
       <div class="col-lg-6">
         <div class="row g-4">
           <div class="col-sm-6">
-            <a class="news-card" href="../senai-noticia.html">
+            <a class="news-card" href="#">
               <div class="news-img">
                 <img src="../assets/img/placeholders/senai-news-2.jpg" alt="Edital de curso técnico">
                 <span class="badge-brand news-badge">Editais</span>
@@ -317,7 +317,7 @@
             </a>
           </div>
           <div class="col-sm-6">
-            <a class="news-card" href="../senai-noticia.html">
+            <a class="news-card" href="#">
               <div class="news-img">
                 <img src="../assets/img/placeholders/senai-news-3.jpg" alt="Cursos gratuitos itinerantes">
                 <span class="badge-brand news-badge">Ações Móveis</span>
@@ -329,7 +329,7 @@
             </a>
           </div>
           <div class="col-sm-6">
-            <a class="news-card" href="../senai-noticia.html">
+            <a class="news-card" href="#">
               <div class="news-img">
                 <img src="../assets/img/placeholders/senai-news-4.jpg" alt="Olimpíada do Conhecimento">
                 <span class="badge-brand news-badge">Competição</span>
@@ -341,7 +341,7 @@
             </a>
           </div>
           <div class="col-sm-6">
-            <a class="news-card" href="../senai-noticia.html">
+            <a class="news-card" href="#">
               <div class="news-img">
                 <img src="../assets/img/placeholders/senai-news-5.jpg" alt="Parceria com indústria local">
                 <span class="badge-brand news-badge">Parcerias</span>
@@ -360,7 +360,7 @@
 
 <!-- ===================== SERVIÇOS =====================
      As três áreas do SESI, cada uma um post em carrossel que passa sozinho
-     a cada 3 segundos (conceito.js): um por linha no celular, os três lado
+     a cada 3 segundos (site.js): um por linha no celular, os três lado
      a lado no desktop (.secao-carrosseis). A descrição de cada serviço
      (.service-desc) é a legenda do slide, embaixo da foto.
 
@@ -573,7 +573,7 @@
 
 <!-- ===================== VISÃO: EVENTOS =====================
      A galeria em stories, que no desktop é a barra presa à base da tela,
-     aqui abre a visão. Os círculos não são escritos de novo: o conceito.js
+     aqui abre a visão. Os círculos não são escritos de novo: o site.js
      copia os da .stories-bar, e tocar num deles abre o mesmo visualizador.
      Os eventos continuam cadastrados num lugar só.
 ========================================================== -->
@@ -795,9 +795,9 @@
       <div class="col-6 col-md-4 footer-col">
         <h5>Cursos</h5>
         <ul>
-          <li><a href="../para-voce/cursos/index.html">Cursos disponíveis</a></li>
-          <li><a href="../para-voce/formacao-profissional/index.html">Formação Profissional</a></li>
-          <li><a href="../para-voce/modalidades-e-suporte/index.html">Modalidades e Suporte</a></li>
+          <li><a href="../senai/cursos/index.html">Cursos disponíveis</a></li>
+          <li><a href="../senai/index.html#voce/educacao-profissional">Formação Profissional</a></li>
+          <li><a href="../senai/index.html#voce/educacao-profissional">Modalidades e Suporte</a></li>
         </ul>
       </div>
       <div class="col-6 col-md-4 footer-col">
@@ -812,9 +812,9 @@
       <div class="col-6 col-md-4 footer-col">
         <h5>Para empresas</h5>
         <ul>
-          <li><a href="../para-empresa/index.html">Serviços para a indústria</a></li>
-          <li><a href="../para-empresa/educacao-corporativa/index.html">Educação Corporativa</a></li>
-          <li><a href="../para-empresa/servicos-de-tecnologia-e-inovacao/index.html">Tecnologia e Inovação</a></li>
+          <li><a href="../senai/index.html#empresa/inicio">Serviços para a indústria</a></li>
+          <li><a href="../senai/index.html#empresa/educacao-corporativa">Educação Corporativa</a></li>
+          <li><a href="../senai/index.html#empresa/solucoes-para-industria">Tecnologia e Inovação</a></li>
         </ul>
       </div>
     </div>
@@ -860,7 +860,7 @@
      tocar na marca, o que ninguém adivinha. O Institucional deixou de ser
      aba e passou a ser um grupo dentro das opções de Início.
 
-     O círculo central é o CTA do público e também é uma visão; o conceito.js
+     O círculo central é o CTA do público e também é uma visão; o site.js
      troca rótulo e ícone junto com o do navbar. O href fica como reserva
      para quem não tem JavaScript.
 ========================================================== -->
@@ -889,7 +889,7 @@
 
 <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="../assets/js/main.js"></script>
-<script src="conceito.js"></script>
+<script src="site.js"></script>
 <script src="stories.js"></script>
 
 </body></html>

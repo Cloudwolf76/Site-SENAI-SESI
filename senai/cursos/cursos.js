@@ -1,8 +1,8 @@
 /**
  * Cursos Disponíveis — o que esta página tem a mais que o main.js
  *
- * O catálogo é uma página própria, fora da home do conceito2, então o
- * conceito.js não roda aqui: ele vive das visões e dos níveis da home. O
+ * O catálogo é uma página própria, fora da home do SENAI, então o
+ * site.js não roda aqui: ele vive das visões e dos níveis da home. O
  * topo é o mesmo, e só o seletor de público precisa de comportamento —
  * aqui escolher "Para empresa" leva à home já nesse público, e no celular
  * o seletor é o painel do botão "Para você", que abre e fecha.
@@ -12,7 +12,7 @@
 (function () {
   "use strict";
 
-  var HOME = "../../conceito2/index.html";
+  var HOME = "../index.html";
   var menu = document.querySelector(".publico-menu");
   if (!menu) return;
   var botao = menu.querySelector(".publico-menu-toggle");

@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Cursos Disponíveis — o catálogo na identidade do conceito2
-   O topo, o rodapé e a barra de abas vêm do conceito2/conceito.css; os
+   Cursos Disponíveis — o catálogo na identidade nova
+   O topo, o rodapé e a barra de abas vêm do senai/site.css; os
    componentes do catálogo (chips, área, cards) do assets/css/style.css.
    Aqui só a disposição e o acabamento do catálogo.
    ========================================================================== */
 
 /* O navbar gruda no topo da tela. O template o prende a 62px (a altura
-   do topbar antigo), e na home quem zera isso é o conceito.js, que não
+   do topbar antigo), e na home quem zera isso é o site.js, que não
    roda aqui — sem isto ele descia 16px e cobria o breadcrumb. */
 .mainnav { top: 0; }
 

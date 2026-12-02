@@ -1,9 +1,9 @@
 /* ==========================================================================
    Página de curso — modelo (Informática Básica)
-   Na identidade do conceito2: os blocos brancos com o relevo diagonal dos
+   Na identidade nova: os blocos brancos com o relevo diagonal dos
    cards do catálogo (luz de cima à esquerda, espessura à direita e embaixo),
    as pílulas na cor da marca e as seções alternando branco e o cinza claro
-   do tema. O topo e o rodapé vêm do conceito.css e do cursos.css.
+   do tema. O topo e o rodapé vêm do site.css e do cursos.css.
    ========================================================================== */
 .curso {
   --relevo: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
