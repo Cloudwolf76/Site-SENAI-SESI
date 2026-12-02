@@ -294,7 +294,7 @@ body[data-publico="empresa"] .publico-toggle::before { transform: translateY(100
 }
 
 .mainnav-menu > li > a {
-  padding: 0.65rem 1.1rem;
+  padding: 0.65rem 0.8rem;
   color: var(--superficie-tinta);
   white-space: nowrap;
   /* O fundo é resposta ao ponteiro e continua rápido; a cor também muda
@@ -429,6 +429,7 @@ body[data-publico="empresa"] .publico-toggle::before { transform: translateY(100
 @media (prefers-reduced-motion: reduce) {
   .submenu.ativo { animation: none; }
 }
+
 
 /* ==========================================================================
    CORPO DA PÁGINA
@@ -893,12 +894,103 @@ html.story-aberto { overflow: hidden; }
 @media (max-width: 1399.98px) {
   .hero-gallery { overflow-x: clip; }
 }
-@media (max-width: 1199.98px) {
-  .mainnav .container-xl { gap: 0.5rem; }
-  .mainnav-menu { margin-left: 0.5rem; }
-  .mainnav-menu > li > a { padding: 0 0.7rem; font-size: 0.74rem; }
-  .cta-buttons .btn-brand { padding: 0.5rem 0.8rem; font-size: 0.78rem; }
+/* Cinco menus e o CTA na mesma linha: o CTA não quebra, e os menus vão
+   apertando com a largura — abaixo de 1600px, e de novo abaixo de 1280px,
+   quando os nomes longos ("Educação Profissional", "Espaço do Estudante")
+   passam para duas linhas. */
+/* O CTA tem a mesma largura nos dois públicos, qualquer que seja o texto:
+   "Cursos Disponíveis" é mais curto que "Agende uma consulta", e com
+   larguras diferentes o toggle de público, colado à esquerda dele,
+   pulava de lugar a cada troca. De 1600px para cima o texto cabe numa
+   linha; abaixo, os dois quebram em duas linhas, na mesma caixa. */
+@media (min-width: 992px) {
+  .cta-buttons .btn-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 11rem;
+    min-height: 2.6rem;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+  }
 }
+@media (min-width: 992px) and (max-width: 1599.98px) {
+  .cta-buttons .btn-brand { width: 7.25rem; font-size: 0.78rem; white-space: normal; }
+}
+/* O toggle de público fica colado à esquerda do CTA: os dois são a escolha
+   de "para quem" e a ação dela. O vão entre os itens da barra muda com a
+   largura (1.5rem, .75rem e .5rem), então a margem negativa o desconta
+   para sobrar sempre o mesmo .4rem entre os dois. */
+@media (min-width: 992px) {
+  .publico-menu + .cta-buttons { margin-left: calc(0.4rem - 1.5rem); }
+}
+@media (min-width: 992px) and (max-width: 1599.98px) {
+  .publico-menu + .cta-buttons { margin-left: calc(0.4rem - 0.75rem); }
+}
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .publico-menu + .cta-buttons { margin-left: calc(0.4rem - 0.5rem); }
+}
+@media (max-width: 1599.98px) {
+  .mainnav .container-xl { gap: 0.75rem; }
+  .mainnav-menu { margin-left: 0.5rem; gap: 0; }
+  .mainnav-menu > li > a { padding-inline: 0.5rem; font-size: 0.78rem; }
+}
+@media (max-width: 1279.98px) {
+  .mainnav .container-xl { gap: 0.5rem; }
+  .mainnav-menu { margin-left: 0.25rem; }
+  .mainnav-menu > li > a {
+    padding: 0 0.45rem;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* "Para empresa" tem sete menus, e todos ficam à vista no desktop — não há
+   "Outros" como no celular. Os nomes longos quebram em duas linhas (o <br>
+   no HTML) e a barra aperta em três degraus:
+   - de 1600px para cima, uma linha só, com os botões um pouco mais justos;
+   - entre 1200 e 1599px, mais justos ainda;
+   - abaixo de 1200px, os menus não cabem ao lado da marca, do público e do
+     CTA, e descem para uma segunda linha do navbar, na largura toda — nos
+     dois públicos, para a barra ter a mesma altura nos dois. */
+.mainnav-menu > li > a { line-height: 1.15; text-align: center; }
+@media (min-width: 992px) {
+  body[data-publico="empresa"] .mainnav-menu > li > a { padding-inline: 0.45rem; font-size: 0.8rem; }
+}
+@media (min-width: 1200px) and (max-width: 1599.98px) {
+  body[data-publico="empresa"] .mainnav-menu > li > a { padding-inline: 0.3rem; font-size: 0.74rem; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .mainnav .container-xl { flex-wrap: wrap; row-gap: 0; }
+  .mainnav-menu {
+    order: 10;
+    flex: 1 0 100%;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0.15rem 0 0.6rem;
+    border-top: 1px solid color-mix(in srgb, var(--superficie-tinta) 12%, transparent);
+  }
+  .mainnav-menu > li > a,
+  body[data-publico="empresa"] .mainnav-menu > li > a { padding: 0.55rem 0.6rem 0.3rem; font-size: 0.74rem; }
+  /* Sem os menus no meio, a marca empurra o resto para a direita. */
+  .marca { margin-right: auto; }
+}
+
+/* Os dois públicos têm o navbar da mesma altura, a de "Para empresa",
+   que é a maior: trocar de público não muda o tamanho da barra. Os menus
+   de "Para você" cabem numa linha, mas reservam a altura de duas. */
+@media (min-width: 992px) {
+  .mainnav-menu > li > a { min-height: 3.2rem; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .mainnav-menu > li > a { min-height: 2.75rem; }
+}
+
 
 /* -----------------------------------------------------------------------
    Botão do menu do público — só existe no celular. No desktop o
@@ -921,10 +1013,53 @@ html.story-aberto { overflow: hidden; }
 
 /* -----------------------------------------------------------------------
    Visões
-   No desktop a página é só a de Início: as outras visões são telas do
-   celular. No celular é o bloco do MOBILE que diz qual aparece.
+   Cada aba do menu é uma página: só a visão ativa aparece, no celular e
+   no desktop. No desktop a faixa de atalhos (nível 2) só aparece em
+   Início — nas outras páginas as opções do menu já estão no corpo dela.
    ----------------------------------------------------------------------- */
-.visao:not([data-visao="inicio"]) { display: none; }
+.visao { display: none; }
+.visao.ativa { display: block; }
+@media (min-width: 992px) {
+  /* A faixa não some de uma vez: ela recolhe. É uma grade de uma linha
+     que vai de 1fr a 0fr, e como ela está no fluxo, o painel branco da
+     página sobe junto quando ela fecha e desce quando ela abre, revelando
+     o gradiente do navbar para o branco que é o fundo dela. */
+  .subbar {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .subbar .container-xl { min-height: 0; overflow: hidden; }
+  body:not([data-visao="inicio"]) .subbar {
+    grid-template-rows: 0fr;
+    padding-bottom: 0;
+  }
+  body:not([data-visao="inicio"]) .subbar .container-xl { opacity: 0; }
+  /* Só depois da carga: abrir a página já numa página interna não anima. */
+  body.transicoes .subbar {
+    transition: grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                padding-bottom 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body.transicoes .subbar .container-xl {
+    transition: opacity 0.3s ease, background-color var(--troca) ease, box-shadow var(--troca) ease;
+  }
+  /* Sem a faixa, o cabeçalho da página precisa de respiro do navbar. */
+  .visao-cabeca { padding-top: 2.5rem; }
+  /* O destaque das páginas internas (o Mundo SENAI, em Eventos)
+     deitado: a foto à esquerda, na altura dos cards ao lado, e o texto à
+     direita. Em pé, na largura toda, a foto passava de 600px de altura e
+     engolia a página. */
+  .visao:not([data-visao="inicio"]) .news-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .visao:not([data-visao="inicio"]) .news-featured .news-img { aspect-ratio: 16 / 9; }
+  .visao:not([data-visao="inicio"]) .news-featured .news-body { padding: 2rem 2.25rem; }
+
+  /* A galeria da página Eventos é a do celular: no desktop ela já está na
+     barra presa à base da tela, e apareceria duas vezes. */
+  .visao-secao:has(.eventos-galeria) { display: none; }
+}
 
 /* -----------------------------------------------------------------------
    Troca de página
@@ -954,6 +1089,8 @@ html.story-aberto { overflow: hidden; }
   .visao.entrando > :nth-child(n+4) { animation-delay: 0.18s; }
 }
 @media (prefers-reduced-motion: reduce) {
+  body.transicoes .subbar,
+  body.transicoes .subbar .container-xl { transition: none; }
   .visao.saindo { transition: none; }
   .visao.entrando,
   .visao.entrando > * { animation: none; }
@@ -1013,6 +1150,109 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
 
 .visao-cursos { margin-bottom: 1.25rem; }
 .visao-botao { display: block; width: 100%; text-align: center; }
+
+/* Últimos editais (Educação Profissional): cada edital é um bloco branco
+   com o relevo diagonal dos cards do catálogo de cursos — a espessura na
+   direita e na base, e ao passar o mouse ele sobe na direção da luz.
+   Ícone e título na mesma linha, o resumo embaixo e, no pé, a situação e a
+   data. Um por linha no celular, três lado a lado a partir do tablet. */
+.editais {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .editais { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+}
+.edital {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.1rem 1.2rem 1rem;
+  border: 1px solid #e3e7ef;
+  border-radius: var(--radius-lg);
+  background-color: #fff;
+  box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+              inset 1px 1px 0 #fff,
+              2px 3px 6px rgba(13, 44, 102, 0.07);
+  color: var(--color-body);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.edital:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+              inset 1px 1px 0 #fff,
+              6px 8px 16px rgba(13, 44, 102, 0.12);
+}
+.edital-cabeca {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.8rem;
+}
+.edital-cabeca > i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(var(--brand-rgb), 0.1);
+  color: var(--brand);
+  font-size: 1.1rem;
+}
+.edital-numero {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted, #6b7487);
+}
+.edital h4 {
+  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+.edital-resumo { flex: 1 1 auto; margin: 0.75rem 0 0.9rem; font-size: 0.9rem; }
+.edital-pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #edf0f5;
+  font-size: 0.8rem;
+}
+.edital-pe time { color: var(--color-muted, #6b7487); }
+.edital-situacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.edital-situacao::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+.edital-situacao.aberto { background-color: #e5f5ec; color: #1a7f47; }
+.edital-situacao.retificado { background-color: #fff1e0; color: #a85a00; }
+.edital-situacao.encerrado { background-color: #eef0f4; color: #5b6475; }
+@media (prefers-reduced-motion: reduce) {
+  .edital:hover { transform: none; }
+}
 
 /* Os serviços para empresa, como uma lista de app. */
 .visao-lista {
@@ -1191,6 +1431,12 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
   .fab-opcoes:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
   /* Com a folha aberta quem fecha é ela; o botão some por baixo. */
   body.nivel2-aberto .fab-opcoes {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+  }
+  /* Com o menu de Programas e Eventos aberto, o botão ficaria por trás dele. */
+  body:has(.tab-grupo.aberto) .fab-opcoes {
     opacity: 0;
     transform: scale(0.8);
     pointer-events: none;
@@ -1454,6 +1700,79 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
     overflow: visible;
   }
 
+  /* --- Aba que abre um menu para cima: Programas e Eventos --------------
+     A estrutura tem cinco menus e a barra só cabe quatro abas e o CTA:
+     os dois dividem a última, que abre um menu com as duas opções logo
+     acima dela (tabbar.js). Ela fica marcada quando se está em qualquer
+     uma das duas. */
+  .tab-grupo { position: relative; display: flex; min-width: 0; }
+  .tab-grupo-botao {
+    flex: 1 1 auto;
+    border: 0;
+    background: none;
+    font-family: inherit;
+  }
+  .tab-grupo:has(a[aria-current="true"]) .tab-grupo-botao,
+  .tab-grupo.aberto .tab-grupo-botao { opacity: 1; color: var(--brand); }
+  body[data-publico="empresa"] .tab-grupo:has(a[aria-current="true"]) .tab-grupo-botao,
+  body[data-publico="empresa"] .tab-grupo.aberto .tab-grupo-botao { color: #fff; }
+  .tab-grupo:has(a[aria-current="true"]) .tab-grupo-botao::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background-color: var(--brand);
+  }
+
+  .tab-grupo-menu {
+    position: absolute;
+    right: 0.5rem;
+    bottom: calc(100% + 0.6rem);
+    z-index: 1;
+    min-width: 11.5rem;
+    margin: 0;
+    padding: 0.4rem;
+    list-style: none;
+    background-color: #fff;
+    border: 1px solid #e5e9f1;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0.8rem 2rem rgba(13, 44, 102, 0.18),
+                0 0.15rem 0.4rem rgba(13, 44, 102, 0.08);
+    transform-origin: bottom right;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5rem) scale(0.96);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  }
+  .tab-grupo.aberto .tab-grupo-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+  }
+  .tab-grupo-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
+    color: var(--color-blue);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .tab-grupo-menu a span { white-space: nowrap; }
+  .tab-grupo-menu a i { width: 1.25rem; font-size: 1.05rem; text-align: center; color: var(--brand); }
+  .tab-grupo-menu a:active,
+  .tab-grupo-menu a:hover { background-color: var(--color-bg-soft); }
+  .tab-grupo-menu a[aria-current="true"] {
+    background-color: rgba(var(--brand-rgb), 0.1);
+    color: var(--brand);
+  }
+
   /* O conteúdo precisa poder rolar até o fim sem ficar sob a barra. */
   body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
 
@@ -1465,6 +1784,8 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
     -webkit-backdrop-filter: none !important;
   }
   body.high-contrast .mobile-tab { color: #fff !important; }
+  body.high-contrast .tab-grupo-menu { background-color: #000 !important; border-color: #fff !important; }
+  body.high-contrast .tab-grupo-menu a { color: #fff !important; }
   body.high-contrast .mobile-tab[aria-current="true"] { color: #ffe680 !important; }
   body.high-contrast .tab-cta-circle {
     background-color: #000 !important;

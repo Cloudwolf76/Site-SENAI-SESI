@@ -72,6 +72,14 @@
       <img class="marca-sobre-escuro" src="../../assets/img/logos%20SENAI/senai_branco_ass.png" alt="">
     </a>
 
+    <ul class="mainnav-menu" id="menuNivel1">
+      <li><a href="../../conceito2/index.html#voce/inicio">Início</a></li>
+      <li><a href="../../conceito2/index.html#voce/educacao-profissional" aria-current="true">Educação Profissional</a></li>
+      <li><a href="../../conceito2/index.html#voce/espaco-do-estudante">Espaço do Estudante</a></li>
+      <li><a href="../../conceito2/index.html#voce/programas">Programas</a></li>
+      <li><a href="../../conceito2/index.html#voce/eventos">Eventos</a></li>
+    </ul>
+
     <!-- Público como toggle de duas posições, e não um botão que alterna:
          com um botão só não dá para saber se o rótulo é onde se está ou
          para onde se vai. Aqui as duas opções ficam à vista e o polegar
@@ -93,13 +101,6 @@
         </button>
       </div>
     </div>
-
-    <ul class="mainnav-menu" id="menuNivel1">
-      <li><a href="../../conceito2/index.html#voce/institucional">Institucional</a></li>
-      <li><a href="../../conceito2/index.html#voce/cursos" aria-current="true">Cursos</a></li>
-      <li><a href="../../conceito2/index.html#voce/programas">Programas</a></li>
-      <li><a href="../../conceito2/index.html#voce/eventos">Eventos</a></li>
-    </ul>
 
     <div class="cta-buttons">
       <a class="btn-brand" id="navCta" href="index.html" aria-current="page">Cursos Disponíveis</a>
@@ -617,23 +618,30 @@
   <a class="mobile-tab" href="../../conceito2/index.html#voce/inicio">
     <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
   </a>
-  <a class="mobile-tab" href="../../conceito2/index.html#voce/cursos">
-    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Cursos</span>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/educacao-profissional">
+    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Educação</span>
   </a>
   <a class="mobile-tab mobile-tab-cta" id="tabCta" href="index.html" aria-current="true">
     <span class="tab-cta-circle"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
     <span class="tab-cta-label">Cursos Disponíveis</span>
   </a>
-  <a class="mobile-tab" href="../../conceito2/index.html#voce/programas">
-    <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span>
+  <a class="mobile-tab" href="../../conceito2/index.html#voce/espaco-do-estudante">
+    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Estudante</span>
   </a>
-  <a class="mobile-tab" href="../../conceito2/index.html#voce/eventos">
-    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span>
-  </a>
+  <div class="tab-grupo">
+    <button class="mobile-tab tab-grupo-botao" type="button" aria-expanded="false" aria-controls="tabGrupoMenu">
+      <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Participe</span>
+    </button>
+    <ul class="tab-grupo-menu" id="tabGrupoMenu" aria-label="Programas e Eventos">
+      <li><a href="../../conceito2/index.html#voce/programas"><i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span></a></li>
+      <li><a href="../../conceito2/index.html#voce/eventos"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span></a></li>
+    </ul>
+  </div>
 </nav>
 
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="cursos.js"></script>
+<script src="../../conceito2/tabbar.js"></script>
 
 </body></html>

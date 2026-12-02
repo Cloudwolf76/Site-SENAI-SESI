@@ -53,27 +53,40 @@
      de atalhos o botão de opções de cada tela abre. O Institucional não tem
      aba: é um grupo dentro das opções de Início.
      -------------------------------------------------------------------- */
-  var VISAO_DO_MENU = {
-    inicio: "inicio",
-    institucional: "inicio",
-    cursos: "cursos",
-    programas: "programas",
-    eventos: "eventos"
-  };
-  var MENU_DA_VISAO = {
-    inicio: "inicio",
-    cursos: "cursos",
-    destaque: "cursos",
-    programas: "programas",
-    eventos: "eventos"
-  };
+  /* Cada público tem a sua árvore de menus, e cada menu é uma página
+     (visão) com o mesmo nome. Início e Eventos são dos dois públicos.
+     Os menus que não cabem na barra do celular dividem a última aba, que
+     abre um menu para cima (tabbar.js): Programas e Eventos em "Para
+     você"; Hub de Inovação, Observatório, Programas e Eventos em "Para
+     empresa". */
+  var MENUS = [
+    "inicio",
+    // Para você
+    "educacao-profissional", "espaco-do-estudante", "programas",
+    // Para empresa
+    "educacao-corporativa", "solucoes-para-industria", "hub-de-inovacao",
+    "observatorio-da-industria", "programas-industria",
+    // Os dois
+    "eventos"
+  ];
+  var VISAO_DO_MENU = { institucional: "inicio" };
+  var MENU_DA_VISAO = { destaque: "inicio" };
   var OPCOES_DA_VISAO = {
     inicio: ["inicio", "institucional", "mais"],
-    cursos: ["cursos"],
-    destaque: ["cursos"],
-    programas: ["programas"],
-    eventos: ["eventos"]
+    destaque: []
   };
+  MENUS.forEach(function (id) {
+    VISAO_DO_MENU[id] = id;
+    MENU_DA_VISAO[id] = id;
+    if (!OPCOES_DA_VISAO[id]) OPCOES_DA_VISAO[id] = [id];
+  });
+  // O Institucional não tem aba, nem no celular nem no desktop: é um grupo
+  // de Início, e quem está nele vê a aba de Início marcada.
+  var MENU_PAI = { institucional: "inicio" };
+  function abaDe(id) { return MENU_PAI[id] || id; }
+  // Endereços de antes da árvore nova, para links antigos não caírem no
+  // Início: o menu Cursos virou Educação Profissional.
+  var MENU_ANTIGO = { cursos: "educacao-profissional" };
   // O nome da visão do CTA no endereço, onde as outras levam o do menu.
   var HASH_DESTAQUE = "cursos-disponiveis";
 
@@ -116,17 +129,35 @@
   var botaoOpcoes = document.querySelector(".fab-opcoes");
   var folhaAberta = false;
 
+  // Um menu existe no público atual se uma das abas dele não é exclusiva
+  // do outro público. O Institucional, sem aba, vale o que vale Início.
+  function menuNoPublico(id) {
+    var abasDoMenu = nivel1.querySelectorAll('a[data-menu="' + abaDe(id) + '"]');
+    return Array.prototype.some.call(abasDoMenu, function (a) {
+      var dono = a.closest("[data-so-publico]");
+      return !dono || dono.getAttribute("data-so-publico") === publico;
+    });
+  }
+
   function conjuntoDe(id) {
     return subbar.querySelector('.submenu[data-de="' + id + '"]');
   }
 
   function rotuloMenu(id) {
     var aba = nivel1.querySelector('a[data-menu="' + id + '"]');
-    return aba ? aba.textContent.trim() : "";
+    if (aba) return aba.textContent.trim();
+    // Um grupo sem aba (o Institucional) tem o nome no próprio conjunto.
+    var conjunto = conjuntoDe(id);
+    return conjunto ? (conjunto.getAttribute("aria-label") || "") : "";
   }
 
-  // O nome da visão é o rótulo da própria aba — no CTA, o do público.
+  // O nome da visão é o do menu dela, por extenso — as abas de baixo usam
+  // rótulos curtos ("Educação", "Estudante"). No CTA, o do público.
   function rotuloVisao(id) {
+    if (id !== "destaque" && MENU_DA_VISAO[id]) {
+      var nome = rotuloMenu(MENU_DA_VISAO[id]);
+      if (nome) return nome;
+    }
     var aba = document.querySelector('.mobile-tabbar a[data-visao="' + id + '"]');
     var rotulo = aba && aba.querySelector(".tab-cta-label, span:last-child");
     return rotulo ? rotulo.textContent.trim() : "";
@@ -185,6 +216,9 @@
       var opcao = e.target.closest("[data-publico]");
       if (!opcao) return;
       trocarPublico(opcao.getAttribute("data-publico"));
+      // Cada público tem os seus menus: se a página atual não existe no
+      // outro, a troca leva ao Início dele.
+      if (visao !== "destaque" && !menuNoPublico(menu)) irPara("inicio", MENU_RAIZ, null);
       // No celular o toggle é o painel do dropdown: escolher fecha.
       abrirPublicoMenu(false);
     });
@@ -248,7 +282,8 @@
     atalho = escolhido;
     document.body.setAttribute("data-menu", menu);
 
-    marcar(abas, menu, "data-menu");
+    // A aba marcada é a do menu ou, num grupo, a do menu a que ele pertence.
+    marcar(abas, abaDe(menu), "data-menu");
     if (marca) marca.setAttribute("aria-current", menu === MENU_RAIZ ? "true" : "false");
 
     Array.prototype.forEach.call(conjuntos, function (c) {
@@ -273,10 +308,10 @@
   }
 
   /* --------------------------------------------------------------------
-     Visões (celular)
-     Só a .visao da aba atual aparece; o CSS esconde as outras a partir da
-     classe. No desktop o CSS mostra sempre a de Início, então trocar de
-     visão lá não muda nada na tela.
+     Visões
+     Só a .visao da aba atual aparece, no celular e no desktop; o CSS
+     esconde as outras a partir da classe. No desktop a faixa de atalhos
+     só fica aberta em Início.
      -------------------------------------------------------------------- */
   function rotularBotaoOpcoes() {
     if (botaoOpcoes) botaoOpcoes.setAttribute("aria-label", "Opções de " + rotuloVisao(visao));
@@ -304,14 +339,14 @@
     marcar(abasVisao, id, "data-visao");
     rotularBotaoOpcoes();
 
-    // Cada aba volta ao ponto em que foi deixada; a primeira visita começa
-    // no topo. No desktop a página é uma só e a rolagem não é da visão.
+    // No celular cada aba volta ao ponto em que foi deixada, como nos apps;
+    // a primeira visita começa no topo. No desktop trocar de página é
+    // sempre começar do topo, como num site.
     function rolar() {
-      if (celular.matches) window.scrollTo({ top: rolagem[id] || 0, behavior: "instant" });
+      window.scrollTo({ top: celular.matches ? rolagem[id] || 0 : 0, behavior: "instant" });
     }
-    // Só no celular: no desktop a página é sempre a de Início, e animar a
-    // troca a faria piscar.
-    var animar = celular.matches;
+    // Celular e desktop: cada aba é uma página nas duas versões.
+    var animar = true;
 
     function trocar() {
       Array.prototype.forEach.call(visoes, function (v) {
@@ -711,7 +746,8 @@
       return;
     }
     // Só menus de verdade: o conjunto "mais" é um grupo da folha, não menu.
-    var idMenu = VISAO_DO_MENU[m[2]] && conjuntoDe(m[2]) ? m[2] : MENU_RAIZ;
+    var pedido = MENU_ANTIGO[m[2]] || m[2];
+    var idMenu = VISAO_DO_MENU[pedido] && conjuntoDe(pedido) && menuNoPublico(pedido) ? pedido : MENU_RAIZ;
     irPara(VISAO_DO_MENU[idMenu] || "inicio", idMenu, m[3] || null, gravarHash);
   }
 
@@ -721,4 +757,9 @@
   encaixarBarras();
   daUrl(false);
   pronto = true;
+  // As transições de troca de página valem a partir daqui: no primeiro
+  // quadro a página já está no estado do endereço.
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { document.body.classList.add("transicoes"); });
+  });
 })();
