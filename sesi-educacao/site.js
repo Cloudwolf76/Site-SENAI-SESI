@@ -354,11 +354,36 @@
   //   if (navbar) navbar.style.top = alturaTopo + "px";
   //   subbar.style.top = alturaTopo + (navbar ? navbar.offsetHeight : 0) + "px";
   // }
+  /* O banner da home cabe entre as barras de cima e a galeria em stories,
+     presa à base da tela: o CSS tira da altura da tela onde o banner começa
+     e a altura da galeria, que mudam com a largura (a faixa de atalhos pode
+     ter uma ou duas linhas). Só se mede o que está à vista: o banner fora
+     do Início e a galeria recolhida guardariam valores errados. */
+  var banner = document.querySelector(".hero-accordion");
+  var galeria = document.querySelector(".stories-bar");
+
+  function medirBanner() {
+    var raiz = document.documentElement.style;
+    if (banner && banner.offsetParent) {
+      raiz.setProperty("--banner-topo", Math.round(banner.getBoundingClientRect().top + window.scrollY) + "px");
+    }
+    // O topo fixo (barra azul e navbar): o <main> tem no mínimo a altura
+    // da tela menos ele, para a galeria começar na base da tela mesmo nas
+    // páginas curtas (site.css).
+    raiz.setProperty("--cabeca-altura", ((topbar ? topbar.offsetHeight : 0) + (navbar ? navbar.offsetHeight : 0)) + "px");
+    if (galeria && galeria.offsetHeight && !galeria.classList.contains("recolhida")) {
+      raiz.setProperty("--galeria-altura", galeria.offsetHeight + "px");
+    }
+  }
+
   function encaixarBarras() {
     if (navbar) navbar.style.top = "0px";
     if (subbar) subbar.style.top = (navbar ? navbar.offsetHeight : 0) + "px";
+    medirBanner();
   }
   window.addEventListener("resize", encaixarBarras);
+  // As fontes mudam a altura das barras quando terminam de carregar.
+  window.addEventListener("load", encaixarBarras);
 
   /* --------------------------------------------------------------------
      Posts
@@ -435,15 +460,63 @@
 
   /* --------------------------------------------------------------------
      Posts em carrossel
-     Cada grupo .post-carrossel vira um post de várias fotos que passa
-     sozinho a cada 3 segundos e se arrasta com o dedo; no desktop há as
-     setas. A passagem para enquanto o dedo, o mouse ou o foco do teclado
-     estão nele, quando sai da tela e com a aba em segundo plano; quem
-     pediu menos movimento recebe o carrossel parado. O botão no canto
-     pausa e retoma — conteúdo que se move sozinho precisa de um jeito de
-     parar.
+     Cada grupo .post-carrossel vira um post de várias fotos que se arrasta
+     com o dedo; no desktop há as setas. Os posts passam juntos, num relógio
+     só: todos trocam de foto no mesmo instante, e a barra de progresso
+     embaixo de cada um enche ao mesmo tempo.
+
+     O relógio é a animação CSS das barras, e não um timer — como nos
+     stories: o fim da animação é o que troca as fotos, então pausar é só
+     pausar a animação, e a barra e a troca nunca se desencontram. Todos
+     param enquanto o dedo, o mouse ou o foco do teclado estão em qualquer
+     um deles, quando nenhum está na tela e com a aba em segundo plano;
+     quem pediu menos movimento recebe os carrosséis parados. O botão no
+     canto de cada post pausa e retoma todos — conteúdo que se move sozinho
+     precisa de um jeito de parar.
      -------------------------------------------------------------------- */
-  var INTERVALO_CARROSSEL = 3000;
+  var carrosseis = [];
+  var relogio = {
+    pausado: menosMovimento.matches,
+    visiveis: [],   // os posts na tela
+    sobMouse: [],   // os posts debaixo do mouse
+    focados: [],    // os posts com o foco do teclado
+    tocando: false
+  };
+
+  // Não é o marcar() do menu, lá em cima: o nome repetido substituiria aquele.
+  function marcarNaLista(lista, item, dentro) {
+    var i = lista.indexOf(item);
+    if (dentro && i === -1) lista.push(item);
+    if (!dentro && i !== -1) lista.splice(i, 1);
+  }
+
+  function relogioCorre() {
+    return !relogio.pausado && relogio.visiveis.length > 0 && !relogio.sobMouse.length &&
+      !relogio.focados.length && !relogio.tocando && !document.hidden;
+  }
+
+  // Parar e seguir só trocam o estado da animação: a barra para onde está
+  // e continua dali.
+  function atualizarRelogio() {
+    document.body.classList.toggle("carrosseis-parados", !relogioCorre());
+  }
+
+  // Recomeça as barras do zero, todas juntas. Tirar e repor a classe na
+  // mesma volta não reinicia a animação: a leitura do offsetWidth força o
+  // navegador a registrar a retirada.
+  function reiniciarRelogio() {
+    carrosseis.forEach(function (c) { c.barra.classList.remove("correndo"); });
+    if (carrosseis.length) void carrosseis[0].barra.offsetWidth;
+    carrosseis.forEach(function (c) { c.barra.classList.add("correndo"); });
+    atualizarRelogio();
+  }
+
+  function rotularPausas() {
+    carrosseis.forEach(function (c) {
+      c.pausa.setAttribute("aria-label", (relogio.pausado ? "Continuar" : "Pausar") + " carrosséis");
+      c.pausa.firstChild.className = "fa-solid " + (relogio.pausado ? "fa-play" : "fa-pause");
+    });
+  }
 
   Array.prototype.forEach.call(document.querySelectorAll(".post-carrossel"), function (post) {
     var cabeca = post.querySelector(".service-group-heading");
@@ -479,7 +552,8 @@
     quadro.appendChild(pausa);
 
     // As setas do desktop (o CSS as esconde no celular). Do último a seta
-    // volta ao primeiro, como a passagem sozinha.
+    // volta ao primeiro, como a passagem sozinha. Trocar à mão recomeça o
+    // relógio de todos, para a próxima troca não vir logo em seguida.
     function criarSeta(classe, rotulo, icone, sentido) {
       var seta = document.createElement("button");
       seta.type = "button";
@@ -490,13 +564,22 @@
       i.setAttribute("aria-hidden", "true");
       seta.appendChild(i);
       seta.addEventListener("click", function () {
-        irParaSlide((slide + sentido + total) % total);
-        agendar();
+        irParaSlide((slide + sentido + total) % total, sentido);
+        reiniciarRelogio();
       });
       quadro.appendChild(seta);
     }
     criarSeta("anterior", "Foto anterior", "fa-chevron-left", -1);
     criarSeta("proximo", "Próxima foto", "fa-chevron-right", 1);
+
+    // A barra de progresso, logo abaixo da foto: enche no tempo de uma
+    // foto, e quando chega ao fim todos os posts trocam.
+    var progresso = document.createElement("div");
+    progresso.className = "carrossel-progresso";
+    progresso.setAttribute("aria-hidden", "true");
+    var barra = document.createElement("span");
+    progresso.appendChild(barra);
+    post.insertBefore(progresso, quadro.nextSibling);
 
     // Os pontos só mostram onde se está; quem troca de foto é o dedo, e o
     // teclado percorre os links das fotos.
@@ -504,24 +587,56 @@
     pontos.className = "carrossel-pontos";
     pontos.setAttribute("aria-hidden", "true");
     for (var i = 0; i < total; i++) pontos.appendChild(document.createElement("span"));
-    post.insertBefore(pontos, quadro.nextSibling);
+    post.insertBefore(pontos, progresso.nextSibling);
 
     var slide = 0;
-    var pausado = menosMovimento.matches;
-    var visivel = false;
-    var tocando = false;
-    var focado = false;
-    var sobMouse = false;
-    var timer = null;
+
+    /* A volta ao início é igual a qualquer troca. Rolar da última foto de
+       volta à primeira passava por todas — e cada post, com um número de
+       fotos diferente, rebobinava uma distância diferente. Uma cópia da
+       primeira foto fica depois da última: a passagem desliza uma posição
+       até ela, como sempre, e no fim da rolagem salta, sem animação, para
+       a primeira de verdade, que é idêntica. A cópia não existe para o
+       leitor de tela nem para o teclado. */
+    var copia = trilho.children[0].cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    copia.classList.add("carrossel-copia");
+    Array.prototype.forEach.call(copia.querySelectorAll("a, button"), function (el) {
+      el.setAttribute("tabindex", "-1");
+    });
+    trilho.appendChild(copia);
+
+    function saltar(n) {
+      trilho.scrollTo({ left: n * trilho.clientWidth, behavior: "instant" });
+    }
+
+    // Na cópia, a rolagem terminou: vai para a primeira de verdade.
+    var fimDaRolagem = null;
+    function acertarCopia() {
+      clearTimeout(fimDaRolagem);
+      if (trilho.scrollLeft >= total * trilho.clientWidth - 1) saltar(0);
+    }
+    trilho.addEventListener("scrollend", acertarCopia);
 
     // O contador e as bolinhas mudam já no toque da seta ou do tempo, sem
     // esperar a rolagem acabar; o arrasto com o dedo os acerta pela rolagem.
-    function irParaSlide(n) {
+    // `sentido` diz de onde vem a troca, para a volta pelas pontas ser
+    // sempre de uma posição.
+    function irParaSlide(n, sentido) {
+      var suave = !menosMovimento.matches;
+      var alvo = n;
+      if (suave && sentido === 1 && n === 0 && slide === total - 1) {
+        alvo = total; // da última, para a cópia da primeira
+      } else if (suave && sentido === -1 && n === total - 1 && slide === 0) {
+        saltar(total); // da primeira, a cópia dela; dali, um passo atrás
+      }
       marcarSlide(n);
-      trilho.scrollTo({
-        left: n * trilho.clientWidth,
-        behavior: menosMovimento.matches ? "auto" : "smooth"
-      });
+      trilho.scrollTo({ left: alvo * trilho.clientWidth, behavior: suave ? "smooth" : "auto" });
+      // Reserva para quem não tem o evento scrollend.
+      if (alvo === total && !("onscrollend" in window)) {
+        clearTimeout(fimDaRolagem);
+        fimDaRolagem = setTimeout(acertarCopia, 700);
+      }
     }
 
     function marcarSlide(n) {
@@ -532,80 +647,86 @@
       });
     }
 
-    function rotularPausa() {
-      pausa.setAttribute("aria-label", (pausado ? "Continuar" : "Pausar") + " carrossel");
-      pausa.firstChild.className = "fa-solid " + (pausado ? "fa-play" : "fa-pause");
-    }
-
-    function agendar() {
-      clearTimeout(timer);
-      if (pausado || !visivel || tocando || focado || sobMouse || document.hidden) return;
-      timer = setTimeout(function () {
-        // Do último volta ao primeiro, para a passagem não parar no fim.
-        irParaSlide((slide + 1) % total);
-        agendar();
-      }, INTERVALO_CARROSSEL);
-    }
-
     trilho.addEventListener("scroll", function () {
-      var n = Math.round(trilho.scrollLeft / trilho.clientWidth);
+      // Na cópia da primeira, conta como a primeira.
+      var n = Math.round(trilho.scrollLeft / trilho.clientWidth) % total;
       n = Math.max(0, Math.min(total - 1, n));
       if (n !== slide) marcarSlide(n);
     }, { passive: true });
 
-    // Depois de arrastar, a contagem recomeça: a próxima troca vem 3
-    // segundos depois de soltar, e não no meio do gesto.
-    trilho.addEventListener("pointerdown", function () { tocando = true; agendar(); });
-    window.addEventListener("pointerup", function () {
-      if (!tocando) return;
-      tocando = false;
-      agendar();
+    // Enquanto o dedo arrasta, todos param; ao soltar, o relógio recomeça
+    // do zero, e a próxima troca vem um tempo inteiro depois.
+    trilho.addEventListener("pointerdown", function () {
+      relogio.tocando = true;
+      atualizarRelogio();
     });
-    window.addEventListener("pointercancel", function () {
-      if (!tocando) return;
-      tocando = false;
-      agendar();
-    });
-    // No desktop a foto não troca debaixo do mouse de quem a está olhando.
-    quadro.addEventListener("pointerenter", function (e) {
+    // Com o mouse sobre qualquer um dos posts, todos param.
+    post.addEventListener("pointerenter", function (e) {
       if (e.pointerType !== "mouse") return;
-      sobMouse = true;
-      agendar();
+      marcarNaLista(relogio.sobMouse, post, true);
+      atualizarRelogio();
     });
-    quadro.addEventListener("pointerleave", function (e) {
+    post.addEventListener("pointerleave", function (e) {
       if (e.pointerType !== "mouse") return;
-      sobMouse = false;
-      agendar();
+      marcarNaLista(relogio.sobMouse, post, false);
+      atualizarRelogio();
     });
     // As setas e a pausa são os controles do carrossel: o foco nelas não
     // segura a passagem.
     post.addEventListener("focusin", function (e) {
-      if (e.target === pausa || e.target.classList.contains("carrossel-seta")) return;
-      focado = true;
-      agendar();
+      var controle = e.target === pausa || e.target.classList.contains("carrossel-seta");
+      marcarNaLista(relogio.focados, post, !controle);
+      atualizarRelogio();
     });
-    post.addEventListener("focusout", function () { focado = false; agendar(); });
+    post.addEventListener("focusout", function () {
+      marcarNaLista(relogio.focados, post, false);
+      atualizarRelogio();
+    });
 
     pausa.addEventListener("click", function () {
-      pausado = !pausado;
-      rotularPausa();
-      agendar();
+      relogio.pausado = !relogio.pausado;
+      rotularPausas();
+      atualizarRelogio();
     });
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entradas) {
-        visivel = entradas[0].isIntersecting;
-        agendar();
+        marcarNaLista(relogio.visiveis, post, entradas[0].isIntersecting);
+        atualizarRelogio();
       }, { threshold: 0.6 }).observe(quadro);
     } else {
-      visivel = true;
+      relogio.visiveis.push(post);
     }
-    document.addEventListener("visibilitychange", agendar);
 
     marcarSlide(0);
-    rotularPausa();
-    agendar();
+    carrosseis.push({
+      barra: barra,
+      pausa: pausa,
+      avancar: function () { irParaSlide((slide + 1) % total, 1); }
+    });
   });
+
+  if (carrosseis.length) {
+    function soltar() {
+      if (!relogio.tocando) return;
+      relogio.tocando = false;
+      reiniciarRelogio();
+    }
+    window.addEventListener("pointerup", soltar);
+    window.addEventListener("pointercancel", soltar);
+    document.addEventListener("visibilitychange", atualizarRelogio);
+
+    // A barra do primeiro post é o relógio: quando ela enche, todos
+    // trocam de foto — do último, cada um volta ao primeiro — e as barras
+    // recomeçam juntas.
+    carrosseis[0].barra.addEventListener("animationend", function () {
+      carrosseis.forEach(function (c) { c.avancar(); });
+      reiniciarRelogio();
+    });
+
+    rotularPausas();
+    reiniciarRelogio();
+  }
 
   /* --------------------------------------------------------------------
      Estado inicial e histórico

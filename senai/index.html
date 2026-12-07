@@ -66,9 +66,11 @@
          claro de "Para você" e a negativa sobre o azul de "Para empresa".
          Estava dentro do <ul>, onde um <a> não é filho válido — agora é
          irmã dele. -->
+    <!-- Entre 992 e 1279px a marca perde a assinatura ("Serviço Nacional de
+         Aprendizagem Industrial") para o navbar caber numa linha só. -->
     <a class="marca" href="#inicio" data-menu="inicio" aria-label="SENAI Amapá — Início">
-      <img class="marca-sobre-claro" src="../assets/img/logos%20SENAI/senai_cor_ass.png" alt="">
-      <img class="marca-sobre-escuro" src="../assets/img/logos%20SENAI/senai_branco_ass.png" alt="">
+      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../assets/img/logos%20SENAI/senai_cor.png"><img class="marca-sobre-claro" src="../assets/img/logos%20SENAI/senai_cor_ass.png" alt=""></picture>
+      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../assets/img/logos%20SENAI/senai_branco.png"><img class="marca-sobre-escuro" src="../assets/img/logos%20SENAI/senai_branco_ass.png" alt=""></picture>
     </a>
 
     <ul class="mainnav-menu" id="menuNivel1">
@@ -114,7 +116,7 @@
     </div>
 
     <div class="cta-buttons">
-      <a class="btn-brand" id="navCta" href="cursos/index.html">Cursos Disponíveis</a>
+      <a class="btn-brand" id="navCta" href="cursos/index.html?inscricoes=abertas">Cursos Disponíveis</a>
     </div>
 
     <div class="nav-search">
@@ -706,74 +708,12 @@
   </section>
 </div>
 
-<!-- ===================== VISÃO: CTA DO PÚBLICO =====================
-     O círculo central da barra de abas. Cada público tem o seu CTA, então a
-     visão tem um bloco para cada um, e o CSS mostra o do público atual.
+<!-- ===================== VISÃO: CTA DE "PARA EMPRESA" =====================
+     O círculo central da barra de abas em "Para empresa". Em "Para você" o
+     CTA não abre visão: leva direto ao catálogo, já filtrado pelas
+     inscrições abertas (site.js).
 ========================================================== -->
 <div class="visao" data-visao="destaque">
-  <div data-so-publico="voce">
-    <header class="visao-cabeca">
-      <div class="container-xl">
-        <h1>Cursos Disponíveis</h1>
-        <p>Turmas com inscrições abertas agora. Muitas são gratuitas.</p>
-      </div>
-    </header>
-    <section class="section visao-secao">
-      <div class="container-xl">
-        <div class="courses-grid visao-cursos">
-          <article class="course-card">
-            <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
-              <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
-            </div>
-            <h3>Informática Básica</h3>
-            <p>Introdução ao computador, internet e pacote office para o primeiro contato com o mundo do trabalho.</p>
-            <div class="course-card-foot">
-              <span class="course-status course-status-open"><i class="fa-solid fa-circle"></i> Inscrições abertas</span>
-              <span class="course-status course-status-free"><i class="fa-solid fa-sack-dollar"></i> Gratuito</span>
-            </div>
-          </article>
-          <article class="course-card">
-            <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
-              <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
-            </div>
-            <h3>Elétrica Básica</h3>
-            <p>Primeiros conceitos de instalações elétricas residenciais, com segurança.</p>
-            <div class="course-card-foot">
-              <span class="course-status course-status-open"><i class="fa-solid fa-circle"></i> Inscrições abertas</span>
-              <span class="course-status course-status-free"><i class="fa-solid fa-sack-dollar"></i> Gratuito</span>
-            </div>
-          </article>
-          <article class="course-card">
-            <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
-              <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
-            </div>
-            <h3>Assistente Administrativo</h3>
-            <p>Rotinas administrativas, atendimento e documentação para o mercado de trabalho.</p>
-            <div class="course-card-foot">
-              <span class="course-status course-status-open"><i class="fa-solid fa-circle"></i> Inscrições abertas</span>
-              <span class="course-status course-status-free"><i class="fa-solid fa-sack-dollar"></i> Gratuito</span>
-            </div>
-          </article>
-          <article class="course-card">
-            <div class="course-card-tags">
-              <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
-              <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
-            </div>
-            <h3>Eletricista Instalador Predial</h3>
-            <p>Instalações elétricas de baixa tensão em edificações residenciais e comerciais.</p>
-            <div class="course-card-foot">
-              <span class="course-status course-status-open"><i class="fa-solid fa-circle"></i> Inscrições abertas</span>
-            </div>
-          </article>
-        </div>
-        <a class="btn btn-brand visao-botao" href="cursos/index.html">Ver todos os cursos</a>
-      </div>
-    </section>
-  </div>
-
   <div data-so-publico="empresa">
     <header class="visao-cabeca">
       <div class="container-xl">
@@ -1367,7 +1307,7 @@
   <a class="mobile-tab" href="#educacao-corporativa" data-visao="educacao-corporativa" data-so-publico="empresa">
     <i class="fa-solid fa-users-gear" aria-hidden="true"></i><span>Educação</span>
   </a>
-  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="cursos/index.html" data-visao="destaque">
+  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="cursos/index.html?inscricoes=abertas">
     <span class="tab-cta-circle"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
     <span class="tab-cta-label">Cursos Disponíveis</span>
   </a>

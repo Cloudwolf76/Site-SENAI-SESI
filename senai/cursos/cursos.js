@@ -7,10 +7,23 @@
  * aqui escolher "Para empresa" leva à home já nesse público, e no celular
  * o seletor é o painel do botão "Para você", que abre e fecha.
  *
- * Os filtros do catálogo são do assets/js/main.js.
+ * Os filtros do catálogo são do assets/js/main.js. Com ?inscricoes=abertas
+ * no endereço — o CTA "Cursos Disponíveis" da home —, a página abre com o
+ * filtro "Inscrições abertas" ligado.
  */
 (function () {
   "use strict";
+
+  /* O filtro é ligado pelo próprio chip, com um clique, para o main.js
+     fazer o que faz com o clique de quem usa a página: marcar o chip e
+     filtrar os cards. O main.js monta os filtros no DOMContentLoaded e vem
+     antes deste arquivo, então quando este ouvinte roda eles já existem. */
+  if (/[?&]inscricoes=abertas(&|$)/.test(location.search)) {
+    document.addEventListener("DOMContentLoaded", function () {
+      var chip = document.querySelector('[data-facet-group="status"][data-facet="aberto"]');
+      if (chip && !chip.classList.contains("is-active")) chip.click();
+    });
+  }
 
   var HOME = "../index.html";
   var menu = document.querySelector(".publico-menu");

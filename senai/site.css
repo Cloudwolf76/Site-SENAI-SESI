@@ -645,7 +645,8 @@ body[data-publico="empresa"] .breadcrumb-modern li + li::before { color: rgba(25
 }
 .stories-bar.recolhida .stories-trilho { display: none; }
 .stories-recolher i { transition: transform 0.2s ease; }
-.stories-bar.recolhida .stories-recolher i { transform: rotate(180deg); }
+/* A classe da seta é trocada pelo stories.js na metade da animação. */
+.stories-bar.seta-abrir .stories-recolher i { transform: rotate(180deg); }
 
 /* --- WhatsApp ---------------------------------------------------------------
    Um quadrado com o mesmo canto e a mesma sombra da galeria — as duas
@@ -955,9 +956,8 @@ html.story-aberto { overflow: hidden; }
    no HTML) e a barra aperta em três degraus:
    - de 1600px para cima, uma linha só, com os botões um pouco mais justos;
    - entre 1280 e 1599px, mais justos ainda;
-   - abaixo de 1280px, os menus não cabem ao lado da marca, do público e do
-     CTA, e descem para uma segunda linha do navbar, na largura toda — nos
-     dois públicos, para a barra ter a mesma altura nos dois. */
+   - abaixo de 1280px, a marca, o público e o CTA encolhem para os menus
+     continuarem na mesma linha. */
 .mainnav-menu > li > a { line-height: 1.15; text-align: center; }
 @media (min-width: 992px) {
   body[data-publico="empresa"] .mainnav-menu > li > a { padding-inline: 0.45rem; font-size: 0.8rem; }
@@ -966,19 +966,22 @@ html.story-aberto { overflow: hidden; }
   body[data-publico="empresa"] .mainnav-menu > li > a { padding-inline: 0.25rem; font-size: 0.74rem; }
 }
 @media (min-width: 992px) and (max-width: 1279.98px) {
-  .mainnav .container-xl { flex-wrap: wrap; row-gap: 0; }
-  .mainnav-menu {
-    order: 10;
-    flex: 1 0 100%;
-    justify-content: space-between;
-    margin: 0;
-    padding: 0.15rem 0 0.6rem;
-    border-top: 1px solid color-mix(in srgb, var(--superficie-tinta) 12%, transparent);
-  }
+  /* Abaixo de 1280px tudo aperta para o navbar seguir numa linha só, como
+     em 1080p: a marca sem a assinatura (o <picture> no HTML), o seletor de
+     público e o CTA menores e os menus em duas linhas, justos. */
+  .marca img { height: 30px; }
+  .publico-opcao { padding: 0.28rem 0.55rem; font-size: 0.6rem; gap: 0.3rem; }
+  .cta-buttons .btn-brand { width: 6.4rem; padding-inline: 0.5rem; font-size: 0.72rem; }
+  .mainnav-menu { margin-left: 0; }
   .mainnav-menu > li > a,
-  body[data-publico="empresa"] .mainnav-menu > li > a { padding: 0.55rem 0.6rem 0.3rem; font-size: 0.74rem; }
-  /* Sem os menus no meio, a marca empurra o resto para a direita. */
-  .marca { margin-right: auto; }
+  body[data-publico="empresa"] .mainnav-menu > li > a {
+    padding: 0.3rem 0.3rem;
+    font-size: 0.68rem;
+    line-height: 1.1;
+  }
+  /* Em "Para empresa" a quebra é só a do <br>: "Soluções para indústria"
+     não pode virar três linhas. */
+  body[data-publico="empresa"] .mainnav-menu > li > a { padding-inline: 0.2rem; font-size: 0.63rem; white-space: nowrap; }
 }
 
 /* Os dois públicos têm o navbar da mesma altura, a de "Para empresa",
@@ -1831,15 +1834,19 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
   object-fit: contain;
 }
 
-/* O cartão do post: o cinza bem claro do tema e um filete, sem sombra —
-   quem separa o post do fundo é a cor, como o banner. */
+/* O cartão do post: branco, com o relevo dos cards da página de cursos —
+   a luz vem de cima à esquerda, então a espessura aparece na direita e na
+   base (a faixa interna mais escura e a sombra curta deslocada para lá),
+   e o canto oposto ganha um brilho fino. */
 .secao-noticias .news-card,
 .post-carrossel {
   overflow: hidden;
-  border: 1px solid #e5e9f1;
+  border: 1px solid #e3e7ef;
   border-radius: var(--radius-lg);
-  background-color: var(--color-bg-soft);
-  box-shadow: none;
+  background-color: #fff;
+  box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+              inset 1px 1px 0 #fff,
+              2px 3px 6px rgba(13, 44, 102, 0.07);
 }
 
 /* --- Notícias como posts -------------------------------------------------
@@ -1862,7 +1869,18 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
   align-items: center;
   column-gap: 0.65rem;
 }
-.secao-noticias .news-card:hover { transform: none; box-shadow: none; }
+/* A notícia é um link só: ao passar o mouse ela sobe na diagonal, na
+   direção da luz, e a sombra se alonga — como o card de curso. */
+.secao-noticias .news-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.secao-noticias .news-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+              inset 1px 1px 0 #fff,
+              6px 8px 16px rgba(13, 44, 102, 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .secao-noticias .news-card:hover { transform: none; }
+}
 .secao-noticias .news-card .news-body { display: contents; }
 
 .secao-noticias .news-card .post-avatar {
@@ -2090,6 +2108,29 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
 .carrossel-quadro:hover .carrossel-seta,
 .carrossel-seta:focus-visible { opacity: 1; }
 
+/* A barra de progresso, logo abaixo da foto, igual nos três posts: enche
+   no tempo de uma foto (os 3s estão aqui — é o fim desta animação que
+   troca as fotos, pelo site.js) e para junto com eles. */
+.carrossel-progresso {
+  height: 3px;
+  background-color: color-mix(in srgb, var(--brand) 15%, #e6e9ef);
+  overflow: hidden;
+}
+.carrossel-progresso span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+.carrossel-progresso span.correndo { animation: carrossel-progresso 3s linear forwards; }
+.carrosseis-parados .carrossel-progresso span { animation-play-state: paused; }
+@keyframes carrossel-progresso {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 .carrossel-pontos {
   display: flex;
   justify-content: center;
@@ -2116,7 +2157,6 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
   .hero-pontos { display: none; }
 
   .secao-noticias .news-card { height: 100%; }
-  .secao-noticias .news-card:hover { box-shadow: var(--shadow-soft); }
   .secao-noticias .news-card .news-img { aspect-ratio: 4 / 3; }
   .secao-noticias .news-featured .news-img {
     aspect-ratio: auto;
@@ -2293,4 +2333,109 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
 
 .accordion-content h3 {
     color: #fff; /* corrige o título do accordion */
+}
+
+/* ==========================================================================
+   TELAS MENORES NO DESKTOP (HD 1280×720, notebooks 1366×768)
+   Com 460px fixos o banner passava da dobra e a galeria em stories, presa
+   à base da tela, cobria o texto e o botão dele. O banner agora ocupa o
+   que sobra entre as barras de cima e a galeria (medidas pelo site.js),
+   até os 460px de sempre — em 1080p nada muda.
+   ========================================================================== */
+@media (min-width: 992px) {
+  .hero-accordion {
+    --banner-altura: clamp(230px, calc(100vh - var(--banner-topo, 250px) - var(--galeria-altura, 130px) - 0.5rem), 460px);
+    height: var(--banner-altura);
+  }
+}
+/* Os cards são inclinados 10°: as pontas de cima e de baixo passam da
+   caixa em tan(10°)/2 ≈ 9% da altura, de cada lado. Abaixo de 1400px a
+   galeria corta o que passa da largura (o `clip` acima), e o primeiro e o
+   último card perdiam a ponta. O recuo lateral é exatamente esse excesso. */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .hero-accordion { padding-inline: calc(var(--banner-altura) * 0.09); }
+}
+/* A faixa de atalhos rolava de lado sem nada que mostrasse isso: o último
+   atalho visível aparecia cortado ao meio. Agora ela fica numa linha só,
+   como em 1080p: abaixo de 1600px os atalhos apertam e, mais abaixo, os
+   nomes longos quebram em duas linhas ao lado do ícone. */
+@media (min-width: 992px) {
+  .atalho { white-space: normal; }
+  .atalho span { text-wrap: balance; }
+}
+@media (min-width: 992px) and (max-width: 1599.98px) {
+  .submenu { gap: 0.15rem; }
+  .atalho { gap: 0.4rem; padding: 0.45rem 0.6rem; font-size: 0.74rem; }
+  .atalho i { font-size: 0.9rem; }
+}
+/* Abaixo de 1280px os nomes de mais de uma palavra passam para duas
+   linhas equilibradas ao lado do ícone (a largura máxima do nome é o que
+   força a quebra) — todos do mesmo jeito, e não só os que o aperto
+   escolhesse. */
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .subbar .container-xl { padding-inline: 0.5rem; }
+  .submenu { gap: 0; }
+  .atalho { gap: 0.3rem; padding: 0.4rem 0.25rem; font-size: 0.68rem; line-height: 1.1; }
+  .atalho i { font-size: 0.85rem; }
+  .atalho span { max-width: 4.6rem; }
+}
+/* Telas baixas: a galeria e o texto do banner ficam mais compactos. */
+@media (min-width: 992px) and (max-height: 899.98px) {
+  .hero-gallery { padding-top: 1rem; }
+  .accordion-content { padding: 1.5rem 2rem; }
+  .accordion-content h3 { font-size: clamp(1.2rem, 2vw, 1.55rem); }
+  .accordion-content p { margin-bottom: 0.8rem; }
+
+  .stories-bar { padding-block: 0.6rem; }
+  .stories-cartao { padding-block: 0.35rem; }
+  .stories-lista { gap: 0.9rem; }
+  .story { width: 76px; }
+  .story-anel { width: 52px; height: 52px; }
+}
+
+/* Telas bem baixas (720p com as barras do navegador sobram ~600px): o
+   banner fica só com selo, título e botão, e a galeria encolhe mais. */
+@media (min-width: 992px) and (max-height: 699.98px) {
+  .breadcrumb-bar { padding-top: 0.25rem; }
+  .hero-gallery { padding-top: 0.5rem; }
+  .accordion-content { padding: 1.1rem 1.75rem; }
+  .accordion-content p { display: none; }
+  .accordion-content h3 { margin-bottom: 0.8rem; }
+  .accordion-eyebrow { margin-bottom: 0.25rem; }
+
+  .stories-bar { padding-block: 0.45rem; }
+  .stories-cartao { padding-block: 0.2rem; }
+  .stories-lista { padding-top: 0.3rem; }
+  .story { width: 68px; gap: 0.25rem; }
+  .story-anel { width: 44px; height: 44px; }
+}
+
+/* HD (abaixo de 1280px de largura): as barras de cima e a galeria usam
+   96% da largura em vez de 90% — as margens laterais grandes roubavam o
+   espaço de que os menus precisam para respirar. */
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .topbar .container-xl,
+  .mainnav .container-xl {
+    min-width: 96% !important;
+    max-width: 96% !important;
+  }
+  .subbar .container-xl { width: 96%; max-width: 96%; }
+  .stories-bar { padding-inline: 2%; }
+}
+/* Com a largura ganha, os menus se espalham pelo espaço entre a marca e o
+   seletor de público, em vez de se amontoarem junto da marca. */
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .mainnav-menu { justify-content: space-evenly; margin-inline: 0.25rem; }
+  .mainnav-menu > li > a { padding-inline: 0.4rem; }
+  body[data-publico="empresa"] .mainnav-menu > li > a { padding-inline: 0.3rem; }
+}
+
+/* A galeria é sticky: só gruda na base da tela quando o que vem antes dela
+   passa da altura da tela. Nas páginas curtas (Espaço do Estudante,
+   Observatório…) ela ficava logo depois do conteúdo, no meio da tela, com
+   o rodapé aparecendo embaixo. O <main> tem no mínimo a altura da tela
+   menos o topo fixo — medido pelo site.js —, então a galeria sempre começa
+   na base, aberta ou recolhida. */
+@media (min-width: 992px) {
+  main.page-surface { min-height: calc(100vh - var(--cabeca-altura, 120px)); }
 }

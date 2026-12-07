@@ -131,7 +131,7 @@ img { max-width: 100%; height: auto; }
 .container-narrow { max-width: 1320px; }
 
 .section {
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2.0rem, 5vw, 2.5rem);
 }
 
 .section-heading {

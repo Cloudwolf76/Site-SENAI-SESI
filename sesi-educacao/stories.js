@@ -118,14 +118,130 @@
   lista.addEventListener("scroll", atualizarSetas, { passive: true });
   window.addEventListener("resize", atualizarSetas);
 
-  if (recolher) {
-    recolher.addEventListener("click", function () {
-      var recolhida = barra.classList.toggle("recolhida");
+  /* Recolher e abrir são animados: o cartão muda de largura em direção ao
+     canto direito, onde fica a cabeça "Galeria", e de altura (recolhida
+     ela é só a cabeça), e os círculos esmaecem junto. A largura de chegada é medida trocando a classe e destrocando
+     na mesma volta, antes de o navegador pintar; durante a animação o
+     cartão tem largura fixa e o trilho continua lá, encolhendo, e só no
+     fim a classe .recolhida entra (ou já saiu, ao abrir). */
+  var cartao = barra.querySelector(".stories-cartao");
+  var trilho = barra.querySelector(".stories-trilho");
+  var DURACAO = 750;
+  var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fimDaAnimacao = null;
+  var meioDaAnimacao = null;
+  /* O estado pedido, e não a classe: durante a animação de recolher a
+     classe ainda não entrou, e cada evento de rolagem achava a galeria
+     aberta e recomeçava a animação — era isso que a fazia tremer. */
+  var estaRecolhida = barra.classList.contains("recolhida");
+
+  /* A seta do botão gira na metade da animação, nas duas direções: a
+     classe .recolhida só entra no fim do recolher (e sai no começo do
+     abrir), e a seta presa a ela trocava tarde num sentido e cedo no
+     outro. */
+  function virarSeta(recolhida) {
+    barra.classList.toggle("seta-abrir", recolhida);
+  }
+
+  function limparAnimacao() {
+    clearTimeout(fimDaAnimacao);
+    cartao.style.cssText = "";
+    trilho.style.cssText = "";
+  }
+
+  function definirRecolhida(recolhida) {
+    if (recolhida === estaRecolhida) return;
+    estaRecolhida = recolhida;
+    if (recolher) {
       recolher.setAttribute("aria-expanded", recolhida ? "false" : "true");
       recolher.setAttribute("aria-label", recolhida ? "Mostrar galeria" : "Recolher galeria");
+    }
+    // O tamanho de partida é o de agora — se a animação anterior ainda
+    // corre, a nova sai do meio dela, sem pular para a ponta.
+    var de = cartao.getBoundingClientRect();
+    // Recolhida de todo, o trilho nem existe: parte do invisível.
+    var trilhoOpacidade = barra.classList.contains("recolhida") ? "0" : getComputedStyle(trilho).opacity;
+    limparAnimacao();
+
+    // Barra escondida (celular) ou sem movimento: troca direto.
+    if (!cartao.offsetWidth || semMovimento.matches) {
+      barra.classList.toggle("recolhida", recolhida);
+      virarSeta(recolhida);
       if (!recolhida) atualizarSetas();
+      return;
+    }
+
+    barra.classList.toggle("recolhida", recolhida);
+    var para = cartao.getBoundingClientRect();
+    // Ao recolher, o trilho fica à vista até o fim: a classe volta a sair.
+    if (recolhida) barra.classList.remove("recolhida");
+    else atualizarSetas();
+
+    cartao.style.flex = "0 0 auto";
+    cartao.style.marginLeft = "auto";
+    cartao.style.overflow = "hidden";
+    // Alinhado à direita: no fim do recolher o trilho já tem largura zero,
+    // mas o vão dele até a cabeça continua, e a sobra empurrava o botão
+    // para fora pela direita. Assim ela sai pela esquerda, onde o trilho
+    // já está invisível.
+    cartao.style.justifyContent = "flex-end";
+    cartao.style.width = de.width + "px";
+    cartao.style.height = de.height + "px";
+    trilho.style.opacity = trilhoOpacidade;
+    void cartao.offsetWidth;
+
+    var curva = DURACAO + "ms cubic-bezier(0.22, 1, 0.36, 1)";
+    cartao.style.transition = "width " + curva + ", height " + curva + ", padding " + curva;
+    trilho.style.transition = "opacity " + (recolhida ? DURACAO * 0.6 : DURACAO) + "ms ease";
+    cartao.style.width = para.width + "px";
+    cartao.style.height = para.height + "px";
+    trilho.style.opacity = recolhida ? "0" : "1";
+
+    clearTimeout(meioDaAnimacao);
+    meioDaAnimacao = setTimeout(function () { virarSeta(recolhida); }, DURACAO * 0.2);
+
+    fimDaAnimacao = setTimeout(function () {
+      if (recolhida) barra.classList.add("recolhida");
+      limparAnimacao();
+    }, DURACAO + 30);
+  }
+
+  /* A galeria começa aberta e se recolhe sozinha quando a pessoa rola a
+     página para baixo, para não ficar no caminho do conteúdo. Se foi ela
+     que se recolheu, volta a abrir quando a página volta ao topo. Aberta à
+     mão, só se recolhe de novo depois de mais um bom trecho de rolagem —
+     senão fecharia no mesmo instante em que a pessoa a abriu. */
+  var TOPO = 40;          // px: daqui para cima a página conta como no topo
+  var FOLGA_MANUAL = 300; // px de rolagem depois de aberta à mão
+  var ultimaRolagem = window.scrollY;
+  var recolhidaSozinha = false;
+  var abertaEm = null;    // posição em que foi aberta à mão
+
+  if (recolher) {
+    recolher.addEventListener("click", function () {
+      var recolhida = !estaRecolhida;
+      definirRecolhida(recolhida);
+      recolhidaSozinha = false;
+      abertaEm = recolhida ? null : window.scrollY;
     });
   }
+
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    var descendo = y > ultimaRolagem;
+    ultimaRolagem = y;
+    var recolhida = estaRecolhida;
+
+    if (!recolhida && descendo && y > TOPO) {
+      if (abertaEm !== null && y - abertaEm < FOLGA_MANUAL) return;
+      abertaEm = null;
+      recolhidaSozinha = true;
+      definirRecolhida(true);
+    } else if (recolhida && recolhidaSozinha && y <= TOPO) {
+      recolhidaSozinha = false;
+      definirRecolhida(false);
+    }
+  }, { passive: true });
 
   /* --------------------------------------------------------------------
      Visualizador

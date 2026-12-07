@@ -67,9 +67,11 @@
          claro de "Para você" e a negativa sobre o azul de "Para empresa".
          Estava dentro do <ul>, onde um <a> não é filho válido — agora é
          irmã dele. -->
+    <!-- Entre 992 e 1279px a marca perde a assinatura ("Serviço Nacional de
+         Aprendizagem Industrial") para o navbar caber numa linha só. -->
     <a class="marca" href="../index.html" aria-label="SENAI Amapá — Início">
-      <img class="marca-sobre-claro" src="../../assets/img/logos%20SENAI/senai_cor_ass.png" alt="">
-      <img class="marca-sobre-escuro" src="../../assets/img/logos%20SENAI/senai_branco_ass.png" alt="">
+      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../../assets/img/logos%20SENAI/senai_cor.png"><img class="marca-sobre-claro" src="../../assets/img/logos%20SENAI/senai_cor_ass.png" alt=""></picture>
+      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../../assets/img/logos%20SENAI/senai_branco.png"><img class="marca-sobre-escuro" src="../../assets/img/logos%20SENAI/senai_branco_ass.png" alt=""></picture>
     </a>
 
     <ul class="mainnav-menu" id="menuNivel1">
@@ -211,6 +213,7 @@
         <div class="courses-grid" id="coursesGrid">
 
           <article class="course-card" data-facets="iniciacao presencial aberto gratuito ti-software">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/informatica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -224,6 +227,7 @@
           </article>
 
           <article class="course-card" data-facets="iniciacao semipresencial aberto gratuito eletrica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/eletrica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
@@ -237,6 +241,7 @@
           </article>
 
           <article class="course-card" data-facets="qualificacao presencial aberto pago eletrica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/eletrica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -249,6 +254,7 @@
           </article>
 
           <article class="course-card" data-facets="qualificacao semipresencial aberto gratuito administracao">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/assistente-adm.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
@@ -262,6 +268,7 @@
           </article>
 
           <article class="course-card" data-facets="qualificacao presencial pago mecanica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/seguranca-do-trabalho.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -274,6 +281,7 @@
           </article>
 
           <article class="course-card" data-facets="qualificacao ead aberto gratuito ti-hardware">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/manutencao-de-computadores.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-laptop"></i> EAD</span>
@@ -287,6 +295,7 @@
           </article>
 
           <article class="course-card" data-facets="aperfeicoamento ead aberto gratuito administracao">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/assistente-adm.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-laptop"></i> EAD</span>
@@ -300,6 +309,7 @@
           </article>
 
           <article class="course-card" data-facets="aperfeicoamento semipresencial aberto pago seguranca">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/seguranca-do-trabalho.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
@@ -312,6 +322,7 @@
           </article>
 
           <article class="course-card" data-facets="tecnico presencial pago ti-software">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/informatica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-user-graduate"></i> Ensino Médio Técnico</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -324,6 +335,7 @@
           </article>
 
           <article class="course-card" data-facets="tecnico presencial aberto pago petroleo-gas">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/petroleo-e-gas.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-user-graduate"></i> Ensino Médio Técnico</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -336,6 +348,7 @@
           </article>
 
           <article class="course-card" data-facets="aprendizagem presencial edital pago mecanica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/logistica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-industry"></i> Aprendizagem Industrial</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -348,6 +361,7 @@
           </article>
 
           <article class="course-card" data-facets="aprendizagem presencial aberto edital pago administracao">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/assistente-adm.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-industry"></i> Aprendizagem Industrial</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -360,6 +374,7 @@
           </article>
 
           <article class="course-card" data-facets="iniciacao presencial aberto gratuito madeira-moveis">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/edificacoes.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-seedling"></i> Iniciação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -373,6 +388,7 @@
           </article>
 
           <article class="course-card" data-facets="qualificacao presencial aberto pago alimentos">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/confeiteiro.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -385,6 +401,7 @@
           </article>
 
           <article class="course-card" data-facets="qualificacao presencial aberto pago construcao-civil">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/edificacoes.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -397,6 +414,7 @@
           </article>
 
           <article class="course-card" data-facets="qualificacao presencial aberto gratuito ti-software">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/informatica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -410,6 +428,7 @@
           </article>
 
           <article class="course-card" data-facets="qualificacao semipresencial aberto pago logistica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/logistica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-award"></i> Qualificação</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
@@ -422,6 +441,7 @@
           </article>
 
           <article class="course-card" data-facets="aperfeicoamento presencial aberto pago eletrica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/eletrica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -434,6 +454,7 @@
           </article>
 
           <article class="course-card" data-facets="aperfeicoamento ead aberto pago eletrica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/eletrica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-laptop"></i> EAD</span>
@@ -446,6 +467,7 @@
           </article>
 
           <article class="course-card" data-facets="aperfeicoamento ead aberto gratuito administracao">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/assistente-adm.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-laptop"></i> EAD</span>
@@ -459,6 +481,7 @@
           </article>
 
           <article class="course-card" data-facets="aperfeicoamento semipresencial aberto pago logistica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/petroleo-e-gas.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-chalkboard-user"></i> Aperfeiçoamento</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-house-laptop"></i> Semipresencial</span>
@@ -471,6 +494,7 @@
           </article>
 
           <article class="course-card" data-facets="tecnico presencial aberto pago construcao-civil">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/edificacoes.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-user-graduate"></i> Ensino Médio Técnico</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -483,6 +507,7 @@
           </article>
 
           <article class="course-card" data-facets="tecnico presencial aberto pago ti-hardware">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/redes.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-user-graduate"></i> Ensino Médio Técnico</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -495,6 +520,7 @@
           </article>
 
           <article class="course-card" data-facets="aprendizagem presencial aberto edital pago logistica">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/logistica.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-industry"></i> Aprendizagem Industrial</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
@@ -507,6 +533,7 @@
           </article>
 
           <article class="course-card" data-facets="aprendizagem presencial edital pago construcao-civil">
+            <div class="course-card-banner"><img src="../../assets/img/placeholders/cursos/edificacoes.jpg" alt="" loading="lazy"></div>
             <div class="course-card-tags">
               <span class="course-tag course-tag-category"><i class="fa-solid fa-industry"></i> Aprendizagem Industrial</span>
               <span class="course-tag course-tag-modality"><i class="fa-solid fa-building"></i> Presencial</span>
