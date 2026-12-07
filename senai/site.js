@@ -592,18 +592,18 @@
     window.addEventListener("resize", marcarBanner);
     marcarBanner();
 
-    /* Passagem automática, como num carrossel: a cada 8 segundos o banner
+    /* Passagem automática, como num carrossel: a cada 6 segundos o banner
        vai ao card seguinte — no desktop o accordion abre o próximo (o
        clique é o mesmo que o main.js já trata), no celular a fileira rola
-       até ele —, e do último volta ao primeiro. Para enquanto o mouse, o
-       dedo ou o foco do teclado estão nele, quando ele está fora da tela
-       (ou em outra página) e com a aba em segundo plano; quem pediu menos
-       movimento recebe o banner parado. Mexer nele à mão recomeça a
+       até ele —, e do último volta ao primeiro. Segue com o mouse em cima
+       (o banner é grande e o mouse costuma descansar nele); para enquanto o
+       dedo arrasta, com o foco do teclado num card, quando ele está fora
+       da tela (ou em outra página) e com a aba em segundo plano; quem pediu
+       menos movimento recebe o banner parado. Mexer nele à mão recomeça a
        contagem. */
-    var INTERVALO_BANNER = 8000;
+    var INTERVALO_BANNER = 6000;
     var desktopBanner = window.matchMedia("(min-width: 992px)");
     var bannerVisivel = false;
-    var bannerSobMouse = false;
     var bannerFocado = false;
     var bannerTocando = false;
     var timerBanner = null;
@@ -630,7 +630,7 @@
 
     var agendarBanner = function () {
       clearTimeout(timerBanner);
-      if (menosMovimento.matches || !bannerVisivel || bannerSobMouse ||
+      if (menosMovimento.matches || !bannerVisivel ||
           bannerFocado || bannerTocando || document.hidden) return;
       timerBanner = setTimeout(function () {
         avancarBanner();
@@ -638,16 +638,6 @@
       }, INTERVALO_BANNER);
     };
 
-    banner.addEventListener("pointerenter", function (e) {
-      if (e.pointerType !== "mouse") return;
-      bannerSobMouse = true;
-      agendarBanner();
-    });
-    banner.addEventListener("pointerleave", function (e) {
-      if (e.pointerType !== "mouse") return;
-      bannerSobMouse = false;
-      agendarBanner();
-    });
     banner.addEventListener("pointerdown", function () { bannerTocando = true; agendarBanner(); });
     window.addEventListener("pointerup", function () {
       if (!bannerTocando) return;
@@ -659,7 +649,12 @@
       bannerTocando = false;
       agendarBanner();
     });
-    banner.addEventListener("focusin", function () { bannerFocado = true; agendarBanner(); });
+    // Só o foco do teclado segura: o clique também deixa o card com o foco,
+    // e aí o banner nunca mais passaria.
+    banner.addEventListener("focusin", function (e) {
+      bannerFocado = e.target.matches(":focus-visible");
+      agendarBanner();
+    });
     banner.addEventListener("focusout", function () { bannerFocado = false; agendarBanner(); });
     document.addEventListener("visibilitychange", agendarBanner);
     desktopBanner.addEventListener("change", agendarBanner);
