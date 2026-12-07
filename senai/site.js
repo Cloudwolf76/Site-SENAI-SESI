@@ -866,11 +866,18 @@
   /* --------------------------------------------------------------------
      Acesso rápido no celular: o botão "Mais"
      No celular a faixa de atalhos do Início vira uma grade de quatro
-     colunas que mostra os sete primeiros (site.css); o oitavo lugar é este
-     botão, que abre e fecha os outros. No desktop ele não aparece.
+     colunas que, fechada, é uma linha só: os três primeiros atalhos e este
+     botão, que abre e fecha os outros (site.css). No desktop ele não
+     aparece.
+
+     Abrir e fechar são animados: a grade muda de altura suavemente, e os
+     atalhos de fora entram um a um, subindo e aparecendo — ou saem juntos,
+     ao fechar, antes de a grade encolher. A altura de chegada é medida
+     trocando a classe; durante a animação a grade fica com a altura fixa
+     e o que passa dela é cortado.
      -------------------------------------------------------------------- */
   var acessoRapido = document.querySelector('.submenu[data-de="inicio"]');
-  if (acessoRapido && acessoRapido.children.length > 8) {
+  if (acessoRapido && acessoRapido.children.length > 4) {
     var itemMais = document.createElement("li");
     itemMais.className = "atalhos-mais";
     var botaoMais = document.createElement("button");
@@ -884,15 +891,71 @@
     itemMais.appendChild(botaoMais);
     acessoRapido.appendChild(itemMais);
 
-    var marcarMais = function (aberto) {
-      acessoRapido.classList.toggle("expandido", aberto);
+    var DURACAO_MAIS = 320;
+    var CURVA_MAIS = "cubic-bezier(0.22, 1, 0.36, 1)";
+    var animandoMais = null;
+
+    // Os atalhos que só aparecem com a grade aberta.
+    var extras = function () {
+      return Array.prototype.slice.call(acessoRapido.children, 3).filter(function (li) {
+        return li !== itemMais;
+      });
+    };
+
+    var rotularMais = function (aberto) {
       botaoMais.setAttribute("aria-expanded", aberto ? "true" : "false");
       iconeMais.className = "fa-solid " + (aberto ? "fa-chevron-up" : "fa-ellipsis");
       rotuloMais.textContent = aberto ? "Menos" : "Mais";
     };
-    marcarMais(false);
+
+    var trocarMais = function (aberto) {
+      if (animandoMais) animandoMais.forEach(function (a) { a.cancel(); });
+      animandoMais = null;
+      rotularMais(aberto);
+
+      if (menosMovimento.matches || !acessoRapido.animate) {
+        acessoRapido.classList.toggle("expandido", aberto);
+        return;
+      }
+
+      var de = acessoRapido.offsetHeight;
+      acessoRapido.classList.add("expandido");
+      var aberta = acessoRapido.offsetHeight;
+      acessoRapido.classList.remove("expandido");
+      var fechada = acessoRapido.offsetHeight;
+      var para = aberto ? aberta : fechada;
+
+      // Durante a animação todos os atalhos existem; quem some é cortado
+      // pela altura e esmaece.
+      acessoRapido.classList.add("expandido");
+      var anims = [acessoRapido.animate(
+        [{ height: de + "px" }, { height: para + "px" }],
+        { duration: DURACAO_MAIS, easing: CURVA_MAIS }
+      )];
+      extras().forEach(function (li, i) {
+        anims.push(li.animate(
+          aberto
+            ? [{ opacity: 0, transform: "translateY(-8px) scale(0.92)" }, { opacity: 1, transform: "none" }]
+            : [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px) scale(0.92)" }],
+          {
+            duration: aberto ? 260 : 160,
+            delay: aberto ? 40 + i * 35 : 0,
+            easing: "ease-out",
+            fill: "both"
+          }
+        ));
+      });
+      animandoMais = anims;
+      anims[0].onfinish = function () {
+        acessoRapido.classList.toggle("expandido", aberto);
+        anims.forEach(function (a) { a.cancel(); });
+        animandoMais = null;
+      };
+    };
+
+    rotularMais(false);
     botaoMais.addEventListener("click", function () {
-      marcarMais(!acessoRapido.classList.contains("expandido"));
+      trocarMais(botaoMais.getAttribute("aria-expanded") !== "true");
     });
   }
 

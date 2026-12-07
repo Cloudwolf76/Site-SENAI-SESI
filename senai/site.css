@@ -2661,8 +2661,8 @@ body[data-publico="empresa"] .carrossel-pontos span.ativo { background-color: va
    que a abria. Aqui ela volta à página, logo abaixo do navbar, como a grade
    de atalhos dos apps de banco e de serviço: um ícone redondo com o nome
    embaixo, quatro por linha, tudo à vista — nada a descobrir arrastando.
-   Duas linhas fechadas: sete atalhos e o "Mais", que abre os outros (o
-   botão é posto pelo site.js). São os mesmos links da faixa do desktop, e
+   Fechada, uma linha só: três atalhos e o "Mais", que abre os outros com
+   uma animação (o botão e a animação são do site.js). São os mesmos links da faixa do desktop, e
    só o Início tem, como lá.
    -------------------------------------------------------------------------- */
 .submenu > li.atalhos-mais { display: none; }
@@ -2687,12 +2687,12 @@ body[data-publico="empresa"] .carrossel-pontos span.ativo { background-color: va
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.85rem 0.25rem;
-    padding: 0;
-    overflow: visible;
+    padding: 0.15rem 0 0.35rem;
+    overflow: hidden;
     animation: none;
   }
-  /* Fechada, a grade mostra os sete primeiros e o "Mais". */
-  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"]:not(.expandido) > li:nth-child(n+8):not(.atalhos-mais) { display: none; }
+  /* Fechada, a grade é uma linha só: os três primeiros e o "Mais". */
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"]:not(.expandido) > li:nth-child(n+4):not(.atalhos-mais) { display: none; }
   body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] > li.atalhos-mais { display: flex; order: 99; }
   body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] > li { min-width: 0; }
 
