@@ -2729,8 +2729,12 @@ body[data-publico="empresa"] .carrossel-pontos span.ativo { background-color: va
                 inset 0 0 0 1px color-mix(in srgb, var(--cartao-tinta) 10%, transparent);
     transition: transform 0.15s ease;
   }
-  body[data-publico="empresa"] .submenu[data-de="inicio"] .atalho i,
-  body[data-publico="empresa"] .atalhos-mais button i { color: #ffa47a; }
+  /* Em "Para empresa" o círculo é o azul do cartão (#164194) e o ícone,
+     branco. */
+  body[data-publico="empresa"][data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] .atalho i {
+    background-color: var(--color-blue);
+    color: #fff;
+  }
   body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] .atalho span {
     display: -webkit-box;
     max-width: 100%;
