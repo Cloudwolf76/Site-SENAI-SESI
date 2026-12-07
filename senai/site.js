@@ -864,6 +864,149 @@
   }
 
   /* --------------------------------------------------------------------
+     Acesso rápido no celular: o botão "Mais"
+     No celular a faixa de atalhos do Início vira uma grade de quatro
+     colunas que mostra os sete primeiros (site.css); o oitavo lugar é este
+     botão, que abre e fecha os outros. No desktop ele não aparece.
+     -------------------------------------------------------------------- */
+  var acessoRapido = document.querySelector('.submenu[data-de="inicio"]');
+  if (acessoRapido && acessoRapido.children.length > 8) {
+    var itemMais = document.createElement("li");
+    itemMais.className = "atalhos-mais";
+    var botaoMais = document.createElement("button");
+    botaoMais.type = "button";
+    botaoMais.setAttribute("aria-expanded", "false");
+    var iconeMais = document.createElement("i");
+    iconeMais.setAttribute("aria-hidden", "true");
+    var rotuloMais = document.createElement("span");
+    botaoMais.appendChild(iconeMais);
+    botaoMais.appendChild(rotuloMais);
+    itemMais.appendChild(botaoMais);
+    acessoRapido.appendChild(itemMais);
+
+    var marcarMais = function (aberto) {
+      acessoRapido.classList.toggle("expandido", aberto);
+      botaoMais.setAttribute("aria-expanded", aberto ? "true" : "false");
+      iconeMais.className = "fa-solid " + (aberto ? "fa-chevron-up" : "fa-ellipsis");
+      rotuloMais.textContent = aberto ? "Menos" : "Mais";
+    };
+    marcarMais(false);
+    botaoMais.addEventListener("click", function () {
+      marcarMais(!acessoRapido.classList.contains("expandido"));
+    });
+  }
+
+  /* --------------------------------------------------------------------
+     Agenda dos próximos eventos (visão Eventos)
+     Só os dias que têm evento, em ordem, agrupados por mês — o nome do mês
+     em cima de cada grupo. Cada dia mostra o dia da semana, o número e o
+     nome do evento, e leva à página dele. Os eventos vêm da lista
+     .agenda-eventos, que a agenda substitui; a data é data-data
+     (AAAA-MM-DD) ou, enquanto não há agenda real, data-em-dias (dias a
+     partir de hoje). Eventos que já passaram não entram. Toda data com
+     data-em-dias fora da lista — a do evento em destaque — é escrita por
+     extenso.
+     -------------------------------------------------------------------- */
+  var listaAgenda = document.querySelector(".agenda-eventos");
+
+  function hojeMeiaNoite() {
+    var d = new Date();
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+
+  function dataDo(el) {
+    var fixa = el.getAttribute("data-data");
+    if (fixa) {
+      var p = fixa.split("-");
+      return new Date(+p[0], +p[1] - 1, +p[2]);
+    }
+    var d = hojeMeiaNoite();
+    d.setDate(d.getDate() + parseInt(el.getAttribute("data-em-dias") || "0", 10));
+    return d;
+  }
+
+  var fmtSemana = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
+  var fmtMes = new Intl.DateTimeFormat("pt-BR", { month: "long" });
+  var fmtExtenso = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+
+  // A data do destaque, por extenso: "quarta-feira, 10 de dezembro".
+  Array.prototype.forEach.call(document.querySelectorAll("time[data-em-dias], time[data-data]"), function (t) {
+    var d = dataDo(t);
+    t.textContent = fmtExtenso.format(d);
+    t.setAttribute("datetime", d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"));
+  });
+
+  if (listaAgenda) {
+    var hoje = hojeMeiaNoite();
+
+    // Os dias com evento, em ordem; dois eventos no mesmo dia dividem o dia.
+    var dias = [];
+    Array.prototype.forEach.call(listaAgenda.querySelectorAll("a"), function (a) {
+      var d = dataDo(a);
+      if (d < hoje) return;
+      var dia = dias.filter(function (x) { return x.data.getTime() === d.getTime(); })[0];
+      if (!dia) dias.push(dia = { data: d, eventos: [] });
+      dia.eventos.push(a);
+    });
+    dias.sort(function (x, y) { return x.data - y.data; });
+
+    var agenda = document.createElement("ol");
+    agenda.className = "agenda-faixa";
+    var diasDoMes = null;   // a lista de dias do grupo do mês atual
+    var mesAtual = null;
+
+    dias.forEach(function (dia) {
+      var d = dia.data;
+      var chaveMes = d.getFullYear() + "-" + d.getMonth();
+
+      // Um grupo por mês: o nome em cima, os dias embaixo.
+      if (chaveMes !== mesAtual) {
+        mesAtual = chaveMes;
+        var grupo = document.createElement("li");
+        grupo.className = "agenda-grupo";
+        var rotulo = document.createElement("span");
+        rotulo.className = "agenda-grupo-mes";
+        rotulo.textContent = fmtMes.format(d) +
+          (d.getFullYear() !== hoje.getFullYear() ? " " + d.getFullYear() : "");
+        diasDoMes = document.createElement("ol");
+        diasDoMes.className = "agenda-dias";
+        grupo.appendChild(rotulo);
+        grupo.appendChild(diasDoMes);
+        agenda.appendChild(grupo);
+      }
+
+      var nomes = dia.eventos.map(function (a) { return a.textContent.trim(); });
+      var celula = document.createElement("a");
+      celula.className = "agenda-dia" + (d.getTime() === hoje.getTime() ? " hoje" : "");
+      celula.href = dia.eventos[0].getAttribute("href");
+      var sub = dia.eventos[0].getAttribute("data-sub");
+      if (sub) celula.setAttribute("data-sub", sub);
+      // Para o leitor de tela, a data por extenso e o evento numa frase só.
+      celula.setAttribute("aria-label", fmtExtenso.format(d) + ": " + nomes.join(", "));
+
+      var semana = document.createElement("span");
+      semana.className = "agenda-semana";
+      semana.textContent = d.getTime() === hoje.getTime() ? "Hoje" : fmtSemana.format(d).replace(".", "");
+      var numero = document.createElement("strong");
+      numero.className = "agenda-numero";
+      numero.textContent = d.getDate();
+      var nome = document.createElement("span");
+      nome.className = "agenda-evento";
+      nome.textContent = nomes.join(" · ");
+      celula.appendChild(semana);
+      celula.appendChild(numero);
+      celula.appendChild(nome);
+
+      var item = document.createElement("li");
+      item.appendChild(celula);
+      diasDoMes.appendChild(item);
+    });
+
+    listaAgenda.parentNode.replaceChild(agenda, listaAgenda);
+  }
+
+  /* --------------------------------------------------------------------
      Estado inicial e histórico
      -------------------------------------------------------------------- */
   function daUrl(gravarHash) {

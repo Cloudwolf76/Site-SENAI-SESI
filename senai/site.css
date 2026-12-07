@@ -232,10 +232,13 @@ body[data-publico="empresa"] .marca-sobre-claro { opacity: 0; }
   top: 3px;
   height: calc((100% - 6px) / 2);
   border-radius: calc(var(--radius-lg) - 3px);
-  background-color: var(--cartao);
-  box-shadow: 0 1px 3px rgba(13, 44, 102, 0.18);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color var(--troca) ease;
+  /* O polegar é do azul ciano #008BD2 nos dois públicos: se destaca tanto
+     sobre a trilha clara de "Para você" quanto sobre a azul-escura de
+     "Para empresa", e chama a atenção para a escolha sem competir com o
+     laranja do CTA ao lado. O rótulo sobre ele é branco. */
+  background-color: #008bd2;
+  box-shadow: 0 1px 3px rgba(2, 10, 26, 0.25);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 body[data-publico="empresa"] .publico-toggle::before { transform: translateY(100%); }
 
@@ -269,12 +272,12 @@ body[data-publico="empresa"] .publico-toggle::before { transform: translateY(100
 .publico-opcao i { width: 0.9rem; text-align: center; }
 .publico-opcao:hover { opacity: 1; }
 .publico-opcao[aria-pressed="true"] {
-  color: var(--cartao-tinta);
+  color: #fff;
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .publico-toggle::before { transition: background-color var(--troca) ease; }
+  .publico-toggle::before { transition: none; }
 }
 
 /* ==========================================================================
@@ -2314,15 +2317,29 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
 @media (max-width: 575.98px) {
   .atalho span { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; }
 
-  /* Marca e "Para empresa" têm de caber lado a lado: se o botão descesse
-     para a linha da busca, o dropdown sairia do canto. */
-  .marca img { height: 28px; }
-  .publico-menu-toggle { gap: 0.35rem; padding: 0 0.65rem; font-size: 0.66rem; }
+  /* Marca, público e busca numa linha só, nos dois públicos: "Para
+     empresa" é o rótulo mais longo, e com ele a busca descia para uma
+     segunda linha. O botão do público e os vãos apertam, e a marca
+     encolhe em degraus. Se o botão descesse para a linha da busca, o
+     dropdown sairia do canto. */
+  .mainnav .container-xl { gap: 0.4rem; }
+  .marca img { height: 26px; }
+  .publico-menu-toggle {
+    gap: 0.3rem;
+    padding: 0 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0;
+  }
+  .publico-menu-toggle i { font-size: 0.6rem; }
 }
-
-/* Nos celulares mais estreitos (320px) ainda faltava espaço. */
-@media (max-width: 359.98px) {
+@media (max-width: 389.98px) {
   .marca img { height: 24px; }
+}
+/* Abaixo de 360px a marca perde a assinatura (o <picture> no HTML), como
+   no desktop estreito. */
+@media (max-width: 359.98px) {
+  .marca img { height: 28px; }
+}
   .publico-menu-toggle { padding: 0 0.55rem; font-size: 0.62rem; }
 }
 
@@ -2438,4 +2455,300 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
    na base, aberta ou recolhida. */
 @media (min-width: 992px) {
   main.page-surface { min-height: calc(100vh - var(--cabeca-altura, 120px)); }
+}
+
+/* Páginas internas (todas menos o Início): o navbar se dissolve na página.
+   O breadcrumb tem a cor do navbar, e a página começa nela e chega à cor
+   do fundo em 16rem — sem a emenda de uma faixa da cor do corpo logo
+   abaixo do navbar. No Início quem faz essa passagem é a barra de atalhos.
+   As cores são as variáveis do tema, então vale nos dois públicos.
+
+   O degradê é do <main>, e não de cada página: as páginas somem e
+   aparecem em fade na troca, e com ele junto o fundo liso piscava entre
+   uma e outra. No <main> ele fica parado entre duas páginas internas, e
+   só entra e sai em fade — no mesmo tempo que o breadcrumb muda de cor —
+   quando se vai ao Início ou se volta dele. */
+/* As transições valem depois da carga (a classe .transicoes, do site.js):
+   abrir a página já numa página interna não faz o degradê entrar. */
+body.transicoes .breadcrumb-bar { transition: background-color var(--troca, 0.45s) ease; }
+body:not([data-visao="inicio"]) .breadcrumb-bar { background-color: var(--superficie-nav); }
+main.page-surface { position: relative; isolation: isolate; }
+main.page-surface::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16rem;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--superficie-nav) 0%, var(--corpo) 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+body.transicoes main.page-surface::before { transition: opacity var(--troca, 0.45s) ease; }
+body:not([data-visao="inicio"]) main.page-surface::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  body.transicoes .breadcrumb-bar,
+  body.transicoes main.page-surface::before { transition: none; }
+}
+
+/* Posts em "Para empresa": o cartão é o azul #164194 (--color-blue, o
+   mesmo do cartão de atalhos deste público), em vez do branco, e liso —
+   sem o relevo diagonal de "Para você": só um filete claro e uma sombra
+   difusa, que o soltam do fundo com mais sobriedade. Títulos em branco e textos
+   em branco translúcido. O laranja da marca sobre este azul fica com
+   2,4:1 de contraste: os links usam um laranja claro (4,9:1). */
+.secao-noticias .news-card,
+.post-carrossel {
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              background-color var(--troca) ease, border-color var(--troca) ease;
+}
+body[data-publico="empresa"] .secao-noticias .news-card,
+body[data-publico="empresa"] .post-carrossel {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--color-blue);
+  box-shadow: 0 0.75rem 2rem rgba(2, 10, 26, 0.35);
+}
+/* Ao passar o mouse a notícia sobe na diagonal, como em "Para você", e a
+   sombra se alonga para o lado oposto. */
+body[data-publico="empresa"] .secao-noticias .news-card:hover {
+  box-shadow: 6px 1.1rem 2.6rem rgba(2, 10, 26, 0.55);
+}
+body[data-publico="empresa"] .secao-noticias .news-card h3,
+body[data-publico="empresa"] .secao-noticias .news-card h4,
+body[data-publico="empresa"] .page-surface .post-carrossel .service-group-heading h3 { color: #fff; }
+body[data-publico="empresa"] .post-categoria { color: rgba(255, 255, 255, 0.7); }
+body[data-publico="empresa"] .news-resumo { color: rgba(255, 255, 255, 0.88); }
+body[data-publico="empresa"] .post-ler,
+body[data-publico="empresa"] .post-carrossel .service-group-link { color: #ffa47a; }
+body[data-publico="empresa"] .carrossel-progresso { background-color: rgba(255, 255, 255, 0.16); }
+body[data-publico="empresa"] .carrossel-pontos span { background-color: rgba(255, 255, 255, 0.3); }
+body[data-publico="empresa"] .carrossel-pontos span.ativo { background-color: var(--brand); }
+
+/* --------------------------------------------------------------------------
+   Agenda dos próximos eventos (visão Eventos)
+   Só os dias com evento, montados pelo site.js e agrupados por mês: o nome
+   do mês em cima, e entre um mês e outro um vão maior com um filete, para
+   ficar claro onde o mês vira. Cada dia é um bloco cheio na cor da marca —
+   dia da semana, número e o nome do evento — que leva ao evento. Sem
+   rolagem: o que não cabe na linha desce para a seguinte.
+   -------------------------------------------------------------------------- */
+.agenda-secao { padding-block: 0.5rem 1rem; }
+.agenda-faixa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agenda-grupo { display: flex; flex-direction: column; gap: 0.4rem; }
+.agenda-grupo:not(:last-child) {
+  margin-right: 0.9rem;
+  padding-right: 0.9rem;
+  border-right: 1px solid color-mix(in srgb, var(--corpo-titulo) 18%, transparent);
+}
+.agenda-grupo-mes {
+  padding-left: 0.1rem;
+  color: var(--corpo-titulo);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.agenda-dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.1rem;
+  width: 8.5rem;
+  height: 100%;
+  padding: 0.6rem 0.6rem 0.7rem;
+  border: 1.5px solid var(--brand);
+  border-radius: var(--radius-md);
+  background-color: var(--brand);
+  color: #fff;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 0.35rem 1rem rgba(var(--brand-rgb), 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.agenda-dia:hover { color: #fff; }
+.agenda-semana {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.agenda-numero { font-size: 1.35rem; font-weight: 800; }
+.agenda-evento {
+  display: -webkit-box;
+  margin-top: 0.3rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+/* Evento hoje: o contorno claro por dentro o separa dos outros. */
+.agenda-dia.hoje { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0.35rem 1rem rgba(var(--brand-rgb), 0.22); }
+.agenda-dia:hover,
+.agenda-dia:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 0.6rem 1.4rem rgba(var(--brand-rgb), 0.35);
+}
+.agenda-dia:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .agenda-dia:hover,
+  .agenda-dia:focus-visible { transform: none; }
+}
+
+/* No celular os dias dividem a linha em dois. */
+@media (max-width: 575.98px) {
+  .agenda-faixa { flex-direction: column; }
+  .agenda-grupo:not(:last-child) {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+  .agenda-dias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agenda-dia { width: auto; }
+}
+
+/* As etiquetas do próximo evento: a data e a entrada gratuita. */
+.evento-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin: 0 0 0.6rem;
+  color: var(--color-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.evento-etiquetas span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.evento-etiquetas time::first-letter { text-transform: uppercase; }
+.evento-etiquetas i { color: var(--brand); }
+.evento-gratis {
+  padding: 0.15rem 0.6rem;
+  border-radius: 50rem;
+  background-color: rgba(26, 156, 86, 0.12);
+  color: #157a44;
+}
+.evento-gratis i { color: inherit; }
+
+/* Cards deitados (Programas): a foto em 2:1, para o card ficar mais
+   largo que alto; as colunas, no HTML, têm o dobro da largura. */
+.cards-deitados .service-card .service-img { aspect-ratio: 2 / 1; }
+
+/* --------------------------------------------------------------------------
+   Acesso rápido no celular
+   A faixa de atalhos do Início (Portal do Aluno, Portal Docente, Editais…)
+   existia no celular só dentro da folha de opções, e a folha perdeu o botão
+   que a abria. Aqui ela volta à página, logo abaixo do navbar, como a grade
+   de atalhos dos apps de banco e de serviço: um ícone redondo com o nome
+   embaixo, quatro por linha, tudo à vista — nada a descobrir arrastando.
+   Duas linhas fechadas: sete atalhos e o "Mais", que abre os outros (o
+   botão é posto pelo site.js). São os mesmos links da faixa do desktop, e
+   só o Início tem, como lá.
+   -------------------------------------------------------------------------- */
+.submenu > li.atalhos-mais { display: none; }
+@media (max-width: 991.98px) {
+  body[data-visao="inicio"]:not(.nivel2-aberto) .subbar {
+    display: block;
+    position: static;
+    padding: 0.85rem 0 0.25rem;
+    background: var(--corpo);
+  }
+  body[data-visao="inicio"]:not(.nivel2-aberto) .subbar .container-xl {
+    width: 90%;
+    max-width: none;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  /* Só o acesso rápido; os outros conjuntos são das outras telas. */
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu { display: none; }
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem 0.25rem;
+    padding: 0;
+    overflow: visible;
+    animation: none;
+  }
+  /* Fechada, a grade mostra os sete primeiros e o "Mais". */
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"]:not(.expandido) > li:nth-child(n+8):not(.atalhos-mais) { display: none; }
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] > li.atalhos-mais { display: flex; order: 99; }
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] > li { min-width: 0; }
+
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] .atalho,
+  .atalhos-mais button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--corpo-titulo);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+  /* O ícone num círculo: o alvo do toque, grande e claro. */
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] .atalho i,
+  .atalhos-mais button i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    border-radius: 50%;
+    background-color: var(--cartao);
+    color: var(--brand);
+    font-size: 1.15rem;
+    box-shadow: 0 0.25rem 0.75rem var(--cartao-sombra-perto),
+                inset 0 0 0 1px color-mix(in srgb, var(--cartao-tinta) 10%, transparent);
+    transition: transform 0.15s ease;
+  }
+  body[data-publico="empresa"] .submenu[data-de="inicio"] .atalho i,
+  body[data-publico="empresa"] .atalhos-mais button i { color: #ffa47a; }
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] .atalho span {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] .atalho:active i,
+  .atalhos-mais button:active i { transform: scale(0.92); }
+  /* Sem o fundo de atalho ativo do desktop: aqui o atalho só leva. */
+  body[data-visao="inicio"]:not(.nivel2-aberto) .submenu[data-de="inicio"] .atalho[aria-current="true"] {
+    background: none;
+    color: var(--corpo-titulo);
+  }
+  /* O "Mais" é a mesma peça, com o ícone na cor da marca cheia. */
+  .atalhos-mais button i { background-color: var(--brand); color: #fff; }
+  body[data-publico="empresa"] .atalhos-mais button i { color: #fff; }
+  /* A galeria logo abaixo já não precisa do respiro de cima. */
+  body[data-visao="inicio"] .galeria-inicio { padding-top: 0.5rem; }
 }

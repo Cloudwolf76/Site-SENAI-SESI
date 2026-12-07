@@ -2072,3 +2072,38 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
 @media (min-width: 992px) {
   main.page-surface { min-height: calc(100vh - var(--cabeca-altura, 120px)); }
 }
+
+/* Páginas internas (todas menos o Início): o navbar se dissolve na página.
+   O breadcrumb tem a cor do navbar, e a página começa nela e chega à cor
+   do fundo em 16rem — sem a emenda de uma faixa da cor do corpo logo
+   abaixo do navbar. No Início quem faz essa passagem é a barra de atalhos.
+   As cores são as variáveis do tema, então vale nos dois públicos.
+
+   O degradê é do <main>, e não de cada página: as páginas somem e
+   aparecem em fade na troca, e com ele junto o fundo liso piscava entre
+   uma e outra. No <main> ele fica parado entre duas páginas internas, e
+   só entra e sai em fade — no mesmo tempo que o breadcrumb muda de cor —
+   quando se vai ao Início ou se volta dele. */
+/* As transições valem depois da carga (a classe .transicoes, do site.js):
+   abrir a página já numa página interna não faz o degradê entrar. */
+body.transicoes .breadcrumb-bar { transition: background-color var(--troca, 0.45s) ease; }
+body:not([data-visao="inicio"]) .breadcrumb-bar { background-color: var(--superficie-nav); }
+main.page-surface { position: relative; isolation: isolate; }
+main.page-surface::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16rem;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--superficie-nav) 0%, var(--corpo) 100%);
+  opacity: 0;
+  pointer-events: none;
+}
+body.transicoes main.page-surface::before { transition: opacity var(--troca, 0.45s) ease; }
+body:not([data-visao="inicio"]) main.page-surface::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  body.transicoes .breadcrumb-bar,
+  body.transicoes main.page-surface::before { transition: none; }
+}

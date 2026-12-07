@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="site.css">
 </head>
-<body class="site-senai" data-menu="inicio" data-publico="voce">
+<body class="site-senai" data-menu="inicio" data-visao="inicio" data-publico="voce">
 <a class="skip-link" href="#main">Pular para o conteúdo</a>
 
 <!-- ===================== TOPBAR ===================== -->
@@ -66,11 +66,12 @@
          claro de "Para você" e a negativa sobre o azul de "Para empresa".
          Estava dentro do <ul>, onde um <a> não é filho válido — agora é
          irmã dele. -->
-    <!-- Entre 992 e 1279px a marca perde a assinatura ("Serviço Nacional de
-         Aprendizagem Industrial") para o navbar caber numa linha só. -->
+    <!-- Entre 992 e 1279px, e abaixo de 360px, a marca perde a assinatura
+         ("Serviço Nacional de Aprendizagem Industrial") para o navbar caber
+         numa linha só. -->
     <a class="marca" href="#inicio" data-menu="inicio" aria-label="SENAI Amapá — Início">
-      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../assets/img/logos%20SENAI/senai_cor.png"><img class="marca-sobre-claro" src="../assets/img/logos%20SENAI/senai_cor_ass.png" alt=""></picture>
-      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../assets/img/logos%20SENAI/senai_branco.png"><img class="marca-sobre-escuro" src="../assets/img/logos%20SENAI/senai_branco_ass.png" alt=""></picture>
+      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../assets/img/logos%20SENAI/senai_cor.png"><source media="(max-width: 359.98px)" srcset="../assets/img/logos%20SENAI/senai_cor.png"><img class="marca-sobre-claro" src="../assets/img/logos%20SENAI/senai_cor_ass.png" alt=""></picture>
+      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../assets/img/logos%20SENAI/senai_branco.png"><source media="(max-width: 359.98px)" srcset="../assets/img/logos%20SENAI/senai_branco.png"><img class="marca-sobre-escuro" src="../assets/img/logos%20SENAI/senai_branco_ass.png" alt=""></picture>
     </a>
 
     <ul class="mainnav-menu" id="menuNivel1">
@@ -208,7 +209,7 @@
       <ul class="submenu" data-de="espaco-do-estudante">
         <li><a class="atalho" href="#espaco-do-estudante/tecnologias-educacionais" data-sub="tecnologias-educacionais"><i class="fa-solid fa-laptop-code"></i><span>Tecnologias Educacionais</span></a></li>
         <li><a class="atalho" href="#espaco-do-estudante/portal-do-aluno" data-sub="portal-do-aluno"><i class="fa-solid fa-bag-shopping"></i><span>Portal do Aluno</span></a></li>
-        <li><a class="atalho" href="#espaco-do-estudante/educonect" data-sub="educonect"><i class="fa-solid fa-wifi"></i><span>EduConect</span></a></li>
+        <li><a class="atalho" href="#espaco-do-estudante/educonnect" data-sub="educonnect"><i class="fa-solid fa-wifi"></i><span>EduConnect</span></a></li>
         <li><a class="atalho" href="#espaco-do-estudante/validador" data-sub="validador"><i class="fa-solid fa-stamp"></i><span>Validador de Diplomas e Certificados</span></a></li>
       </ul>
 
@@ -701,7 +702,7 @@
       <ul class="visao-lista">
         <li><a href="#espaco-do-estudante/tecnologias-educacionais" data-sub="tecnologias-educacionais"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i><span>Tecnologias Educacionais</span></a></li>
         <li><a href="#espaco-do-estudante/portal-do-aluno" data-sub="portal-do-aluno"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span>Portal do Aluno</span></a></li>
-        <li><a href="#espaco-do-estudante/educonect" data-sub="educonect"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span>EduConect</span></a></li>
+        <li><a href="#espaco-do-estudante/educonnect" data-sub="educonnect"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span>EduConnect</span></a></li>
         <li><a href="#espaco-do-estudante/validador" data-sub="validador"><i class="fa-solid fa-stamp" aria-hidden="true"></i><span>Validador de Diplomas e Certificados</span></a></li>
       </ul>
     </div>
@@ -745,32 +746,34 @@
 
   <section class="section visao-secao">
     <div class="container-xl">
-      <div class="row g-4">
-        <div class="col-6 col-md-3">
+      <!-- Cards deitados, em 2:1: o dobro da largura dos outros cards de
+           serviço — dois por linha no desktop, um no celular. -->
+      <div class="row g-4 cards-deitados">
+        <div class="col-12 col-md-6">
           <a class="service-card" href="#programas/saga-senai" data-sub="saga-senai">
             <div class="service-img"><img src="../assets/img/placeholders/senai-tech-1.jpg" alt="" loading="lazy"></div>
             <p class="service-title">Saga SENAI</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-12 col-md-6">
           <a class="service-card" href="#programas/worldskills" data-sub="worldskills">
             <div class="service-img"><img src="../assets/img/placeholders/senai-prog-2.jpg" alt="" loading="lazy"></div>
             <p class="service-title">WorldSkills</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-12 col-md-6">
           <a class="service-card" href="#programas/psai" data-sub="psai">
             <div class="service-img"><img src="../assets/img/placeholders/senai-prog-1.jpg" alt="" loading="lazy"></div>
             <p class="service-title">Programa SENAI de Ações Inclusivas</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-12 col-md-6">
           <a class="service-card" href="#programas/programa-mais-aprendiz" data-sub="programa-mais-aprendiz">
             <div class="service-img"><img src="../assets/img/placeholders/senai-edu-1.jpg" alt="" loading="lazy"></div>
             <p class="service-title">Programa + Aprendiz</p>
           </a>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-12 col-md-6">
           <a class="service-card" href="#programas/pesquisa-de-egressos" data-sub="pesquisa-de-egressos">
             <div class="service-img"><img src="../assets/img/placeholders/senai-prog-4.jpg" alt="" loading="lazy"></div>
             <p class="service-title">Pesquisa de Egressos</p>
@@ -1035,11 +1038,31 @@
     </div>
   </section>
 
+  <!-- Os próximos eventos: o site.js mostra os dias desta lista que têm
+       evento, em ordem e agrupados por mês; os que já passaram saem. Sem
+       JavaScript, fica a lista. As datas são exemplos, fora do recesso de
+       fim de ano (17/dez a 10/jan) e do Carnaval; data-em-dias="N" (N dias
+       a partir de hoje) também é aceito, no lugar de data-data. -->
+  <section class="section visao-secao agenda-secao" aria-label="Próximos eventos">
+    <div class="container-xl">
+      <ul class="agenda-eventos">
+        <li><a href="#eventos/mundo-senai" data-sub="mundo-senai" data-data="2026-12-10">Mundo SENAI</a></li>
+        <li><a href="#eventos/feirao-de-empregabilidade" data-sub="feirao-de-empregabilidade" data-data="2027-01-21">Feirão de Empregabilidade</a></li>
+        <li><a href="#eventos/forum-da-aprendizagem" data-sub="forum-da-aprendizagem" data-data="2027-02-03">Fórum da Aprendizagem</a></li>
+        <li><a href="#eventos/agenda-de-eventos" data-sub="agenda-de-eventos" data-data="2027-02-26">Saga SENAI</a></li>
+        <li><a href="#eventos/agenda-de-eventos" data-sub="agenda-de-eventos" data-data="2027-03-16">WorldSkills Amapá</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- O destaque é o próximo evento. Os eventos quase sempre têm entrada
+       gratuita: é isso que a etiqueta diz; num evento pago ela vira
+       "Inscrição paga" (ou o valor). A data é a do evento na faixa acima. -->
   <section class="section visao-secao">
     <div class="container-xl">
       <div class="service-group-heading">
         <span class="dot"></span>
-        <h3>Inscrições abertas</h3>
+        <h3>Próximo evento</h3>
       </div>
       <a class="news-card news-featured" href="#eventos/mundo-senai" data-sub="mundo-senai">
         <div class="news-img">
@@ -1047,6 +1070,10 @@
           <span class="badge-brand news-badge">Evento</span>
         </div>
         <div class="news-body">
+          <p class="evento-etiquetas">
+            <span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <time data-data="2026-12-10">10 de dezembro</time></span>
+            <span class="evento-gratis"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Entrada gratuita</span>
+          </p>
           <h3>Mundo SENAI 2026 — Venha conhecer as escolas e os laboratórios do SENAI Amapá</h3>
         </div>
       </a>

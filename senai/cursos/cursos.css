@@ -20,6 +20,26 @@
 }
 .catalogo { padding-top: 1.5rem; }
 
+/* O breadcrumb, entre o navbar e o cabeçalho da página (o do catálogo e o
+   de cada curso), tem o cinza do navbar em vez do branco do template: os
+   dois viram uma faixa só, e o cabeçalho começa nesse cinza. */
+.breadcrumb-bar { background: var(--superficie-nav); }
+
+/* O cabeçalho do catálogo continua o cinza do navbar e do breadcrumb, que
+   se dissolve no branco da página ao longo do título e dos filtros — sem
+   a emenda de uma faixa branca logo abaixo do navbar. */
+.catalogo { position: relative; isolation: isolate; }
+.catalogo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16rem;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--superficie-nav) 0%, #fff 100%);
+}
+
 .catalogo-cabeca { margin-bottom: 1.25rem; }
 .catalogo-cabeca h1 {
   margin: 0 0 0.35rem;

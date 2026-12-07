@@ -22,8 +22,57 @@
 
 /* --- Cabeçalho do curso -------------------------------------------------- */
 .curso-hero {
+  position: relative;
+  isolation: isolate;
   padding: 2rem 0 2.5rem;
   background: linear-gradient(180deg, #fff 0%, var(--color-bg-soft) 100%);
+}
+/* O breadcrumb tem o cinza do navbar (cursos.css), e a primeira camada
+   do cabeçalho começa nesse cinza e se dissolve na foto — do navbar ao
+   banner sem nenhuma emenda. */
+/* A foto do curso (--curso-foto, no HTML) sob um véu claro: o texto do
+   cabeçalho é escuro, então o véu é quase opaco onde ele está — à
+   esquerda no desktop — e se abre para a direita, onde a foto aparece
+   atrás do bloco das inscrições. Sem foto, fica o degradê de antes. */
+.curso-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(180deg, var(--superficie-nav) 0, transparent 160px),
+    linear-gradient(90deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.9) 40%,
+      rgba(255, 255, 255, 0.55) 68%,
+      rgba(255, 255, 255, 0.2) 100%),
+    var(--curso-foto, none);
+  background-size: cover;
+  background-position: center 30%;
+}
+/* No celular o texto ocupa a largura toda: a foto é uma faixa no alto do
+   cabeçalho (260px, centrada nas pessoas), sob um véu que já começa
+   claro e fecha de vez antes do fim dela; dali para baixo, o degradê de
+   sempre. Esticada na altura inteira, a foto ficava ampliada demais. */
+@media (max-width: 991.98px) {
+  .curso-hero::before {
+    background-image:
+      linear-gradient(180deg, var(--superficie-nav) 0, transparent 120px),
+      linear-gradient(180deg,
+        rgba(255, 255, 255, 0.55) 0,
+        rgba(255, 255, 255, 0.9) 150px,
+        #fff 260px,
+        var(--color-bg-soft) 100%),
+      var(--curso-foto, none);
+    background-size: 100% 100%, 100% 100%, auto 260px;
+    background-repeat: no-repeat;
+    background-position: center top, center top, 60% top;
+  }
+}
+/* No tablet a faixa de 260px de altura não cobriria a largura: a foto
+   passa a ocupar a largura toda (e passa dos 260px, sob o véu fechado). */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .curso-hero::before { background-size: 100% 100%, 100% 100%, 100% auto; }
 }
 .curso-hero .container-xl {
   display: grid;
