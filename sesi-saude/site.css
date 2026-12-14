@@ -1999,7 +1999,8 @@ body[data-publico="empresa"] [data-so-publico="voce"] { display: none; }
    - abaixo de 1600px, o ícone sobe para cima do nome — deitados, os onze
      não cabem lado a lado. */
 @media (min-width: 992px) {
-  .atalho { white-space: normal; }
+  /* Nomes em duas linhas ficam centralizados, e não alinhados à esquerda. */
+  .atalho { white-space: normal; justify-content: center; text-align: center; }
   .atalho span { text-wrap: balance; }
 }
 @media (min-width: 992px) and (max-width: 1919.98px) {
@@ -2157,7 +2158,7 @@ body:not([data-visao="inicio"]) main.page-surface::before { opacity: 1; }
 
 
 /* ==========================================================================
-   SESI Saúde — o que muda em relação ao SESI Educação
+   O UX do DIRETRIZES-UX.md — testado primeiro no SESI Saúde
    ========================================================================== */
 
 /* --- O menu ativo sobe ----------------------------------------------------
@@ -2208,13 +2209,12 @@ body:not([data-visao="inicio"]) main.page-surface::before { opacity: 1; }
    Como no Instagram, cada aba da barra de baixo é uma página: Início
    (banner, notícias, atalhos e institucional) e uma página para cada área,
    com a seção dela. Cada bloco diz em data-pagina a que aba pertence; os
-   das outras abas somem. A faixa de atalhos é só do desktop. A entrada de
+   das outras abas somem (o site.js marca os da aba atual). A faixa de atalhos é só do desktop. A entrada de
    lado e o deslizar do dedo são do site.js. */
 @media (max-width: 991.98px) {
-  body:not([data-menu="inicio"]) [data-pagina="inicio"],
-  body:not([data-menu="saude"]) [data-pagina="saude"],
-  body:not([data-menu="esportes"]) [data-pagina="esportes"],
-  body:not([data-menu="empresas"]) [data-pagina="empresas"] { display: none; }
+  /* O site.js marca com .pagina-atual os blocos da aba escolhida, seja
+     qual for o nome dos menus do site. */
+  [data-pagina]:not(.pagina-atual) { display: none; }
 
   /* Na página da área, o título é o da página e o "Ver todos" não leva a
      lugar nenhum: todos os serviços já estão nela. */
@@ -2554,16 +2554,16 @@ body:not([data-visao="inicio"]) main.page-surface::before { opacity: 1; }
 }
 
 /* --- Home no celular: o título das Notícias já na primeira tela ------------
-   A galeria, o banner e o acesso rápido ocupam quase a tela toda; sem o
-   respiro de cima do Acesso rápido e das Notícias, o título das Notícias
-   aparece no pé da primeira tela e avisa que há mais embaixo. E só as três
-   últimas notícias: as outras estão em noticias.html. */
+   A galeria, o banner e o acesso rápido ocupam quase a tela toda; com um
+   respiro mínimo acima do Acesso rápido e das Notícias, o título das
+   Notícias chega mais perto da primeira tela e avisa que há mais embaixo.
+   E só as três últimas notícias: as outras estão em noticias.html. */
 @media (max-width: 991.98px) {
   .section.atalhos-inicio,
-  .section.secao-noticias:not(.noticias-todas) { padding-top: 0; }
+  .section.secao-noticias:not(.noticias-todas) { padding-top: 1rem; }
   .atalhos-inicio .section-heading h2,
   .secao-noticias:not(.noticias-todas) .section-heading h2 { margin-top: 0; }
-  .section.atalhos-inicio { padding-bottom: 0.5rem; }
+  .section.atalhos-inicio { padding-bottom: 0.25rem; }
   .atalhos-inicio .section-heading,
   .secao-noticias:not(.noticias-todas) .section-heading { margin-bottom: 0.75rem; }
   /* O banner mais baixo que nos outros sites: sem a linha de cima do
@@ -2598,4 +2598,56 @@ body:not([data-visao="inicio"]) main.page-surface::before { opacity: 1; }
 .noticias-todas .news-card { height: 100%; }
 @media (max-width: 991.98px) {
   .noticias-todas .section-heading h1 { margin-top: 0; }
+}
+
+/* --- Notícias no tablet: o post na largura toda -----------------------------
+   A partir de 576px o post de 470px no meio deixava margens enormes. Ele
+   passa a ocupar a largura toda, e a foto deita (16:9) para o post não
+   crescer em altura — fica até mais baixo que o quadrado de 470px. Vale
+   para a home e para a página de notícias. */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .secao-noticias .container-xl { padding-inline: 1.5rem; }
+  .secao-noticias .section-heading,
+  .secao-noticias .news-card { max-width: none; }
+  .secao-noticias .section-heading { padding-inline: 0; }
+  .secao-noticias .news-card .news-img,
+  .secao-noticias .news-featured .news-img { aspect-ratio: 16 / 9; }
+  .secao-noticias .row { --bs-gutter-y: 1rem; }
+}
+
+/* --- Peças das áreas usadas pelos outros sites --------------------------------
+   - Foto comum no hero (.area-hero-foto): até a pessoa recortada chegar,
+     uma foto retangular de cantos arredondados ocupa o lado direito do
+     painel, sem sair dele.
+   - Atalhos e serviços externos (.atalho-externo, .area-servico-externo):
+     sites à parte, no azul #008bd2 e com a seta de link externo.
+   - Número ímpar de serviços no desktop: o último ocupa a linha toda, em
+     vez de deixar um buraco ao lado dele. */
+.area-hero-foto {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 44%;
+  height: calc(100% - 1.5rem);
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 4px);
+  pointer-events: none;
+}
+.area-hero:has(.area-hero-foto) .area-hero-texto { width: 54%; }
+@media (max-width: 575.98px) {
+  .area-hero-foto { width: 40%; top: 0.5rem; right: 0.5rem; bottom: 0.5rem; height: calc(100% - 1rem); }
+  .area-hero:has(.area-hero-foto) .area-hero-texto { width: 60%; }
+}
+
+.atalho.atalho-externo,
+.atalho.atalho-externo i { color: #008bd2; }
+.atalho.atalho-externo { background-color: rgba(0, 139, 210, 0.08); border-color: rgba(0, 139, 210, 0.28); }
+.atalho.atalho-externo:hover { background-color: rgba(0, 139, 210, 0.14); border-color: #008bd2; color: #006a9e; }
+.atalho .atalho-externo-seta { font-size: 0.6rem; margin-left: 0.15rem; vertical-align: 0.1em; }
+.area-servico-externo .area-servico-icone { background-color: rgba(0, 139, 210, 0.12); color: #008bd2; }
+.area-servico-externo .area-servico-seta { color: #008bd2; }
+
+@media (min-width: 992px) {
+  .area-servicos > li:last-child:nth-child(odd):not(.so-celular) { grid-column: 1 / -1; }
 }

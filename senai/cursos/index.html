@@ -86,34 +86,12 @@
     </a>
 
     <ul class="mainnav-menu" id="menuNivel1">
-      <li><a href="../index.html#voce/inicio">Início</a></li>
-      <li><a href="../index.html#voce/educacao-profissional" aria-current="true">Educação Profissional</a></li>
-      <li><a href="../index.html#voce/espaco-do-estudante">Espaço do Estudante</a></li>
-      <li><a href="../index.html#voce/programas">Programas</a></li>
-      <li><a href="../index.html#voce/eventos">Eventos</a></li>
+      <li><a href="../index.html#inicio">Início</a></li>
+      <li><a href="../index.html#educacao" aria-current="true">Educação</a></li>
+      <li><a href="../index.html#programas">Programas</a></li>
+      <li><a href="../index.html#empresas">Para Empresas</a></li>
     </ul>
 
-    <!-- Público como toggle de duas posições, e não um botão que alterna:
-         com um botão só não dá para saber se o rótulo é onde se está ou
-         para onde se vai. Aqui as duas opções ficam à vista e o polegar
-         branco marca a atual. -->
-    <!-- No celular o toggle sai da barra e vira um dropdown no canto
-         direito: o botão, que só aparece lá, mostra o público atual e abre
-         o toggle como painel. -->
-    <div class="publico-menu">
-      <button class="publico-menu-toggle" type="button" aria-expanded="false" aria-controls="publicoToggle">
-        <span class="publico-menu-atual">Para você</span>
-        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="publico-toggle" id="publicoToggle" role="group" aria-label="Escolha o público">
-        <button class="publico-opcao" type="button" data-publico="voce" aria-pressed="true">
-          <i class="fa-solid fa-user" aria-hidden="true"></i><span>Para você</span>
-        </button>
-        <button class="publico-opcao" type="button" data-publico="empresa" aria-pressed="false">
-          <i class="fa-solid fa-building" aria-hidden="true"></i><span>Para empresa</span>
-        </button>
-      </div>
-    </div>
 
     <div class="cta-buttons">
       <a class="btn-brand" id="navCta" href="index.html" aria-current="page">Cursos Disponíveis</a>
@@ -653,33 +631,26 @@
 <!-- ===================== BARRA DE ABAS (CELULAR) =====================
      As abas levam à home; o botão central é esta página. -->
 <nav class="mobile-tabbar" aria-label="Navegação principal">
-  <a class="mobile-tab" href="../index.html#voce/inicio">
+  <a class="mobile-tab" href="../index.html#inicio">
     <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
   </a>
-  <a class="mobile-tab" href="../index.html#voce/educacao-profissional">
+  <a class="mobile-tab" href="../index.html#educacao">
     <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Educação</span>
   </a>
   <a class="mobile-tab mobile-tab-cta" id="tabCta" href="index.html" aria-current="true">
     <span class="tab-cta-circle"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
     <span class="tab-cta-label">Cursos Disponíveis</span>
   </a>
-  <a class="mobile-tab" href="../index.html#voce/espaco-do-estudante">
-    <i class="fa-solid fa-id-card" aria-hidden="true"></i><span>Estudante</span>
+  <a class="mobile-tab" href="../index.html#programas">
+    <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span>
   </a>
-  <div class="tab-grupo">
-    <button class="mobile-tab tab-grupo-botao" type="button" aria-expanded="false" aria-controls="tabGrupoMenu">
-      <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Participe</span>
-    </button>
-    <ul class="tab-grupo-menu" id="tabGrupoMenu" aria-label="Programas e Eventos">
-      <li><a href="../index.html#voce/programas"><i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span></a></li>
-      <li><a href="../index.html#voce/eventos"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span></a></li>
-    </ul>
-  </div>
+  <a class="mobile-tab" href="../index.html#empresas">
+    <i class="fa-solid fa-building" aria-hidden="true"></i><span>Empresas</span>
+  </a>
 </nav>
 
 <script src="../../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="../../assets/js/main.js"></script>
 <script src="cursos.js"></script>
-<script src="../tabbar.js"></script>
 
 </body></html>

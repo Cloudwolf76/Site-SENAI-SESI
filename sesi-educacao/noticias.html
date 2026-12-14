@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notícias — SESI Amapá Educação e Cultura</title>
+<meta name="description" content="Notícias do SESI Amapá Educação e Cultura.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
+<!-- A identidade vem inteira do site; site.css acrescenta os dois níveis
+     da barra e os atalhos em faixa. A base é a de sesi-educacao/, com o
+     que este site tem de diferente no fim do site.css. -->
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<!-- Todas as notícias. Na home o celular mostra só as três últimas, e o
+     "Ver todas as notícias" traz para cá. Mesmo topo e mesma barra de abas
+     da página de agendamento; os menus voltam à home, já no menu. Os posts
+     são os da home (o site.js põe o avatar, a categoria e o "Ler notícia
+     completa"). Textos e fotos provisórios. -->
+<body class="site-sesi pagina-noticias" data-visao="noticias" data-publico="voce">
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container-xl">
+    <!-- O SENAI é a outra casa da instituição, não uma seção desta: fica
+         fora da lista de links, à esquerda do seletor de público. -->
+    <a class="senai-link" href="../senai/index.html">
+      <img src="../assets/img/logos%20SENAI/senai_branco.png" alt="SENAI Amapá">
+    </a>
+
+
+    <div class="topbar-menu">
+      <button class="topbar-toggler" type="button" aria-expanded="false" aria-controls="topbarInstitutional" aria-label="Abrir links institucionais">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="topbar-links institutional" id="topbarInstitutional">
+        <li><a href="#">LGPD</a></li>
+        <li><a href="#">Transparência</a></li>
+        <li><a href="#">Prestação de Contas TCU</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Portal ESG</a></li>
+        <li><a href="#">Intranet</a></li>
+      </ul>
+    </div>
+
+    <div class="accessibility-dropdown">
+      <button class="accessibility-toggle" type="button" aria-expanded="false">
+        <i class="fa-solid fa-universal-access"></i> Acessibilidade <i class="fa-solid fa-chevron-down" style="font-size:.6rem"></i>
+      </button>
+      <div class="accessibility-menu">
+        <button type="button" data-action="font-increase"><i class="fa-solid fa-magnifying-glass-plus"></i> Aumentar fonte</button>
+        <button type="button" data-action="font-decrease"><i class="fa-solid fa-magnifying-glass-minus"></i> Diminuir fonte</button>
+        <button type="button" data-action="contrast"><i class="fa-solid fa-circle-half-stroke"></i> Contraste</button>
+        <a href="#" target="_blank"><i class="fa-solid fa-hands-asl-interpreting"></i> Libras</a>
+        <a href="#" target="_blank"><i class="fa-solid fa-volume-high"></i> Leitor de Tela</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR — NÍVEL 1 =====================
+     4 menus | CTA. O menu ativo troca a página e a faixa de atalhos logo
+     abaixo.
+========================================================== -->
+<header class="mainnav">
+  <div class="container-xl">
+    <div class="nav-backdrop"></div>
+
+    <a class="marca" href="index.html" aria-label="SESI Amapá — Início">
+      <img class="marca-sobre-claro" src="../assets/img/logos%20SESI/sesi_color_ass.png" alt="">
+      <img class="marca-sobre-escuro" src="../assets/img/logos%20SESI/sesi_branco_ass.png" alt="">
+    </a>
+
+    <ul class="mainnav-menu" id="menuNivel1">
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="index.html#educacao">Educação</a></li>
+      <li><a href="index.html#cultura">Cultura</a></li>
+      <li><a href="index.html#eventos">Eventos</a></li>
+    </ul>
+
+    <!-- O CTA do site: a matrícula na Escola SESI. -->
+    <div class="cta-buttons">
+      <a class="btn-brand" id="navCta" href="matricula.html">Matrícula</a>
+    </div>
+
+    <div class="nav-search">
+      <button class="nav-search-toggle" type="button" aria-expanded="false" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <div class="search-panel">
+        <form action="#" method="get">
+          <label class="form-label small fw-bold text-uppercase" for="search-input">O que você procura?</label>
+          <div class="input-group mb-2">
+            <input id="search-input" type="search" class="form-control" placeholder="Pesquisar...">
+            <button class="btn btn-brand" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <select class="form-select form-select-sm" name="categoria" aria-label="Categoria da busca">
+            <option selected="">Todas as categorias</option>
+            <option>Notícias</option>
+            <option>Cursos</option>
+            <option>Editais</option>
+            <option>Unidades</option>
+          </select>
+        </form>
+      </div>
+    </div>
+
+    <button class="mainnav-toggler" type="button" aria-expanded="false" aria-controls="menuNivel1" aria-label="Abrir menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== NOTÍCIAS =====================
+     Todas, da mais nova para a mais antiga: três por linha no desktop, uma
+     embaixo da outra no celular.
+========================================================== -->
+<section class="breadcrumb-bar">
+  <div class="container-xl">
+    <ul class="breadcrumb-modern">
+      <li><a href="index.html">Início</a></li>
+      <li class="current">Notícias</li>
+    </ul>
+  </div>
+</section>
+
+<main id="main" class="page-surface">
+<section class="section secao-noticias noticias-todas" aria-labelledby="noticiasTitulo">
+  <div class="container-xl">
+    <div class="section-heading">
+      <h1 id="noticiasTitulo">Notícias</h1>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-news-1.jpg" alt="">
+            <span class="badge-brand news-badge">Matrículas</span>
+          </div>
+          <div class="news-body">
+            <h2>Escola SESI abre matrículas para 2027 em Macapá e Santana</h2>
+            <p class="news-resumo"><time datetime="2026-12-08">8 de dezembro</time> Vagas para educação infantil, ensino fundamental e ensino médio. Veja os documentos e os prazos.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-news-2.jpg" alt="">
+            <span class="badge-brand news-badge">Robótica</span>
+          </div>
+          <div class="news-body">
+            <h2>Equipe de robótica do SESI garante vaga no torneio nacional</h2>
+            <p class="news-resumo"><time datetime="2026-12-01">1º de dezembro</time> Os estudantes venceram a etapa regional com um projeto de automação para a indústria.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-news-3.jpg" alt="">
+            <span class="badge-brand news-badge">Cultura</span>
+          </div>
+          <div class="news-body">
+            <h2>Mostra Cultural reúne teatro, dança e música dos alunos</h2>
+            <p class="news-resumo"><time datetime="2026-11-24">24 de novembro</time> A apresentação é aberta às famílias e à comunidade, com entrada gratuita.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-news-4.jpg" alt="">
+            <span class="badge-brand news-badge">EJA</span>
+          </div>
+          <div class="news-body">
+            <h2>EJA do SESI forma nova turma de trabalhadores da indústria</h2>
+            <p class="news-resumo"><time datetime="2026-11-14">14 de novembro</time> A educação de jovens e adultos ajuda quem não concluiu os estudos a voltar para a escola.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-news-5.jpg" alt="">
+            <span class="badge-brand news-badge">Eventos</span>
+          </div>
+          <div class="news-body">
+            <h2>Feira de Ciências recebe inscrições de projetos até o fim do mês</h2>
+            <p class="news-resumo"><time datetime="2026-11-05">5 de novembro</time> Estudantes de todas as séries podem participar. Confira o regulamento.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-edu-4.jpg" alt="">
+            <span class="badge-brand news-badge">Educação</span>
+          </div>
+          <div class="news-body">
+            <h2>Jornada Pedagógica prepara professores para o novo ano letivo</h2>
+            <p class="news-resumo"><time datetime="2026-10-27">27 de outubro</time> Formação continuada com foco em metodologias ativas e tecnologia.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-edu-5.jpg" alt="">
+            <span class="badge-brand news-badge">STEAM</span>
+          </div>
+          <div class="news-body">
+            <h2>Laboratório STEAM ganha novos kits de ciência e tecnologia</h2>
+            <p class="news-resumo"><time datetime="2026-10-15">15 de outubro</time> Os equipamentos ampliam as aulas práticas do ensino fundamental.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-prog-3.jpg" alt="">
+            <span class="badge-brand news-badge">Cultura</span>
+          </div>
+          <div class="news-body">
+            <h2>Biblioteca do SESI amplia horário para a comunidade</h2>
+            <p class="news-resumo"><time datetime="2026-10-03">3 de outubro</time> Agora o espaço também abre aos sábados pela manhã.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="news-card" href="#">
+          <div class="news-img">
+            <img loading="lazy" src="../assets/img/placeholders/senai-edu-6.jpg" alt="">
+            <span class="badge-brand news-badge">Família</span>
+          </div>
+          <div class="news-body">
+            <h2>Encontro com famílias discute rotina de estudos em casa</h2>
+            <p class="news-resumo"><time datetime="2026-09-19">19 de setembro</time> Pais e responsáveis receberam dicas para acompanhar a vida escolar dos filhos.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="footer-units">
+    <div class="container-xl">
+      <div class="row g-4 justify-content-center text-center text-md-start">
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Macapá</h6>
+          <p>[Endereço provisório]<br>Rua Professor Tostes, 1294 - Sta. Rita<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Santana</h6>
+          <p>[Endereço provisório]<br>Av. B1, S/N - Vila Amazonas<br><i class="fa-solid fa-phone"></i> (96) 3084-8984</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Unidade Integrada</h6>
+          <p>Unidade Integrada SESI/SENAI - A Banda<br>Av. Ernestino Borges, 257 - Centro<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-xl">
+    <div class="footer-social">
+      <a href="#" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" target="_blank" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" target="_blank" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+    <div class="footer-copy">
+      <p class="mb-1">Copyright 2026. Todos os Direitos Reservados. SESI AMAPÁ.</p>
+      <a href="#">Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BARRA DE ABAS (MOBILE) =====================
+     Os quatro menus e o CTA no círculo central. Aqui as abas voltam à
+     home, já no menu. -->
+<nav class="mobile-tabbar" aria-label="Navegação principal">
+  <a class="mobile-tab" href="index.html#inicio">
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
+  </a>
+  <a class="mobile-tab" href="index.html#educacao">
+    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Educação</span>
+  </a>
+  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="matricula.html">
+    <span class="tab-cta-circle"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></span>
+    <span class="tab-cta-label">Matrícula</span>
+  </a>
+  <a class="mobile-tab" href="index.html#cultura">
+    <i class="fa-solid fa-masks-theater" aria-hidden="true"></i><span>Cultura</span>
+  </a>
+  <a class="mobile-tab" href="index.html#eventos">
+    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span>
+  </a>
+</nav>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="site.js"></script>
+
+</body></html>

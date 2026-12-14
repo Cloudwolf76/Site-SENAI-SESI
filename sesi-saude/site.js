@@ -1,21 +1,16 @@
 /**
  * SESI Saúde e Esportes — navegação em dois níveis
  *
- * A base é a de sesi-educacao/site.js. O estado é um par (menu, atalho):
- * o nível 1 — Início, Saúde, Esportes e Para empresas — troca a página e o
- * conjunto de atalhos da faixa logo abaixo; o nível 2 é o atalho escolhido.
- *
- * O que este site tem de diferente, como campo de teste do UX:
- * - não há seletor de público: "Para empresas" é um menu como os outros
- *   (o body fica sempre em data-publico="voce", de onde o CSS tira as
- *   cores);
- * - o menu não troca a página abaixo dele: troca só a faixa de atalhos
- *   (uma página por menu repetiria, no corpo, as opções que já estão na
- *   faixa). A página é sempre a do Início, e cada atalho leva a uma página
- *   da área;
- * - no celular, as abas da barra de baixo fazem o mesmo: trocam a grade de
- *   ícones redondos do topo, com o "Mais" quando o conjunto passa de
- *   quatro.
+ * O UX descrito no DIRETRIZES-UX.md (raiz do repositório), o mesmo nos
+ * três sites. O estado é um par (menu, atalho): o nível 1 — Início, Saúde, Esportes e Para empresas —
+ * e o atalho escolhido no nível 2.
+ * - não há seletor de público: o público empresa, quando existe, é um menu
+ *   como os outros (o body fica em data-publico="voce", de onde o CSS tira
+ *   as cores);
+ * - no desktop o menu troca só a faixa de atalhos, nunca a página: a
+ *   página é sempre a do Início, e cada atalho leva a uma página da área;
+ * - no celular cada aba da barra de baixo é uma página lateral, como no
+ *   Instagram (veja trocarPagina).
  *
  * Os rótulos estão no HTML, em <ul class="submenu" data-de="...">. A URL
  * guarda o estado como #menu/atalho. O resto do comportamento — busca,
@@ -175,6 +170,9 @@
     menu = idMenu;
     atalho = escolhido;
     document.body.setAttribute("data-menu", menu);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pagina]"), function (bloco) {
+      bloco.classList.toggle("pagina-atual", bloco.getAttribute("data-pagina") === abaDe(menu));
+    });
 
     // A aba marcada é a do menu ou, num grupo, a do menu a que ele pertence.
     marcar(abas, abaDe(menu), "data-menu");

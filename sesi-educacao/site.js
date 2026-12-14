@@ -1,32 +1,20 @@
 /**
- * Site — navegação em dois níveis, com o topo reorganizado
+ * SESI Educação e Cultura — navegação em dois níveis
  *
- * O estado é um par (menu, atalho). O nível 1 — as abas do navbar — troca a
- * página e o conjunto de atalhos da barra de baixo; o nível 2 é o atalho
- * escolhido dentro daquele conjunto.
+ * O UX descrito no DIRETRIZES-UX.md (raiz do repositório), o mesmo nos
+ * três sites. O estado é um par (menu, atalho): o nível 1 — Início, Educação, Cultura e Eventos —
+ * e o atalho escolhido no nível 2.
+ * - não há seletor de público: o público empresa, quando existe, é um menu
+ *   como os outros (o body fica em data-publico="voce", de onde o CSS tira
+ *   as cores);
+ * - no desktop o menu troca só a faixa de atalhos, nunca a página: a
+ *   página é sempre a do Início, e cada atalho leva a uma página da área;
+ * - no celular cada aba da barra de baixo é uma página lateral, como no
+ *   Instagram (veja trocarPagina).
  *
- * No celular há ainda a visão: a página é um app de quatro telas, uma por
- * aba da barra de baixo, e só a tela da aba atual aparece; o botão central
- * (Matrícula) é um link para a página, e não uma tela. A visão é a do menu
- * — a exceção é o Institucional, que vive dentro de Início. Cada tela já
- * mostra as opções do seu menu, então aqui não há botão de opções: o
- * código da folha fica, mas sem o botão nada a abre.
- *
- * Os rótulos não estão aqui: quantos atalhos cada menu tem e como se chamam
- * está no HTML, em <ul class="submenu" data-de="...">. Acrescentar um menu é
- * acrescentar um <li> no nível 1 e um <ul> no nível 2 — o script lê os dois.
- *
- * A URL guarda o estado inteiro como #menu/atalho, então recarregar, voltar
- * no histórico ou compartilhar o link cai no mesmo lugar.
- *
- * Esta é a casa do SESI, e é só o site de Educação e Cultura: Saúde e
- * Esportes terá um site à parte. Por isso não há seletor de público — o
- * body fica sempre em data-publico="voce", de onde o CSS tira as cores — e
- * o CTA (Matrícula) está escrito no HTML.
- *
- * O resto do comportamento da página — busca, acessibilidade, links
- * institucionais e o banner em accordion — continua vindo de
- * assets/js/main.js, que é o mesmo do site.
+ * Os rótulos estão no HTML, em <ul class="submenu" data-de="...">. A URL
+ * guarda o estado como #menu/atalho. O resto do comportamento — busca,
+ * acessibilidade e o banner em accordion — vem de assets/js/main.js.
  */
 (function () {
   "use strict";
@@ -38,26 +26,14 @@
      aba, nem no celular nem no desktop: é um grupo de Início (MENU_PAI) —
      na folha de opções de Início e, no desktop, na faixa de atalhos dele.
      -------------------------------------------------------------------- */
-  var VISAO_DO_MENU = {
-    inicio: "inicio",
-    institucional: "inicio",
-    informacoes: "informacoes",
-    programas: "programas",
-    eventos: "eventos"
-  };
-  var MENU_DA_VISAO = {
-    inicio: "inicio",
-    informacoes: "informacoes",
-    programas: "programas",
-    eventos: "eventos"
-  };
-  var OPCOES_DA_VISAO = {
-    inicio: ["inicio", "institucional", "mais"],
-    informacoes: ["informacoes"],
-    programas: ["programas"],
-    eventos: ["eventos"]
-  };
-  var MENU_PAI = { institucional: "inicio" };
+  // Todos os menus ficam na mesma página, a do Início: o menu troca a
+  // faixa de atalhos, e não a página.
+  var MENUS = ["inicio", "educacao", "cultura", "eventos"];
+  var VISAO_DO_MENU = {};
+  var MENU_DA_VISAO = { inicio: "inicio" };
+  var OPCOES_DA_VISAO = { inicio: ["inicio"] };
+  MENUS.forEach(function (id) { VISAO_DO_MENU[id] = "inicio"; });
+  var MENU_PAI = {};
   function abaDe(id) { return MENU_PAI[id] || id; }
 
   var nivel1 = document.getElementById("menuNivel1");
@@ -67,12 +43,51 @@
   var crumbMenu = document.getElementById("navCrumbMenu");
   var crumbSub = document.getElementById("navCrumbSub");
 
+  /* Os posts de notícias valem também nas páginas sem a faixa de atalhos
+     (noticias.html), então são montados antes de o script parar nelas. */
+  var AVATAR = "../assets/img/logos%20SESI/sesi_color.png";
+
+  function criarAvatar() {
+    var avatar = document.createElement("span");
+    avatar.className = "post-avatar";
+    var img = document.createElement("img");
+    img.src = AVATAR;
+    img.alt = "";
+    avatar.appendChild(img);
+    return avatar;
+  }
+
+  // Notícias: o post ganha o avatar, a categoria — que estava no selo sobre
+  // a foto e vai para baixo do título, no lugar da localização — e o "Ler
+  // notícia completa". Onde cada um fica é a grade do CSS; o título é o
+  // próprio da notícia, que sobe para o cabeçalho.
+  Array.prototype.forEach.call(document.querySelectorAll(".secao-noticias .news-card"), function (card) {
+    var selo = card.querySelector(".news-badge");
+    card.insertBefore(criarAvatar(), card.firstChild);
+    if (selo) {
+      var categoria = document.createElement("span");
+      categoria.className = "post-categoria";
+      categoria.textContent = selo.textContent.trim();
+      card.appendChild(categoria);
+    }
+    var ler = document.createElement("span");
+    ler.className = "post-ler";
+    ler.textContent = "Ler notícia completa";
+    var seta = document.createElement("i");
+    seta.className = "fa-solid fa-arrow-right";
+    seta.setAttribute("aria-hidden", "true");
+    ler.appendChild(seta);
+    card.appendChild(ler);
+  });
+
   if (!nivel1 || !subbar) return;
 
   var conjuntos = subbar.querySelectorAll(".submenu[data-de]");
   // As abas do navbar são o nível 1; as da barra de baixo, as visões.
   var abas = document.querySelectorAll("#menuNivel1 a[data-menu]");
   var abasVisao = document.querySelectorAll(".mobile-tabbar a[data-visao]");
+  // No celular as abas são os menus, como o navbar no desktop.
+  var abasMenuCelular = document.querySelectorAll(".mobile-tabbar a[data-menu]");
   var visoes = document.querySelectorAll(".visao[data-visao]");
   var MENU_RAIZ = "inicio";
   var celular = window.matchMedia("(max-width: 991.98px)");
@@ -155,9 +170,13 @@
     menu = idMenu;
     atalho = escolhido;
     document.body.setAttribute("data-menu", menu);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pagina]"), function (bloco) {
+      bloco.classList.toggle("pagina-atual", bloco.getAttribute("data-pagina") === abaDe(menu));
+    });
 
     // A aba marcada é a do menu ou, num grupo, a do menu a que ele pertence.
     marcar(abas, abaDe(menu), "data-menu");
+    marcar(abasMenuCelular, abaDe(menu), "data-menu");
     if (marca) marca.setAttribute("aria-current", menu === MENU_RAIZ ? "true" : "false");
 
     Array.prototype.forEach.call(conjuntos, function (c) {
@@ -169,7 +188,6 @@
       if (c !== conjunto) marcar(c.querySelectorAll("a[data-sub]"), null, "data-sub");
     });
     marcar(opcoes, atalho, "data-sub");
-
     var ativo = atalho && conjunto.querySelector('a[aria-current="true"]');
     if (ativo && !folhaAberta) {
       // A barra rola na horizontal e o atalho ativo pode nascer fora da
@@ -178,6 +196,9 @@
       var caixa = conjunto.getBoundingClientRect();
       var item = ativo.getBoundingClientRect();
       conjunto.scrollLeft += (item.left - caixa.left) - (caixa.width - item.width) / 2;
+    } else if (!ativo) {
+      // Trocou de menu sem atalho escolhido: a faixa nova começa do início.
+      conjunto.scrollLeft = 0;
     }
 
     sincronizarCaminho();
@@ -326,15 +347,24 @@
     if (destinoMenu) {
       if (!conjuntoDe(destinoMenu)) return;
       e.preventDefault();
-      irPara(VISAO_DO_MENU[destinoMenu] || "inicio", destinoMenu, null);
+      // No celular cada aba é uma página lateral (veja trocarPagina).
+      if (celular.matches) {
+        trocarPagina(destinoMenu);
+      } else {
+        irPara(VISAO_DO_MENU[destinoMenu] || "inicio", destinoMenu, null);
+      }
       return;
     }
 
     // Atalho: o menu é o do conjunto em que ele está; fora de um conjunto —
     // num card da visão —, é o menu atual. A visão só muda se o atalho for
     // de outra.
+    // Fora de uma faixa — num post ou no banner do Início —, o menu é o do
+    // próprio endereço (#menu/atalho) ou, sem ele, o atual.
     var barra = alvo.closest(".submenu[data-de]");
-    var idMenu = barra ? barra.getAttribute("data-de") : menu;
+    var doHref = (alvo.getAttribute("href") || "").match(/^#([a-z0-9-]+)\//);
+    var idMenu = barra ? barra.getAttribute("data-de") :
+      (doHref && conjuntoDe(doHref[1]) ? doHref[1] : menu);
     e.preventDefault();
     var idVisao = MENU_DA_VISAO[visao] === idMenu ? visao : (VISAO_DO_MENU[idMenu] || visao);
     irPara(idVisao, idMenu, alvo.getAttribute("data-sub"));
@@ -386,47 +416,70 @@
   window.addEventListener("load", encaixarBarras);
 
   /* --------------------------------------------------------------------
+     Celular: páginas laterais
+     No celular cada aba é uma página, como no Instagram: o CSS mostra só
+     os blocos da aba atual (data-pagina). Trocar de aba — tocando nela ou
+     deslizando o dedo para o lado — faz a página nova entrar pelo lado da
+     aba, e cada página guarda onde a rolagem parou. Tocar na aba atual
+     volta ao topo dela.
+     -------------------------------------------------------------------- */
+  var principal = document.getElementById("main");
+  var rolagemDaPagina = {};
+
+  function trocarPagina(novo) {
+    if (novo === menu) {
+      window.scrollTo({ top: 0, behavior: menosMovimento.matches ? "auto" : "smooth" });
+      return;
+    }
+    var sentido = MENUS.indexOf(novo) > MENUS.indexOf(menu) ? 1 : -1;
+    rolagemDaPagina[menu] = window.scrollY;
+    irPara(VISAO_DO_MENU[novo] || "inicio", novo, null);
+    window.scrollTo({ top: rolagemDaPagina[novo] || 0, behavior: "instant" });
+    if (principal && principal.animate && !menosMovimento.matches) {
+      principal.animate(
+        [{ transform: "translateX(" + (sentido * 28) + "%)", opacity: 0 },
+         { transform: "none", opacity: 1 }],
+        { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      );
+    }
+  }
+
+  /* O deslizar: um arrasto mais lateral que vertical, de pelo menos 70px,
+     leva à aba vizinha. Não vale começando em algo que já rola ou passa
+     para o lado (carrosséis, galeria, banner). */
+  var toque = null;
+  function rolaDeLado(el) {
+    for (; el && el !== document.body; el = el.parentElement) {
+      if (el.matches && el.matches(".hero-accordion, .stories-lista, [data-bs-ride], .carousel")) return true;
+      var ox = getComputedStyle(el).overflowX;
+      if ((ox === "auto" || ox === "scroll") && el.scrollWidth > el.clientWidth) return true;
+    }
+    return false;
+  }
+  if (principal) {
+    principal.addEventListener("touchstart", function (e) {
+      toque = null;
+      if (!celular.matches || e.touches.length !== 1 || rolaDeLado(e.target)) return;
+      toque = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    principal.addEventListener("touchend", function (e) {
+      if (!toque) return;
+      var dx = e.changedTouches[0].clientX - toque.x;
+      var dy = e.changedTouches[0].clientY - toque.y;
+      toque = null;
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      var vizinho = MENUS[MENUS.indexOf(menu) + (dx < 0 ? 1 : -1)];
+      if (vizinho) trocarPagina(vizinho);
+    }, { passive: true });
+  }
+
+  /* --------------------------------------------------------------------
      Posts
      Na home as notícias e os grupos de serviço viram posts do Instagram,
      no celular e no desktop. O que o post tem a mais que o card — o
      avatar, a categoria, os pontos, o contador e as setas do carrossel —
      é posto aqui; o visual e a disposição são do CSS.
      -------------------------------------------------------------------- */
-  var AVATAR = "../assets/img/logos%20SESI/sesi_color.png";
-
-  function criarAvatar() {
-    var avatar = document.createElement("span");
-    avatar.className = "post-avatar";
-    var img = document.createElement("img");
-    img.src = AVATAR;
-    img.alt = "";
-    avatar.appendChild(img);
-    return avatar;
-  }
-
-  // Notícias: o post ganha o avatar, a categoria — que estava no selo sobre
-  // a foto e vai para baixo do título, no lugar da localização — e o "Ler
-  // notícia completa". Onde cada um fica é a grade do CSS; o título é o
-  // próprio da notícia, que sobe para o cabeçalho.
-  Array.prototype.forEach.call(document.querySelectorAll(".secao-noticias .news-card"), function (card) {
-    var selo = card.querySelector(".news-badge");
-    card.insertBefore(criarAvatar(), card.firstChild);
-    if (selo) {
-      var categoria = document.createElement("span");
-      categoria.className = "post-categoria";
-      categoria.textContent = selo.textContent.trim();
-      card.appendChild(categoria);
-    }
-    var ler = document.createElement("span");
-    ler.className = "post-ler";
-    ler.textContent = "Ler notícia completa";
-    var seta = document.createElement("i");
-    seta.className = "fa-solid fa-arrow-right";
-    seta.setAttribute("aria-hidden", "true");
-    ler.appendChild(seta);
-    card.appendChild(ler);
-  });
-
   /* --------------------------------------------------------------------
      Banner (celular)
      No celular os cards do accordion ficam lado a lado e se passam com o
@@ -811,8 +864,7 @@
   function daUrl(gravarHash) {
     // Os endereços antigos traziam o site antes do menu
     // (#educacao/programas): o prefixo ainda é aceito, e ignorado.
-    var m = location.hash.match(/^#(?:(?:educacao|saude|empresa)\/)?([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/) || [];
-    // Só menus de verdade: o conjunto "mais" é um grupo da folha, não menu.
+    var m = location.hash.match(/^#([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/) || [];
     var idMenu = VISAO_DO_MENU[m[1]] && conjuntoDe(m[1]) ? m[1] : MENU_RAIZ;
     irPara(VISAO_DO_MENU[idMenu] || "inicio", idMenu, m[2] || null, gravarHash);
   }

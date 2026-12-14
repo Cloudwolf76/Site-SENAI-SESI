@@ -126,6 +126,7 @@
      fim a classe .recolhida entra (ou já saiu, ao abrir). */
   var cartao = barra.querySelector(".stories-cartao");
   var trilho = barra.querySelector(".stories-trilho");
+  var whatsapp = barra.querySelector(".whatsapp-flutuante");
   var DURACAO = 750;
   var semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fimDaAnimacao = null;
@@ -134,6 +135,18 @@
      classe ainda não entrou, e cada evento de rolagem achava a galeria
      aberta e recomeçava a animação — era isso que a fazia tremer. */
   var estaRecolhida = barra.classList.contains("recolhida");
+  /* Recolhida, a galeria e o WhatsApp se empilham no canto direito, na
+     margem vazia da página, em vez de ficarem por cima do conteúdo: o
+     WhatsApp sobe e ganha a largura da galeria recolhida, que fica embaixo
+     (assim ela recolhe para o mesmo canto de onde abre). A classe
+     .empilhada troca esse arranjo; ela muda no começo da animação, e
+     cartão e WhatsApp deslizam da posição antiga para a nova (FLIP). A
+     largura da galeria recolhida vai para o CSS em --largura-galeria. */
+  function medirGaleriaRecolhida(largura) {
+    if (largura) barra.style.setProperty("--largura-galeria", largura + "px");
+  }
+  barra.classList.toggle("empilhada", estaRecolhida);
+  if (estaRecolhida) medirGaleriaRecolhida(cartao.offsetWidth);
 
   /* A seta do botão gira na metade da animação, nas duas direções: a
      classe .recolhida só entra no fim do recolher (e sai no começo do
@@ -147,6 +160,7 @@
     clearTimeout(fimDaAnimacao);
     cartao.style.cssText = "";
     trilho.style.cssText = "";
+    if (whatsapp) whatsapp.style.cssText = "";
   }
 
   function definirRecolhida(recolhida) {
@@ -159,6 +173,7 @@
     // O tamanho de partida é o de agora — se a animação anterior ainda
     // corre, a nova sai do meio dela, sem pular para a ponta.
     var de = cartao.getBoundingClientRect();
+    var whatsDe = whatsapp ? whatsapp.getBoundingClientRect() : null;
     // Recolhida de todo, o trilho nem existe: parte do invisível.
     var trilhoOpacidade = barra.classList.contains("recolhida") ? "0" : getComputedStyle(trilho).opacity;
     limparAnimacao();
@@ -166,13 +181,17 @@
     // Barra escondida (celular) ou sem movimento: troca direto.
     if (!cartao.offsetWidth || semMovimento.matches) {
       barra.classList.toggle("recolhida", recolhida);
+      barra.classList.toggle("empilhada", recolhida);
+      if (recolhida) medirGaleriaRecolhida(cartao.offsetWidth);
       virarSeta(recolhida);
       if (!recolhida) atualizarSetas();
       return;
     }
 
+    barra.classList.toggle("empilhada", recolhida);
     barra.classList.toggle("recolhida", recolhida);
     var para = cartao.getBoundingClientRect();
+    if (recolhida) medirGaleriaRecolhida(para.width);
     // Ao recolher, o trilho fica à vista até o fim: a classe volta a sair.
     if (recolhida) barra.classList.remove("recolhida");
     else atualizarSetas();
@@ -188,10 +207,29 @@
     cartao.style.width = de.width + "px";
     cartao.style.height = de.height + "px";
     trilho.style.opacity = trilhoOpacidade;
+    // Já no arranjo novo e ainda com o tamanho antigo: o deslocamento põe
+    // o cartão (e o WhatsApp) de volta onde estavam, e a transição o tira.
+    var agora = cartao.getBoundingClientRect();
+    cartao.style.transform = "translate(" + (de.right - agora.right) + "px," + (de.bottom - agora.bottom) + "px)";
+    if (whatsapp) {
+      // Ele também muda de largura (quadrado na linha, largo na pilha), e
+      // cresce ou encolhe a partir da direita, como a galeria.
+      var whatsAgora = whatsapp.getBoundingClientRect();
+      whatsapp.style.width = whatsDe.width + "px";
+      whatsAgora = { right: whatsAgora.right, bottom: whatsAgora.bottom, width: whatsAgora.width };
+      var whatsMeio = whatsapp.getBoundingClientRect();
+      whatsapp.style.transform = "translate(" + (whatsDe.right - whatsMeio.right) + "px," + (whatsDe.bottom - whatsMeio.bottom) + "px)";
+    }
     void cartao.offsetWidth;
 
     var curva = DURACAO + "ms cubic-bezier(0.22, 1, 0.36, 1)";
-    cartao.style.transition = "width " + curva + ", height " + curva + ", padding " + curva;
+    cartao.style.transition = "width " + curva + ", height " + curva + ", padding " + curva + ", transform " + curva;
+    if (whatsapp) {
+      whatsapp.style.transition = "transform " + curva + ", width " + curva;
+      whatsapp.style.transform = "none";
+      whatsapp.style.width = whatsAgora.width + "px";
+    }
+    cartao.style.transform = "none";
     trilho.style.transition = "opacity " + (recolhida ? DURACAO * 0.6 : DURACAO) + "ms ease";
     cartao.style.width = para.width + "px";
     cartao.style.height = para.height + "px";
@@ -207,21 +245,19 @@
   }
 
   /* A galeria começa aberta e se recolhe sozinha quando a pessoa rola a
-     página para baixo, para não ficar no caminho do conteúdo. Se foi ela
-     que se recolheu, volta a abrir quando a página volta ao topo. Aberta à
+     página para baixo, para não ficar no caminho do conteúdo. Voltar ao
+     topo não a abre de novo: recolhida, ela só abre pelo botão. Aberta à
      mão, só se recolhe de novo depois de mais um bom trecho de rolagem —
      senão fecharia no mesmo instante em que a pessoa a abriu. */
   var TOPO = 40;          // px: daqui para cima a página conta como no topo
   var FOLGA_MANUAL = 300; // px de rolagem depois de aberta à mão
   var ultimaRolagem = window.scrollY;
-  var recolhidaSozinha = false;
   var abertaEm = null;    // posição em que foi aberta à mão
 
   if (recolher) {
     recolher.addEventListener("click", function () {
       var recolhida = !estaRecolhida;
       definirRecolhida(recolhida);
-      recolhidaSozinha = false;
       abertaEm = recolhida ? null : window.scrollY;
     });
   }
@@ -230,16 +266,11 @@
     var y = window.scrollY;
     var descendo = y > ultimaRolagem;
     ultimaRolagem = y;
-    var recolhida = estaRecolhida;
 
-    if (!recolhida && descendo && y > TOPO) {
+    if (!estaRecolhida && descendo && y > TOPO) {
       if (abertaEm !== null && y - abertaEm < FOLGA_MANUAL) return;
       abertaEm = null;
-      recolhidaSozinha = true;
       definirRecolhida(true);
-    } else if (recolhida && recolhidaSozinha && y <= TOPO) {
-      recolhidaSozinha = false;
-      definirRecolhida(false);
     }
   }, { passive: true });
 

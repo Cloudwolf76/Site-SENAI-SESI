@@ -36,7 +36,7 @@
   var contador = viewer.querySelector(".story-contador");
   var pausar = viewer.querySelector(".story-pausar");
 
-  var CHAVE_VISTOS = "sesi-educacao-stories-vistos";
+  var CHAVE_VISTOS = "sesi-saude-stories-vistos";
 
   var eventos = Array.prototype.map.call(barra.querySelectorAll(".story"), function (botao) {
     return {
