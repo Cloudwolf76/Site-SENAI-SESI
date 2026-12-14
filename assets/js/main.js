@@ -106,6 +106,27 @@
       });
     }
 
+    /* ---------------- Escolha do site do SESI (topbar do SENAI) ---------------- */
+    document.querySelectorAll(".sesi-escolha").forEach(function (wrap) {
+      var botao = wrap.querySelector(".sesi-link");
+      function fechar() {
+        wrap.classList.remove("aberto");
+        botao.setAttribute("aria-expanded", "false");
+      }
+      botao.addEventListener("click", function (e) {
+        e.preventDefault();
+        var abrir = !wrap.classList.contains("aberto");
+        wrap.classList.toggle("aberto", abrir);
+        botao.setAttribute("aria-expanded", String(abrir));
+      });
+      document.addEventListener("click", function (e) {
+        if (!wrap.contains(e.target)) fechar();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && wrap.classList.contains("aberto")) { fechar(); botao.focus(); }
+      });
+    });
+
     /* ---------------- Topbar institucional (mobile) ---------------- */
     var topbarWrap = document.querySelector(".topbar-menu");
     if (topbarWrap) {

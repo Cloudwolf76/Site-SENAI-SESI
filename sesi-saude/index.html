@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SESI Amapá — Saúde e Esportes</title>
+<meta name="description" content="SESI Amapá — Saúde e Esportes: consultas, exames, escolinhas de esporte e saúde e segurança no trabalho para empresas.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
+<!-- A identidade vem inteira do site; site.css acrescenta os dois níveis
+     da barra e os atalhos em faixa. A base é a de sesi-educacao/, com o
+     que este site tem de diferente no fim do site.css. -->
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<!-- Campo de teste do UX que pode vir a ser o do site final: quatro menus
+     (Início, Saúde, Esportes e Para empresas), sem seletor de público — o
+     público empresa é um menu como os outros. O menu não troca a página
+     abaixo dele: troca só a faixa de atalhos, e cada atalho leva a uma
+     página da área. A página é sempre a do Início. O body fica em
+     data-publico="voce", de onde o CSS tira as cores. -->
+<body class="site-sesi site-saude" data-menu="inicio" data-visao="inicio" data-publico="voce">
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container-xl">
+    <!-- O SENAI é a outra casa da instituição, não uma seção desta: fica
+         fora da lista de links, no canto esquerdo. -->
+    <a class="senai-link" href="../senai/index.html">
+      <img src="../assets/img/logos%20SENAI/senai_branco.png" alt="SENAI Amapá">
+    </a>
+
+
+    <div class="topbar-menu">
+      <button class="topbar-toggler" type="button" aria-expanded="false" aria-controls="topbarInstitutional" aria-label="Abrir links institucionais">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="topbar-links institutional" id="topbarInstitutional">
+        <li><a href="#">LGPD</a></li>
+        <li><a href="#">Transparência</a></li>
+        <li><a href="#">Prestação de Contas TCU</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Portal ESG</a></li>
+        <li><a href="#">Intranet</a></li>
+      </ul>
+    </div>
+
+    <div class="accessibility-dropdown">
+      <button class="accessibility-toggle" type="button" aria-expanded="false">
+        <i class="fa-solid fa-universal-access"></i> Acessibilidade <i class="fa-solid fa-chevron-down" style="font-size:.6rem"></i>
+      </button>
+      <div class="accessibility-menu">
+        <button type="button" data-action="font-increase"><i class="fa-solid fa-magnifying-glass-plus"></i> Aumentar fonte</button>
+        <button type="button" data-action="font-decrease"><i class="fa-solid fa-magnifying-glass-minus"></i> Diminuir fonte</button>
+        <button type="button" data-action="contrast"><i class="fa-solid fa-circle-half-stroke"></i> Contraste</button>
+        <a href="#" target="_blank"><i class="fa-solid fa-hands-asl-interpreting"></i> Libras</a>
+        <a href="#" target="_blank"><i class="fa-solid fa-volume-high"></i> Leitor de Tela</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR — NÍVEL 1 =====================
+     4 menus | CTA. O menu ativo troca a página e a faixa de atalhos logo
+     abaixo.
+========================================================== -->
+<header class="mainnav">
+  <div class="container-xl">
+    <div class="nav-backdrop"></div>
+
+    <a class="marca" href="#inicio" data-menu="inicio" aria-label="SESI Amapá — Início">
+      <img class="marca-sobre-claro" src="../assets/img/logos%20SESI/sesi_color_ass.png" alt="">
+      <img class="marca-sobre-escuro" src="../assets/img/logos%20SESI/sesi_branco_ass.png" alt="">
+    </a>
+
+    <ul class="mainnav-menu" id="menuNivel1">
+      <li><a href="#inicio" data-menu="inicio">Início</a></li>
+      <li><a href="#saude" data-menu="saude">Saúde</a></li>
+      <li><a href="#esportes" data-menu="esportes">Esportes</a></li>
+      <li><a href="#empresas" data-menu="empresas">Para empresas</a></li>
+    </ul>
+
+    <!-- O CTA do site: agendar um atendimento. Leva à página em que se
+         escolhe o que agendar (agendamento.html). -->
+    <div class="cta-buttons">
+      <a class="btn-brand" id="navCta" href="agendamento.html">Agende seu atendimento</a>
+    </div>
+
+    <div class="nav-search">
+      <button class="nav-search-toggle" type="button" aria-expanded="false" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <div class="search-panel">
+        <form action="#" method="get">
+          <label class="form-label small fw-bold text-uppercase" for="search-input">O que você procura?</label>
+          <div class="input-group mb-2">
+            <input id="search-input" type="search" class="form-control" placeholder="Pesquisar...">
+            <button class="btn btn-brand" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <select class="form-select form-select-sm" name="categoria" aria-label="Categoria da busca">
+            <option selected="">Todas as categorias</option>
+            <option>Notícias</option>
+            <option>Cursos</option>
+            <option>Editais</option>
+            <option>Unidades</option>
+          </select>
+        </form>
+      </div>
+    </div>
+
+    <button class="mainnav-toggler" type="button" aria-expanded="false" aria-controls="menuNivel1" aria-label="Abrir menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== SUB BAR — NÍVEL 2 =====================
+     Cada menu tem a sua faixa de atalhos, e o menu só troca a faixa: a
+     página abaixo continua a mesma (repetir as opções no corpo seria
+     redundante). Os atalhos levam às páginas daquela área. Só no desktop:
+     no celular cada aba é uma página (veja PÁGINA, abaixo).
+=========================================================== -->
+<div class="subbar" id="nivel2Folha">
+  <div class="nivel2-topo">
+    <h2 class="nivel2-titulo" id="nivel2Titulo"></h2>
+    <button class="nivel2-voltar" type="button" aria-label="Fechar opções">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="container-xl">
+      <ul class="submenu" data-de="inicio" aria-label="Acesso rápido">
+        <li><a class="atalho" href="agendamento.html"><i class="fa-solid fa-calendar-check"></i><span>Agendar atendimento</span></a></li>
+        <li><a class="atalho" href="#inicio/resultados" data-sub="resultados"><i class="fa-solid fa-file-medical"></i><span>Resultados de exames</span></a></li>
+        <li><a class="atalho" href="#inicio/matricula-esportes" data-sub="matricula-esportes"><i class="fa-solid fa-person-swimming"></i><span>Matrículas no esporte</span></a></li>
+        <li><a class="atalho" href="#inicio/unidades" data-sub="unidades"><i class="fa-solid fa-location-dot"></i><span>Unidades</span></a></li>
+        <li><a class="atalho" href="#inicio/fale-conosco" data-sub="fale-conosco"><i class="fa-solid fa-phone"></i><span>Fale Conosco</span></a></li>
+        <li><a class="atalho" href="#inicio/ouvidoria" data-sub="ouvidoria"><i class="fa-solid fa-comments"></i><span>Ouvidoria</span></a></li>
+        <li><a class="atalho" href="#inicio/trabalhe-conosco" data-sub="trabalhe-conosco"><i class="fa-solid fa-user-check"></i><span>Trabalhe Conosco</span></a></li>
+        <li><a class="atalho" href="#inicio/transparencia" data-sub="transparencia"><i class="fa-solid fa-scale-balanced"></i><span>Transparência</span></a></li>
+      </ul>
+
+      <ul class="submenu" data-de="saude" aria-label="Saúde">
+        <li><a class="atalho" href="#saude/consultas" data-sub="consultas"><i class="fa-solid fa-stethoscope"></i><span>Consultas médicas</span></a></li>
+        <li><a class="atalho" href="#saude/odontologia" data-sub="odontologia"><i class="fa-solid fa-tooth"></i><span>Odontologia</span></a></li>
+        <li><a class="atalho" href="#saude/exames" data-sub="exames"><i class="fa-solid fa-vial"></i><span>Exames</span></a></li>
+        <li><a class="atalho" href="#saude/saude-mental" data-sub="saude-mental"><i class="fa-solid fa-brain"></i><span>Saúde mental</span></a></li>
+        <li><a class="atalho" href="#saude/vacinacao" data-sub="vacinacao"><i class="fa-solid fa-syringe"></i><span>Vacinação</span></a></li>
+        <li><a class="atalho" href="#saude/nutricao" data-sub="nutricao"><i class="fa-solid fa-apple-whole"></i><span>Nutrição</span></a></li>
+      </ul>
+
+      <ul class="submenu" data-de="esportes" aria-label="Esportes">
+        <li><a class="atalho" href="#esportes/treinamento-funcional" data-sub="treinamento-funcional"><i class="fa-solid fa-dumbbell"></i><span>Treinamento funcional</span></a></li>
+        <li><a class="atalho" href="#esportes/volei" data-sub="volei"><i class="fa-solid fa-volleyball"></i><span>Vôlei</span></a></li>
+        <li><a class="atalho" href="#esportes/hidroginastica" data-sub="hidroginastica"><i class="fa-solid fa-water"></i><span>Hidroginástica</span></a></li>
+        <li><a class="atalho" href="#esportes/mat-pilates" data-sub="mat-pilates"><i class="fa-solid fa-spa"></i><span>Mat Pilates</span></a></li>
+        <li><a class="atalho" href="#esportes/jiu-jitsu" data-sub="jiu-jitsu"><i class="fa-solid fa-hand-fist"></i><span>Jiu-jítsu</span></a></li>
+        <li><a class="atalho" href="#esportes/natacao" data-sub="natacao"><i class="fa-solid fa-person-swimming"></i><span>Natação</span></a></li>
+        <li><a class="atalho" href="#esportes/futsal" data-sub="futsal"><i class="fa-solid fa-shoe-prints"></i><span>Futsal</span></a></li>
+        <li><a class="atalho" href="#esportes/futebol" data-sub="futebol"><i class="fa-solid fa-futbol"></i><span>Futebol</span></a></li>
+        <li><a class="atalho" href="#esportes/ballet" data-sub="ballet"><i class="fa-solid fa-person-dress"></i><span>Ballet</span></a></li>
+      </ul>
+
+      <ul class="submenu" data-de="empresas" aria-label="Para empresas">
+        <li><a class="atalho" href="#empresas/programas-legais" data-sub="programas-legais"><i class="fa-solid fa-clipboard-check"></i><span>Programas legais</span></a></li>
+        <li><a class="atalho" href="#empresas/exames-ocupacionais" data-sub="exames-ocupacionais"><i class="fa-solid fa-user-doctor"></i><span>Exames ocupacionais</span></a></li>
+        <li><a class="atalho" href="#empresas/gestao-sst" data-sub="gestao-sst"><i class="fa-solid fa-chart-line"></i><span>Gestão de SST e eSocial</span></a></li>
+        <li><a class="atalho" href="#empresas/ginastica-na-empresa" data-sub="ginastica-na-empresa"><i class="fa-solid fa-person-running"></i><span>Ginástica na Empresa</span></a></li>
+        <li><a class="atalho" href="#empresas/alimentacao-saudavel" data-sub="alimentacao-saudavel"><i class="fa-solid fa-bowl-food"></i><span>Alimentação Saudável</span></a></li>
+        <li><a class="atalho" href="#empresas/saude-mental-no-trabalho" data-sub="saude-mental-no-trabalho"><i class="fa-solid fa-brain"></i><span>Saúde mental</span></a></li>
+      </ul>
+  </div>
+</div>
+
+<!-- ===================== BREADCRUMB ===================== -->
+<section class="breadcrumb-bar">
+  <div class="container-xl">
+    <ul class="breadcrumb-modern">
+      <li><a href="#inicio" data-menu="inicio">Início</a></li>
+      <li class="current" id="navCrumbMenu" hidden></li>
+      <li class="current" id="navCrumbSub" hidden></li>
+    </ul>
+  </div>
+</section>
+
+<main id="main" class="page-surface">
+
+<!-- ===================== PÁGINA =====================
+     No desktop, uma página só, a do Início: os menus trocam a faixa de
+     atalhos, e não a página. No celular cada aba é uma página lateral,
+     como no Instagram: cada bloco diz em data-pagina a que aba pertence, e
+     só os da aba atual aparecem (site.css); trocar de aba — tocando nela ou
+     deslizando o dedo para o lado — faz a página entrar de lado (site.js).
+     Início: banner, atalhos, notícias e institucional. Saúde, Esportes e
+     Empresas: a seção da área.
+     (O .visao fica para reaproveitar o CSS do SESI Educação.)
+     Textos e fotos são provisórios do protótipo.
+========================================================== -->
+<div class="visao ativa" data-visao="inicio">
+
+<section class="galeria-inicio" data-pagina="inicio" aria-label="Galeria de eventos">
+  <div class="container-xl">
+    <ul class="stories-lista eventos-galeria"></ul>
+  </div>
+</section>
+
+<!-- ===================== BANNER ===================== -->
+<section class="hero-gallery" data-pagina="inicio">
+  <div class="container-xl" id="card-accordion">
+    <div class="hero-accordion">
+      <div class="accordion-card" tabindex="0" role="button" aria-expanded="false">
+        <img src="../assets/img/placeholders/senai-banner-3.jpg" alt="Saúde para toda a família">
+        <span class="accordion-vertical-label">Saúde para a família</span>
+        <div class="accordion-content">
+          <span class="badge-brand mb-3 d-inline-block">Saúde</span>
+          <p class="accordion-eyebrow">Consultas e exames</p>
+          <h3>Cuidado com a saúde de quem trabalha na indústria e da família</h3>
+          <p>Consultas, exames, odontologia e vacinação em um só lugar.</p>
+          <a href="#saude" data-menu="saude" class="btn btn-brand">Conheça os serviços</a>
+        </div>
+      </div>
+      <div class="accordion-card active" tabindex="0" role="button" aria-expanded="true">
+        <img src="../assets/img/placeholders/senai-banner-1.jpg" alt="Escolinhas de esporte">
+        <span class="accordion-vertical-label">Escolinhas de esporte</span>
+        <div class="accordion-content">
+          <span class="badge-brand mb-3 d-inline-block">Esportes</span>
+          <p class="accordion-eyebrow">Matrículas abertas</p>
+          <h3>Natação, futsal, vôlei, ballet e mais: as escolinhas do SESI estão com matrículas abertas</h3>
+          <p>Aulas para crianças, jovens e adultos, com professores especializados.</p>
+          <a href="#esportes" data-menu="esportes" class="btn btn-brand">Ver modalidades</a>
+        </div>
+      </div>
+      <div class="accordion-card" tabindex="0" role="button" aria-expanded="false">
+        <img src="../assets/img/placeholders/senai-banner-4.jpg" alt="Saúde e segurança na empresa">
+        <span class="accordion-vertical-label">Para empresas</span>
+        <div class="accordion-content">
+          <span class="badge-brand mb-3 d-inline-block">Para empresas</span>
+          <p class="accordion-eyebrow">Segurança e Saúde no Trabalho</p>
+          <h3>SST completa para a sua empresa, dos programas legais ao eSocial</h3>
+          <p>Exames ocupacionais, PGR, PCMSO e gestão da saúde da sua equipe.</p>
+          <a href="#empresas" data-menu="empresas" class="btn btn-brand">Soluções para empresas</a>
+        </div>
+      </div>
+      <div class="accordion-card" tabindex="0" role="button" aria-expanded="false">
+        <img src="../assets/img/placeholders/senai-banner-2.jpg" alt="Vacinação">
+        <span class="accordion-vertical-label">Vacinação</span>
+        <div class="accordion-content">
+          <span class="badge-brand mb-3 d-inline-block">Campanha</span>
+          <p class="accordion-eyebrow">Imunização</p>
+          <h3>Campanha de vacinação nas unidades do SESI</h3>
+          <p>Atualize a carteira de vacinação da família inteira.</p>
+          <a href="#saude/vacinacao" data-sub="vacinacao" class="btn btn-brand">Saiba mais</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Acesso rápido do Início no celular: os atalhos da faixa do Início,
+     todos à vista, quatro por linha (no desktop eles estão na faixa abaixo
+     do navbar). Mantenha igual ao conjunto data-de="inicio" da faixa. -->
+<section class="section atalhos-inicio so-celular" data-pagina="inicio" aria-labelledby="atalhosInicio">
+  <div class="container-xl">
+    <div class="section-heading">
+      <h2 id="atalhosInicio">Acesso rápido</h2>
+    </div>
+    <ul class="atalhos-grade">
+      <li><a class="atalho" href="agendamento.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Agendar atendimento</span></a></li>
+      <li><a class="atalho" href="#inicio/resultados" data-sub="resultados"><i class="fa-solid fa-file-medical" aria-hidden="true"></i><span>Resultados de exames</span></a></li>
+      <li><a class="atalho" href="#inicio/matricula-esportes" data-sub="matricula-esportes"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i><span>Matrículas no esporte</span></a></li>
+      <li><a class="atalho" href="#inicio/unidades" data-sub="unidades"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Unidades</span></a></li>
+      <li><a class="atalho" href="#inicio/fale-conosco" data-sub="fale-conosco"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Fale Conosco</span></a></li>
+      <li><a class="atalho" href="#inicio/ouvidoria" data-sub="ouvidoria"><i class="fa-solid fa-comments" aria-hidden="true"></i><span>Ouvidoria</span></a></li>
+      <li><a class="atalho" href="#inicio/trabalhe-conosco" data-sub="trabalhe-conosco"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span>Trabalhe Conosco</span></a></li>
+      <li><a class="atalho" href="#inicio/transparencia" data-sub="transparencia"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Transparência</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== NOTÍCIAS =====================
+     Os mesmos posts do SESI Educação e do SENAI: o site.js põe o avatar,
+     a categoria e o "Ler notícia completa". No celular só as três últimas
+     (site.css); todas estão em noticias.html. Textos provisórios.
+========================================================== -->
+<section class="section secao-noticias" data-pagina="inicio">
+  <div class="container-xl">
+    <div class="section-heading">
+      <h2>Notícias</h2>
+      <a href="noticias.html" class="btn btn-brand">Ver todas as notícias</a>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <a class="news-card news-featured" href="#">
+          <div class="news-img">
+            <img src="../assets/img/placeholders/senai-news-1.jpg" alt="">
+            <span class="badge-brand news-badge">Esportes</span>
+          </div>
+          <div class="news-body">
+            <h3>Escolinhas de esporte do SESI abrem matrículas para 2027</h3>
+            <p class="news-resumo"><time datetime="2026-12-10">10 de dezembro</time> Natação, futsal, vôlei, ballet e outras modalidades, com turmas para todas as idades. Veja como garantir a sua vaga.</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-4">
+          <div class="col-sm-6">
+            <a class="news-card" href="#">
+              <div class="news-img">
+                <img src="../assets/img/placeholders/senai-news-2.jpg" alt="">
+                <span class="badge-brand news-badge">Saúde mental</span>
+              </div>
+              <div class="news-body">
+                <h4>SESI AP discute saúde mental e gestão de riscos no trabalho</h4>
+                <p class="news-resumo"><time datetime="2026-12-03">3 de dezembro</time> O encontro reuniu gestores e profissionais de SST para falar sobre os riscos psicossociais na indústria.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6">
+            <a class="news-card" href="#">
+              <div class="news-img">
+                <img src="../assets/img/placeholders/senai-news-3.jpg" alt="">
+                <span class="badge-brand news-badge">Vacinação</span>
+              </div>
+              <div class="news-body">
+                <h4>Campanha de vacinação chega às unidades do SESI em Macapá e Santana</h4>
+                <p class="news-resumo"><time datetime="2026-11-26">26 de novembro</time> Trabalhadores da indústria e dependentes podem atualizar a carteira de vacinação. Confira os horários.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6">
+            <a class="news-card" href="#">
+              <div class="news-img">
+                <img src="../assets/img/placeholders/senai-news-4.jpg" alt="">
+                <span class="badge-brand news-badge">Competição</span>
+              </div>
+              <div class="news-body">
+                <h4>Atletas da natação do SESI conquistam medalhas no estadual</h4>
+                <p class="news-resumo"><time datetime="2026-11-18">18 de novembro</time> A equipe voltou com seis pódios. Conheça os atletas e as provas em que se destacaram.</p>
+              </div>
+            </a>
+          </div>
+          <div class="col-sm-6">
+            <a class="news-card" href="#">
+              <div class="news-img">
+                <img src="../assets/img/placeholders/senai-news-5.jpg" alt="">
+                <span class="badge-brand news-badge">Empresas</span>
+              </div>
+              <div class="news-body">
+                <h4>Novas regras do eSocial: o que muda na SST da sua empresa</h4>
+                <p class="news-resumo"><time datetime="2026-11-06">6 de novembro</time> Os especialistas do SESI explicam os prazos e os eventos de saúde e segurança que passam a ser exigidos.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AS TRÊS ÁREAS =====================
+     Uma seção para cada área, no formato das Notícias: o título e o "Ver
+     todos" em cima; embaixo, o hero — uma pessoa da área, recortada (PNG/WebP
+     com fundo transparente), sobre um painel claro na cor da área, saindo
+     por cima dele, com o convite justo ao lado — e, ao lado, os serviços. Em zigue-zague no desktop: o hero à esquerda em
+     Saúde, à direita em Esportes (.invertido) e de novo à esquerda em
+     Para empresas. No celular, o hero em cima e os serviços embaixo.
+     Os serviços levam às páginas deles (por enquanto, marcam o atalho);
+     o botão do hero leva ao agendamento. Textos provisórios; as fotos são
+     de banco de imagens (placeholders/heroes sesi saúde/).
+========================================================== -->
+<!-- Saúde: o hero à esquerda -->
+<section class="section secao-area area-saude" data-pagina="saude" aria-labelledby="area-saude">
+  <div class="container-xl">
+    <div class="section-heading">
+      <h2 id="area-saude">Saúde</h2>
+      <a href="#saude" data-menu="saude" class="btn btn-brand">Ver todos os serviços</a>
+    </div>
+    <div class="area-bloco">
+      <div class="area-hero">
+        <div class="area-hero-texto">
+          <span class="area-hero-selo">SESI Saúde</span>
+          <h3>Cuidado com a sua saúde e a da sua família</h3>
+          <p>Consultas, exames, odontologia e vacinação com quem entende da saúde de quem trabalha.</p>
+          <a class="btn btn-brand" href="agendamento.html">Agendar consulta</a>
+        </div>
+        <img class="area-hero-pessoa" src="../assets/img/placeholders/heroes%20sesi%20sa%C3%BAde/hero-sesi-saude.webp" alt="Profissional de saúde do SESI, de jaleco e estetoscópio" loading="lazy">
+      </div>
+      <ul class="area-servicos">
+        <li><a class="area-servico" href="#saude/consultas" data-sub="consultas">
+          <span class="area-servico-icone"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+          <strong>Consultas médicas</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Clínico geral e especialidades para você e a família.</span>
+        </a></li>
+        <li><a class="area-servico" href="#saude/odontologia" data-sub="odontologia">
+          <span class="area-servico-icone"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span>
+          <strong>Odontologia</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Prevenção, limpeza, restaurações e tratamentos.</span>
+        </a></li>
+        <li><a class="area-servico" href="#saude/exames" data-sub="exames">
+          <span class="area-servico-icone"><i class="fa-solid fa-vial" aria-hidden="true"></i></span>
+          <strong>Exames</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Laboratoriais e de imagem, com resultado on-line.</span>
+        </a></li>
+        <li><a class="area-servico" href="#saude/saude-mental" data-sub="saude-mental">
+          <span class="area-servico-icone"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+          <strong>Saúde mental</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Atendimento psicológico e cuidado emocional.</span>
+        </a></li>
+        <li><a class="area-servico" href="#saude/vacinacao" data-sub="vacinacao">
+          <span class="area-servico-icone"><i class="fa-solid fa-syringe" aria-hidden="true"></i></span>
+          <strong>Vacinação</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Vacinas para todas as idades e campanhas.</span>
+        </a></li>
+        <li><a class="area-servico" href="#saude/nutricao" data-sub="nutricao">
+          <span class="area-servico-icone"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span>
+          <strong>Nutrição</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Acompanhamento nutricional e reeducação alimentar.</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Esportes: o hero à direita (.invertido). São nove modalidades; aqui seis, e o "Ver todas" leva às outras -->
+<section class="section secao-area area-esportes" data-pagina="esportes" aria-labelledby="area-esportes">
+  <div class="container-xl">
+    <div class="section-heading">
+      <h2 id="area-esportes">Esportes</h2>
+      <a href="#esportes" data-menu="esportes" class="btn btn-brand">Ver todas as modalidades</a>
+    </div>
+    <div class="area-bloco invertido">
+      <div class="area-hero">
+        <div class="area-hero-texto">
+          <span class="area-hero-selo">SESI Esporte</span>
+          <h3>Movimento para todas as idades</h3>
+          <p>Escolinhas e aulas de natação, futsal, vôlei, jiu-jítsu, ballet e muito mais.</p>
+          <a class="btn btn-brand" href="agendamento.html">Fazer matrícula</a>
+        </div>
+        <img class="area-hero-pessoa" src="../assets/img/placeholders/heroes%20sesi%20sa%C3%BAde/hero-sesi-esportes.webp" alt="Atleta do SESI Esporte de quimono e faixa azul" loading="lazy">
+      </div>
+      <ul class="area-servicos">
+        <li><a class="area-servico" href="#esportes/natacao" data-sub="natacao">
+          <span class="area-servico-icone"><i class="fa-solid fa-person-swimming" aria-hidden="true"></i></span>
+          <strong>Natação</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Um dos exercícios mais completos, para todas as idades.</span>
+        </a></li>
+        <li><a class="area-servico" href="#esportes/jiu-jitsu" data-sub="jiu-jitsu">
+          <span class="area-servico-icone"><i class="fa-solid fa-hand-fist" aria-hidden="true"></i></span>
+          <strong>Jiu-jítsu</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Arte marcial, esporte, princípios e valores.</span>
+        </a></li>
+        <li><a class="area-servico" href="#esportes/futsal" data-sub="futsal">
+          <span class="area-servico-icone"><i class="fa-solid fa-shoe-prints" aria-hidden="true"></i></span>
+          <strong>Futsal</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Drible, passe, chute e jogo em equipe.</span>
+        </a></li>
+        <li><a class="area-servico" href="#esportes/volei" data-sub="volei">
+          <span class="area-servico-icone"><i class="fa-solid fa-volleyball" aria-hidden="true"></i></span>
+          <strong>Vôlei</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Técnica, resistência e saúde física e mental.</span>
+        </a></li>
+        <li><a class="area-servico" href="#esportes/ballet" data-sub="ballet">
+          <span class="area-servico-icone"><i class="fa-solid fa-person-dress" aria-hidden="true"></i></span>
+          <strong>Ballet</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Disciplina, respiração e técnica no mundo da dança.</span>
+        </a></li>
+        <li><a class="area-servico" href="#esportes/hidroginastica" data-sub="hidroginastica">
+          <span class="area-servico-icone"><i class="fa-solid fa-water" aria-hidden="true"></i></span>
+          <strong>Hidroginástica</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Exercício na água, com impacto zero.</span>
+        </a></li>
+        <li class="so-celular"><a class="area-servico" href="#esportes/treinamento-funcional" data-sub="treinamento-funcional">
+          <span class="area-servico-icone"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span>
+          <strong>Treinamento funcional</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Força, equilíbrio e disposição para o dia a dia.</span>
+        </a></li>
+        <li class="so-celular"><a class="area-servico" href="#esportes/mat-pilates" data-sub="mat-pilates">
+          <span class="area-servico-icone"><i class="fa-solid fa-spa" aria-hidden="true"></i></span>
+          <strong>Mat Pilates</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Postura, flexibilidade e consciência corporal.</span>
+        </a></li>
+        <li class="so-celular"><a class="area-servico" href="#esportes/futebol" data-sub="futebol">
+          <span class="area-servico-icone"><i class="fa-solid fa-futbol" aria-hidden="true"></i></span>
+          <strong>Futebol</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Escolinha para crianças e jovens, no campo.</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Para empresas: o hero à esquerda de novo -->
+<section class="section secao-area area-empresas" data-pagina="empresas" aria-labelledby="area-empresas">
+  <div class="container-xl">
+    <div class="section-heading">
+      <h2 id="area-empresas">Para empresas</h2>
+      <a href="#empresas" data-menu="empresas" class="btn btn-brand">Ver todas as soluções</a>
+    </div>
+    <div class="area-bloco">
+      <div class="area-hero">
+        <div class="area-hero-texto">
+          <span class="area-hero-selo">SESI SSI</span>
+          <h3>Segurança e saúde para a sua equipe</h3>
+          <p>Programas legais, exames ocupacionais e gestão de SST com quem conhece a indústria.</p>
+          <a class="btn btn-brand" href="agendamento.html">Solicitar atendimento</a>
+        </div>
+        <img class="area-hero-pessoa" src="../assets/img/placeholders/heroes%20sesi%20sa%C3%BAde/hero-sesi-ssi.webp" alt="Técnico de Segurança e Saúde no Trabalho do SESI, de colete e capacete" loading="lazy">
+      </div>
+      <ul class="area-servicos">
+        <li><a class="area-servico" href="#empresas/programas-legais" data-sub="programas-legais">
+          <span class="area-servico-icone"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span>
+          <strong>Programas legais de SST</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">PGR, PCMSO, LTCAT e os demais exigidos por lei.</span>
+        </a></li>
+        <li><a class="area-servico" href="#empresas/exames-ocupacionais" data-sub="exames-ocupacionais">
+          <span class="area-servico-icone"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span>
+          <strong>Exames ocupacionais</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Admissional, periódico, demissional e complementares.</span>
+        </a></li>
+        <li><a class="area-servico" href="#empresas/gestao-sst" data-sub="gestao-sst">
+          <span class="area-servico-icone"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+          <strong>Gestão de SST e eSocial</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Menos custos e riscos, com os eventos de SST no eSocial.</span>
+        </a></li>
+        <li><a class="area-servico" href="#empresas/ginastica-na-empresa" data-sub="ginastica-na-empresa">
+          <span class="area-servico-icone"><i class="fa-solid fa-person-running" aria-hidden="true"></i></span>
+          <strong>Ginástica na Empresa</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">De 12 a 15 minutos por dia, no local de trabalho.</span>
+        </a></li>
+        <li><a class="area-servico" href="#empresas/alimentacao-saudavel" data-sub="alimentacao-saudavel">
+          <span class="area-servico-icone"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
+          <strong>Alimentação Saudável</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Programas para mudar o comportamento alimentar.</span>
+        </a></li>
+        <li><a class="area-servico" href="#empresas/saude-mental-no-trabalho" data-sub="saude-mental-no-trabalho">
+          <span class="area-servico-icone"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+          <strong>Saúde mental no trabalho</strong>
+          <i class="fa-solid fa-arrow-right area-servico-seta" aria-hidden="true"></i>
+          <span class="area-servico-desc">Prevenção e gestão dos riscos psicossociais.</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Os links institucionais do topbar, que no celular não aparece: aqui
+     eles têm um lugar. Só no celular (.so-celular). -->
+<section class="section visao-secao so-celular" data-pagina="inicio">
+  <div class="container-xl">
+    <div class="service-group-heading">
+      <span class="dot"></span>
+      <h3>Institucional</h3>
+    </div>
+    <ul class="visao-lista">
+      <li><a href="#"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span>LGPD</span></a></li>
+      <li><a href="#"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>Transparência</span></a></li>
+      <li><a href="#"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span>Prestação de Contas TCU</span></a></li>
+      <li><a href="#"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>Sustentabilidade</span></a></li>
+      <li><a href="#"><i class="fa-solid fa-globe" aria-hidden="true"></i><span>Portal ESG</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</div><!-- /visao inicio -->
+
+</main>
+
+<!-- ===================== GALERIA EM STORIES =====================
+     Eventos e fotos provisórios (as fotos são do banco do protótipo).
+     A galeria de fotos dos eventos, no formato de stories: um círculo por
+     evento, numa barra que acompanha a rolagem colada à base da tela. Fica
+     antes do rodapé, e não fixa, para no fim da página encaixar acima dele
+     em vez de cobri-lo.
+
+     Cada evento é um <button class="story">: o nome é o próprio rótulo, a
+     data vai em data-data e as fotos em data-fotos, separadas por vírgula,
+     na ordem em que passam. A primeira é também a capa do círculo.
+     Acrescentar um evento é acrescentar um <li>; o stories.js lê a lista.
+========================================================== -->
+<section class="stories-bar" aria-label="Galeria de eventos">
+  <div class="stories-cartao">
+
+    <div class="stories-trilho">
+      <button class="stories-rolar anterior" type="button" aria-label="Eventos anteriores" disabled>
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <ul class="stories-lista">
+        <li>
+          <button class="story" type="button" data-data="16 set 2026" data-fotos="../assets/img/placeholders/senai-banner-2.jpg, ../assets/img/placeholders/senai-news-1.jpg, ../assets/img/placeholders/senai-news-2.jpg, ../assets/img/placeholders/senai-tech-1.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-banner-2.jpg" alt=""></span>
+            <span class="story-nome">Corrida SESI</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="5 set 2026" data-fotos="../assets/img/placeholders/senai-news-3.jpg, ../assets/img/placeholders/senai-edu-1.jpg, ../assets/img/placeholders/senai-edu-2.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-news-3.jpg" alt=""></span>
+            <span class="story-nome">Festival de Natação</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="28 ago 2026" data-fotos="../assets/img/placeholders/senai-tech-2.jpg, ../assets/img/placeholders/senai-tech-3.jpg, ../assets/img/placeholders/senai-tech-4.jpg, ../assets/img/placeholders/senai-banner-1.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-tech-2.jpg" alt=""></span>
+            <span class="story-nome">Jogos do SESI</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="20 ago 2026" data-fotos="../assets/img/placeholders/senai-prog-1.jpg, ../assets/img/placeholders/senai-prog-2.jpg, ../assets/img/placeholders/senai-edu-3.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-prog-1.jpg" alt=""></span>
+            <span class="story-nome">Campanha de Vacinação</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="9 ago 2026" data-fotos="../assets/img/placeholders/senai-banner-3.jpg, ../assets/img/placeholders/senai-edu-4.jpg, ../assets/img/placeholders/senai-news-4.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-banner-3.jpg" alt=""></span>
+            <span class="story-nome">Semana da Saúde</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="25 jul 2026" data-fotos="../assets/img/placeholders/senai-prog-3.jpg, ../assets/img/placeholders/senai-prog-4.jpg, ../assets/img/placeholders/senai-edu-5.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-prog-3.jpg" alt=""></span>
+            <span class="story-nome">Torneio de Futsal</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="12 jul 2026" data-fotos="../assets/img/placeholders/senai-banner-4.jpg, ../assets/img/placeholders/senai-edu-6.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-banner-4.jpg" alt=""></span>
+            <span class="story-nome">Mostra de Ballet</span>
+          </button>
+        </li>
+        <li>
+          <button class="story" type="button" data-data="30 jun 2026" data-fotos="../assets/img/placeholders/senai-news-5.jpg, ../assets/img/placeholders/senai-edu-1.jpg, ../assets/img/placeholders/senai-prog-1.jpg">
+            <span class="story-anel"><img src="../assets/img/placeholders/senai-news-5.jpg" alt=""></span>
+            <span class="story-nome">SIPAT nas empresas</span>
+          </button>
+        </li>
+      </ul>
+      <button class="stories-rolar proximo" type="button" aria-label="Mais eventos">
+        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="stories-cabeca">
+      <i class="fa-solid fa-images" aria-hidden="true"></i>
+      <div>
+        <strong>Galeria</strong>
+        <span>Fotos dos eventos</span>
+      </div>
+    </div>
+
+    <button class="stories-recolher" type="button" aria-expanded="true" aria-label="Recolher galeria">
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- WhatsApp, flutuando ao lado da galeria (só no desktop: no celular a
+       barra some e o canto é do botão de opções). O número entra no href,
+       no formato https://wa.me/5596XXXXXXXXX. -->
+  <a class="whatsapp-flutuante" href="#" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span class="whatsapp-rotulo" aria-hidden="true">WhatsApp</span>
+  </a>
+</section>
+
+<!-- O visualizador: um só, preenchido pelo stories.js com o evento aberto. -->
+<div class="story-viewer" role="dialog" aria-modal="true" aria-labelledby="storyTitulo" hidden>
+  <div class="story-fundo"></div>
+
+  <button class="story-seta anterior" type="button" aria-label="Foto anterior">
+    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+  </button>
+
+  <div class="story-quadro">
+    <div class="story-desfoque" aria-hidden="true"></div>
+    <img class="story-foto" src="" alt="">
+
+    <div class="story-topo">
+      <div class="story-progresso" aria-hidden="true"></div>
+      <div class="story-info">
+        <span class="story-anel"><img class="story-capa" src="" alt=""></span>
+        <div class="story-textos">
+          <strong id="storyTitulo"></strong>
+          <span class="story-data"></span>
+        </div>
+        <button class="story-botao story-pausar" type="button" aria-label="Pausar">
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+        </button>
+        <button class="story-botao story-fechar" type="button" aria-label="Fechar galeria">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toque à esquerda volta, à direita avança, como nos stories. Para
+         teclado e leitor de tela, quem faz isso são as setas laterais. -->
+    <div class="story-toque anterior" aria-hidden="true"></div>
+    <div class="story-toque proximo" aria-hidden="true"></div>
+
+    <p class="story-contador" aria-live="polite"></p>
+  </div>
+
+  <button class="story-seta proximo" type="button" aria-label="Próxima foto">
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+  </button>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="footer-units">
+    <div class="container-xl">
+      <div class="row g-4 justify-content-center text-center text-md-start">
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Macapá</h6>
+          <p>[Endereço provisório]<br>Rua Professor Tostes, 1294 - Sta. Rita<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Santana</h6>
+          <p>[Endereço provisório]<br>Av. B1, S/N - Vila Amazonas<br><i class="fa-solid fa-phone"></i> (96) 3084-8984</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Unidade Integrada</h6>
+          <p>Unidade Integrada SESI/SENAI - A Banda<br>Av. Ernestino Borges, 257 - Centro<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-xl">
+    <div class="footer-social">
+      <a href="#" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" target="_blank" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" target="_blank" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+    <div class="footer-copy">
+      <p class="mb-1">Copyright 2026. Todos os Direitos Reservados. SESI AMAPÁ.</p>
+      <a href="#">Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BARRA DE ABAS (MOBILE) =====================
+     Os quatro menus, dois de cada lado, e o CTA (Agendar) no círculo
+     central — sem aba de "Outros": os quatro cabem. Como no navbar, a aba
+     é uma página lateral: troca o conteúdo da tela (veja PÁGINA). -->
+<nav class="mobile-tabbar" aria-label="Navegação principal">
+  <a class="mobile-tab" href="#inicio" data-menu="inicio">
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
+  </a>
+  <a class="mobile-tab" href="#saude" data-menu="saude">
+    <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span>Saúde</span>
+  </a>
+  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="agendamento.html">
+    <span class="tab-cta-circle"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+    <span class="tab-cta-label">Agendar</span>
+  </a>
+  <a class="mobile-tab" href="#esportes" data-menu="esportes">
+    <i class="fa-solid fa-person-running" aria-hidden="true"></i><span>Esportes</span>
+  </a>
+  <a class="mobile-tab" href="#empresas" data-menu="empresas">
+    <i class="fa-solid fa-building" aria-hidden="true"></i><span>Empresas</span>
+  </a>
+</nav>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="site.js"></script>
+<script src="stories.js"></script>
+
+</body></html>

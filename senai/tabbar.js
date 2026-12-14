@@ -4,8 +4,8 @@
  * A barra só cabe quatro abas mais o CTA central, então os menus que
  * sobram dividem a última aba: tocar nela abre, logo acima, um menu com
  * eles, e escolher um leva até ele. Em "Para você" são Programas e
- * Eventos ("Participe"); em "Para empresa", Hub de Inovação, Observatório
- * da Indústria, Programas e Eventos ("Outros"). No desktop todos os menus
+ * Eventos ("Participe"); em "Para empresa", Programas e Eventos
+ * ("Outros"). No desktop todos os menus
  * ficam à vista no navbar.
  *
  * Aqui só o abrir e fechar. Para onde cada opção leva é o próprio link: na

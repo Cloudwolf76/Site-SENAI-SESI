@@ -431,6 +431,8 @@
 }
 .modulo-seta { color: var(--color-body); font-size: 0.8rem; transition: transform 0.2s ease; }
 .modulo[open] .modulo-seta { transform: rotate(180deg); }
+/* Durante a animação de fechar o <details> ainda está [open]: a seta já volta. */
+.modulo.fechando .modulo-seta { transform: none; }
 .modulo ul { margin: 0; padding: 0 1.25rem 1.1rem 2.6rem; font-size: 0.92rem; }
 .modulo li + li { margin-top: 0.3rem; }
 

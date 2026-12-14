@@ -20,10 +20,19 @@
 <div class="topbar">
   <div class="container-xl">
     <!-- O SESI é a outra casa da instituição, não uma seção desta: sai da
-         lista de links e vem para a esquerda do seletor de público. -->
-    <a class="sesi-link" href="../../sesi-educacao/index.html">
-      <img src="../../assets/img/logos%20SESI/sesi_branco.png" alt="SESI Amapá">
-    </a>
+         lista de links e vem para a esquerda do seletor de público. São dois
+         sites (Educação e Cultura, Saúde e Esportes): a marca abre um menu
+         para escolher um deles. -->
+    <div class="sesi-escolha">
+      <button class="sesi-link" type="button" aria-expanded="false" aria-controls="sesiEscolhaMenu" aria-label="SESI Amapá: escolher o site">
+        <img src="../../assets/img/logos%20SESI/sesi_branco.png" alt="">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <ul class="sesi-escolha-menu" id="sesiEscolhaMenu">
+        <li><a href="../../sesi-educacao/index.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Educação e Cultura</strong><small>Escola SESI, educação e cultura</small></span></a></li>
+        <li><a href="../../sesi-saude/index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span><strong>Saúde e Esportes</strong><small>Saúde, esportes e SST para empresas</small></span></a></li>
+      </ul>
+    </div>
 
 
     <div class="topbar-menu">
@@ -33,6 +42,7 @@
       <ul class="topbar-links institutional" id="topbarInstitutional">
         <li><a href="#">LGPD</a></li>
         <li><a href="#">Transparência</a></li>
+        <li><a href="#">Prestação de Contas TCU</a></li>
         <li><a href="#">Sustentabilidade</a></li>
         <li><a href="#">Portal ESG</a></li>
         <li><a href="#">Intranet</a></li>
@@ -271,7 +281,8 @@
      Como nos planos de curso do SENAI: a grade é dividida em módulos (o
      Básico e o Específico), e cada módulo reúne unidades curriculares (UC),
      com a sua carga horária. Cada UC é um <details>: abre e fecha sem
-     JavaScript, pelo teclado também. -->
+     JavaScript, pelo teclado também; com ele, desliza
+     (assets/js/details-suave.js). -->
 <section class="section curso-secao" id="grade">
   <div class="container-xl">
     <div class="section-heading"><h2>Grade curricular</h2></div>
@@ -513,5 +524,6 @@
 <script src="cursos.js"></script>
 <script src="../tabbar.js"></script>
 <script src="curso.js"></script>
+<script src="../../assets/js/details-suave.js"></script>
 
 </body></html>

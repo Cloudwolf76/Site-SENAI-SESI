@@ -195,6 +195,76 @@ body[data-publico="empresa"] .marca-sobre-claro { opacity: 0; }
 .sesi-link { display: flex; align-items: center; flex: 0 0 auto; }
 .sesi-link img { display: block; height: 17px; width: auto; max-width: none; margin: 0; }
 
+/* A marca do SESI é um botão: abre a escolha entre os dois sites do SESI. */
+.sesi-escolha { position: relative; flex: 0 0 auto; }
+.sesi-escolha .sesi-link {
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem;
+  margin-left: -0.55rem;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  color: #fff;
+  opacity: 0.92;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.sesi-escolha .sesi-link:hover,
+.sesi-escolha.aberto .sesi-link { opacity: 1; background: rgba(255, 255, 255, 0.14); }
+.sesi-escolha .sesi-link .fa-chevron-down { font-size: 0.6rem; transition: transform 0.2s ease; }
+.sesi-escolha.aberto .sesi-link .fa-chevron-down { transform: rotate(180deg); }
+
+.sesi-escolha-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: -0.55rem;
+  z-index: 1050;
+  min-width: 270px;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft-hover);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+.sesi-escolha.aberto .sesi-escolha-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+}
+.topbar .sesi-escolha-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.5rem;
+  color: var(--color-ink);
+  opacity: 1;
+  text-decoration: none;
+}
+.topbar .sesi-escolha-menu a:hover,
+.topbar .sesi-escolha-menu a:focus-visible { background: #eef7ea; }
+.sesi-escolha-menu i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #e3f2dc;
+  color: #3f8f24;
+  font-size: 0.95rem;
+}
+.sesi-escolha-menu strong { display: block; font-size: 0.88rem; }
+.sesi-escolha-menu small { display: block; font-size: 0.76rem; color: var(--color-muted, #5b6472); }
+@media (prefers-reduced-motion: reduce) {
+  .sesi-escolha-menu, .sesi-escolha .sesi-link .fa-chevron-down { transition: none; }
+}
+
 /* -----------------------------------------------------------------------
    Seletor de público — vertical, ao lado da marca
    As duas opções empilhadas, no formato dos seletores segmentados de
@@ -2755,4 +2825,162 @@ body[data-publico="empresa"] .carrossel-pontos span.ativo { background-color: va
   body[data-publico="empresa"] .atalhos-mais button i { color: #fff; }
   /* A galeria logo abaixo já não precisa do respiro de cima. */
   body[data-visao="inicio"] .galeria-inicio { padding-top: 0.5rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Destaques de "Para empresa": Hub de Inovação e Observatório da Indústria
+   Os dois são sites à parte e não têm menu aqui: são dois botões no azul
+   #008bd2, com a seta de site externo, em todas as páginas do público.
+   No desktop, no navbar, à esquerda do seletor de público; no celular,
+   onde o navbar não tem espaço, flutuando acima da barra de abas.
+   -------------------------------------------------------------------------- */
+.destaques-externos {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.destaque-externo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  background-color: #008bd2;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+  box-shadow: 0 0.35rem 1rem rgba(0, 20, 60, 0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.destaque-externo:hover,
+.destaque-externo:focus-visible {
+  background-color: #0079b8;
+  color: #fff;
+}
+.destaque-externo:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.destaque-externo:active { transform: scale(0.98); }
+.destaque-externo-icone { font-size: 1.1rem; }
+.destaque-externo-seta { font-size: 0.65rem; opacity: 0.9; }
+
+@media (max-width: 991.98px) {
+  /* Flutuam no canto inferior esquerdo, logo acima da barra de abas, em
+     todas as páginas de "Para empresa" — o canto direito é do menu que a
+     última aba abre. Saem de cena quando a folha de opções ou esse menu
+     abrem por cima. */
+  body[data-publico="empresa"] .destaques-celular {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    position: fixed;
+    left: 1rem;
+    /* Acima da barra e também do círculo do CTA, que sobe para fora dela
+       (a margem negativa de .tab-cta-circle). */
+    bottom: calc(var(--tabbar-h) + var(--tabbar-cta) / 2.2 + env(safe-area-inset-bottom, 0px) + 0.5rem);
+    z-index: 1038;
+    transition: opacity 0.2s ease;
+  }
+  body.nivel2-aberto .destaques-celular,
+  body:has(.tab-grupo.aberto) .destaques-celular {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .destaques-celular .destaque-externo {
+    gap: 0.45rem;
+    padding: 0.5rem 0.8rem;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    box-shadow: 0 0.5rem 1.2rem rgba(0, 10, 40, 0.45);
+  }
+  .destaques-celular .destaque-externo-icone { width: 1rem; font-size: 0.9rem; text-align: center; }
+  .destaques-celular .destaque-externo-seta { font-size: 0.6rem; }
+}
+
+@media (min-width: 992px) {
+  body[data-publico="empresa"] .destaques-navbar {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+  .destaques-navbar .destaque-externo {
+    padding: 0.45rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .destaques-navbar .destaque-externo-seta { align-self: start; margin-top: 0.1rem; }
+}
+/* Abaixo de 1800px os dois não cabem lado a lado sem empurrar o navbar
+   para fora da tela: empilham, cada um numa linha, na altura do seletor de
+   público ao lado — o mesmo formato dele. */
+@media (min-width: 992px) and (max-width: 1799.98px) {
+  body[data-publico="empresa"] .destaques-navbar { flex-direction: column; gap: 3px; }
+  .destaques-navbar .destaque-externo {
+    gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.64rem;
+    box-shadow: 0 0.2rem 0.5rem rgba(0, 20, 60, 0.3);
+  }
+  .destaques-navbar .destaque-externo-nome br { display: none; }
+  .destaques-navbar .destaque-externo-icone { width: 0.9rem; font-size: 0.75rem; text-align: center; }
+  .destaques-navbar .destaque-externo-seta { align-self: center; margin-top: 0; font-size: 0.55rem; }
+}
+@media (min-width: 992px) and (max-width: 1279.98px) {
+  .destaques-navbar .destaque-externo { padding: 0.22rem 0.5rem; font-size: 0.6rem; }
+}
+/* Abaixo de 1400px, o "da Indústria" sai do rótulo (fica no leitor de
+   tela, que lê o nome inteiro pelo aria-label). */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .destaques-navbar .destaque-externo-resto { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .destaque-externo { transition: none; }
+  .destaque-externo:active { transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Notícias mais compactas no desktop (~350px a menos na seção)
+   Os quatro posts menores ficam com a foto em 2:1 (em vez de 4:3), o
+   cabeçalho e a legenda mais justos e sem o "Ler notícia completa" — o
+   post inteiro já é o link; o destaque mantém o dele. O título da seção e
+   o respiro em volta também apertam. O destaque acompanha sozinho: ele
+   estica até a altura dos quatro.
+   -------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+  .section.secao-noticias { padding-block: 2rem; }
+  .secao-noticias .section-heading { margin-bottom: 1rem; }
+  .secao-noticias .row { --bs-gutter-y: 1rem; }
+  .secao-noticias .row .row { --bs-gutter-x: 1rem; }
+  .secao-noticias .news-card:not(.news-featured) .news-img { aspect-ratio: 2 / 1; }
+  .secao-noticias .news-card .post-avatar { margin-block: 0.55rem; }
+  .secao-noticias .news-card h3,
+  .secao-noticias .news-card h4 { padding-top: 0.55rem; }
+  .secao-noticias .post-categoria { padding-bottom: 0.55rem; }
+  /* Nos quatro menores, o título em até duas linhas e a legenda (a data e
+     o começo do resumo) em uma. O respiro de baixo é margem, e não
+     padding: dentro da caixa cortada, o padding deixava aparecer o topo
+     da linha seguinte. */
+  .secao-noticias .news-card:not(.news-featured) h4 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .secao-noticias .news-card:not(.news-featured) .news-resumo {
+    padding: 0.55rem 0.85rem 0;
+    margin-bottom: 0.7rem;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+  .secao-noticias .news-card:not(.news-featured) .post-ler { display: none; }
 }

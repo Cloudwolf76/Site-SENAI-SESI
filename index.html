@@ -10,8 +10,9 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <!-- Página de entrada: a pessoa escolhe o site. O SENAI fica à esquerda e o
      SESI à direita — no celular, um embaixo do outro, nessa ordem. O SESI tem
-     duas casas: Educação e Cultura, que já existe, e Saúde, que ainda vai
-     ser feita e por isso aparece como "Em breve", sem link.
+     duas casas: Educação e Cultura, e Saúde e Esportes. Uma opção que
+     ainda não exista usa .portal-opcao.indisponivel, com o selo "Em
+     breve" e sem link.
 
      A identidade é a dos sites: cartões brancos com o relevo diagonal (a
      espessura à direita e embaixo, e ao passar o mouse sobem na direção da
@@ -226,12 +227,12 @@
           <i class="fa-solid fa-arrow-right portal-opcao-seta" aria-hidden="true"></i>
           <small>Escola SESI, educação e cultura</small>
         </a>
-        <div class="portal-opcao indisponivel" aria-disabled="true">
+        <a class="portal-opcao" href="sesi-saude/index.html">
           <span class="portal-opcao-icone"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
           <strong>SESI Saúde</strong>
-          <span class="portal-selo">Em breve</span>
-          <small>Saúde e segurança na indústria</small>
-        </div>
+          <i class="fa-solid fa-arrow-right portal-opcao-seta" aria-hidden="true"></i>
+          <small>Saúde, esportes e SST para empresas</small>
+        </a>
       </div>
     </section>
   </div>

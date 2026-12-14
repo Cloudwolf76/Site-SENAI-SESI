@@ -602,6 +602,15 @@ svg:not(.sprite) {
     rgba(var(--brand-rgb), 0.12);
   transform: rotate(180deg);
 }
+/* Durante a animação de fechar o <details> ainda está [open]: o "−" já
+   volta a ser "+". */
+.cm-faq details.fechando summary::after {
+  background:
+    linear-gradient(var(--brand), var(--brand)) center / 12px 2px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) center / 2px 12px no-repeat,
+    rgba(var(--brand-rgb), 0.12);
+  transform: none;
+}
 .cm-faq summary:hover { color: var(--brand-dark); }
 .cm-faq details p { margin: 0; padding: 0 3rem 1.25rem 0; }
 

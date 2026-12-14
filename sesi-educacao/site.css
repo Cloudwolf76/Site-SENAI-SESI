@@ -2107,3 +2107,41 @@ body:not([data-visao="inicio"]) main.page-surface::before { opacity: 1; }
   body.transicoes .breadcrumb-bar,
   body.transicoes main.page-surface::before { transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Notícias mais compactas no desktop (~350px a menos na seção)
+   Os quatro posts menores ficam com a foto em 2:1 (em vez de 4:3), o
+   cabeçalho e a legenda mais justos e sem o "Ler notícia completa" — o
+   post inteiro já é o link; o destaque mantém o dele. O título da seção e
+   o respiro em volta também apertam. O destaque acompanha sozinho: ele
+   estica até a altura dos quatro.
+   -------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+  .section.secao-noticias { padding-block: 2rem; }
+  .secao-noticias .section-heading { margin-bottom: 1rem; }
+  .secao-noticias .row { --bs-gutter-y: 1rem; }
+  .secao-noticias .row .row { --bs-gutter-x: 1rem; }
+  .secao-noticias .news-card:not(.news-featured) .news-img { aspect-ratio: 2 / 1; }
+  .secao-noticias .news-card .post-avatar { margin-block: 0.55rem; }
+  .secao-noticias .news-card h3,
+  .secao-noticias .news-card h4 { padding-top: 0.55rem; }
+  .secao-noticias .post-categoria { padding-bottom: 0.55rem; }
+  /* Nos quatro menores, o título em até duas linhas e a legenda (a data e
+     o começo do resumo) em uma. O respiro de baixo é margem, e não
+     padding: dentro da caixa cortada, o padding deixava aparecer o topo
+     da linha seguinte. */
+  .secao-noticias .news-card:not(.news-featured) h4 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .secao-noticias .news-card:not(.news-featured) .news-resumo {
+    padding: 0.55rem 0.85rem 0;
+    margin-bottom: 0.7rem;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+  .secao-noticias .news-card:not(.news-featured) .post-ler { display: none; }
+}

@@ -57,15 +57,14 @@
      (visão) com o mesmo nome. Início e Eventos são dos dois públicos.
      Os menus que não cabem na barra do celular dividem a última aba, que
      abre um menu para cima (tabbar.js): Programas e Eventos em "Para
-     você"; Hub de Inovação, Observatório, Programas e Eventos em "Para
-     empresa". */
+     você" e em "Para empresa". O Hub de Inovação e o Observatório da
+     Indústria são sites à parte: não têm menu, só os destaques do Início. */
   var MENUS = [
     "inicio",
     // Para você
     "educacao-profissional", "espaco-do-estudante", "programas",
     // Para empresa
-    "educacao-corporativa", "solucoes-para-industria", "hub-de-inovacao",
-    "observatorio-da-industria", "programas-industria",
+    "educacao-corporativa", "solucoes-para-industria", "programas-industria",
     // Os dois
     "eventos"
   ];

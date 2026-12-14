@@ -19,10 +19,19 @@
 <div class="topbar">
   <div class="container-xl">
     <!-- O SESI é a outra casa da instituição, não uma seção desta: sai da
-         lista de links e vem para a esquerda do seletor de público. -->
-    <a class="sesi-link" href="../sesi-educacao/index.html">
-      <img src="../assets/img/logos%20SESI/sesi_branco.png" alt="SESI Amapá">
-    </a>
+         lista de links e vem para a esquerda do seletor de público. São dois
+         sites (Educação e Cultura, Saúde e Esportes): a marca abre um menu
+         para escolher um deles. -->
+    <div class="sesi-escolha">
+      <button class="sesi-link" type="button" aria-expanded="false" aria-controls="sesiEscolhaMenu" aria-label="SESI Amapá: escolher o site">
+        <img src="../assets/img/logos%20SESI/sesi_branco.png" alt="">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <ul class="sesi-escolha-menu" id="sesiEscolhaMenu">
+        <li><a href="../sesi-educacao/index.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Educação e Cultura</strong><small>Escola SESI, educação e cultura</small></span></a></li>
+        <li><a href="../sesi-saude/index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span><strong>Saúde e Esportes</strong><small>Saúde, esportes e SST para empresas</small></span></a></li>
+      </ul>
+    </div>
 
 
     <div class="topbar-menu">
@@ -32,6 +41,7 @@
       <ul class="topbar-links institutional" id="topbarInstitutional">
         <li><a href="#">LGPD</a></li>
         <li><a href="#">Transparência</a></li>
+        <li><a href="#">Prestação de Contas TCU</a></li>
         <li><a href="#">Sustentabilidade</a></li>
         <li><a href="#">Portal ESG</a></li>
         <li><a href="#">Intranet</a></li>
@@ -77,7 +87,7 @@
     <ul class="mainnav-menu" id="menuNivel1">
       <!-- Cada público tem a sua árvore de menus; o CSS mostra a do
            público atual (data-so-publico). Início é dos dois. "Para
-           empresa" tem sete menus e todos ficam à vista: os nomes longos
+           empresa" tem cinco menus e todos ficam à vista: os nomes longos
            quebram em duas linhas (o <br>) para caberem. -->
       <li><a href="#inicio" data-menu="inicio">Início</a></li>
       <li data-so-publico="voce"><a href="#educacao-profissional" data-menu="educacao-profissional">Educação Profissional</a></li>
@@ -86,8 +96,6 @@
       <li data-so-publico="voce"><a href="#eventos" data-menu="eventos">Eventos</a></li>
       <li data-so-publico="empresa"><a href="#educacao-corporativa" data-menu="educacao-corporativa">Educação <br>Corporativa</a></li>
       <li data-so-publico="empresa"><a href="#solucoes-para-industria" data-menu="solucoes-para-industria">Soluções para <br>Indústria</a></li>
-      <li data-so-publico="empresa"><a href="#hub-de-inovacao" data-menu="hub-de-inovacao">Hub de <br>Inovação</a></li>
-      <li data-so-publico="empresa"><a href="#observatorio-da-industria" data-menu="observatorio-da-industria">Observatório <br>da Indústria</a></li>
       <li data-so-publico="empresa"><a href="#programas-industria" data-menu="programas-industria">Programas</a></li>
       <li data-so-publico="empresa"><a href="#eventos" data-menu="eventos">Eventos</a></li>
     </ul>
@@ -101,6 +109,26 @@
     <!-- No celular o toggle sai da barra e vira um dropdown no canto
          direito: o botão, que só aparece lá, mostra o público atual e abre
          o toggle como painel. -->
+    <!-- Os destaques de "Para empresa": o Hub de Inovação e o Observatório
+         da Indústria são sites à parte, sem menu aqui — só estes dois
+         botões no azul #008bd2, com a seta de site externo, à esquerda do
+         seletor de público. Só no desktop; no celular a cópia deles flutua
+         acima da barra de abas (antes da .mobile-tabbar). [Endereços provisórios.] -->
+    <ul class="destaques-externos destaques-navbar" data-so-publico="empresa" aria-label="Sites do SENAI para empresas">
+      <li><a class="destaque-externo" href="#" target="_blank" rel="noopener">
+        <i class="fa-solid fa-lightbulb destaque-externo-icone" aria-hidden="true"></i>
+        <span class="destaque-externo-nome">Hub de <br>Inovação</span>
+        <i class="fa-solid fa-arrow-up-right-from-square destaque-externo-seta" aria-hidden="true"></i>
+        <span class="visually-hidden">(abre em outro site)</span>
+      </a></li>
+      <li><a class="destaque-externo" href="#" target="_blank" rel="noopener" aria-label="Observatório da Indústria (abre em outro site)">
+        <i class="fa-solid fa-chart-line destaque-externo-icone" aria-hidden="true"></i>
+        <span class="destaque-externo-nome">Observatório <br><span class="destaque-externo-resto">da Indústria</span></span>
+        <i class="fa-solid fa-arrow-up-right-from-square destaque-externo-seta" aria-hidden="true"></i>
+        <span class="visually-hidden">(abre em outro site)</span>
+      </a></li>
+    </ul>
+
     <div class="publico-menu">
       <button class="publico-menu-toggle" type="button" aria-expanded="false" aria-controls="publicoToggle">
         <span class="publico-menu-atual">Para você</span>
@@ -174,7 +202,7 @@
         <li><a class="atalho" href="#inicio/ouvidoria" data-sub="ouvidoria"><i class="fa-solid fa-comments"></i><span>Ouvidoria</span></a></li>
         <li><a class="atalho" href="#inicio/youtube" data-sub="youtube"><i class="fa-brands fa-youtube"></i><span>Youtube</span></a></li>
         <li><a class="atalho" href="#inicio/amazoniamais21" data-sub="amazoniamais21"><i class="fa-solid fa-leaf"></i><span>Amazônia+21</span></a></li>
-        <li><a class="atalho" href="#inicio/hub-de-inovacao" data-sub="hub-de-inovacao"><i class="fa-solid fa-cube"></i><span>HUB de Inovação</span></a></li>
+        <li data-so-publico="voce"><a class="atalho" href="#inicio/hub-de-inovacao" data-sub="hub-de-inovacao"><i class="fa-solid fa-cube"></i><span>HUB de Inovação</span></a></li>
       </ul>
 
       <ul class="submenu" data-de="institucional" aria-label="Institucional">
@@ -194,6 +222,7 @@
            esta lista igual à do topbar. -->
       <ul class="submenu" data-de="mais" aria-label="Mais">
         <li><a class="atalho" href="#"><i class="fa-solid fa-user-shield"></i><span>LGPD</span></a></li>
+        <li><a class="atalho" href="#"><i class="fa-solid fa-landmark"></i><span>Prestação de Contas TCU</span></a></li>
         <li><a class="atalho" href="#"><i class="fa-solid fa-seedling"></i><span>Sustentabilidade</span></a></li>
         <li><a class="atalho" href="#"><i class="fa-solid fa-globe"></i><span>Portal ESG</span></a></li>
         <li><a class="atalho" href="#"><i class="fa-solid fa-network-wired"></i><span>Intranet</span></a></li>
@@ -237,21 +266,6 @@
         <li><a class="atalho" href="#solucoes-para-industria/eficiencia-operacional" data-sub="eficiencia-operacional"><i class="fa-solid fa-gauge-high"></i><span>Eficiência Operacional</span></a></li>
         <li><a class="atalho" href="#solucoes-para-industria/sustentabilidade" data-sub="sustentabilidade"><i class="fa-solid fa-seedling"></i><span>Sustentabilidade</span></a></li>
         <li><a class="atalho" href="#solucoes-para-industria/qualidade-e-conformidade" data-sub="qualidade-e-conformidade"><i class="fa-solid fa-clipboard-check"></i><span>Qualidade e Conformidade</span></a></li>
-      </ul>
-
-      <ul class="submenu" data-de="hub-de-inovacao">
-        <li><a class="atalho" href="#hub-de-inovacao/apoio-a-negocios-inovadores" data-sub="apoio-a-negocios-inovadores"><i class="fa-solid fa-lightbulb"></i><span>Desenvolvimento e Apoio a Negócios Inovadores</span></a></li>
-        <li><a class="atalho" href="#hub-de-inovacao/programas-e-chamadas" data-sub="programas-e-chamadas"><i class="fa-solid fa-bullhorn"></i><span>Programas e Chamada de Inovação</span></a></li>
-        <li><a class="atalho" href="#hub-de-inovacao/conexao-com-startups" data-sub="conexao-com-startups"><i class="fa-solid fa-people-arrows"></i><span>Conexão com Startups e Parceiros</span></a></li>
-        <li><a class="atalho" href="#hub-de-inovacao/escritorio-de-projetos" data-sub="escritorio-de-projetos"><i class="fa-solid fa-diagram-project"></i><span>Escritório de Projetos</span></a></li>
-        <li><a class="atalho" href="#hub-de-inovacao/incubadora" data-sub="incubadora"><i class="fa-solid fa-egg"></i><span>Incubadora</span></a></li>
-      </ul>
-
-      <ul class="submenu" data-de="observatorio-da-industria">
-        <li><a class="atalho" href="#observatorio-da-industria/estudos-socioeconomicos" data-sub="estudos-socioeconomicos"><i class="fa-solid fa-chart-pie"></i><span>Estudos Socioeconômicos e Setoriais</span></a></li>
-        <li><a class="atalho" href="#observatorio-da-industria/pesquisa-de-mercado" data-sub="pesquisa-de-mercado"><i class="fa-solid fa-magnifying-glass-chart"></i><span>Pesquisa de Mercado</span></a></li>
-        <li><a class="atalho" href="#observatorio-da-industria/inteligencia-em-dados" data-sub="inteligencia-em-dados"><i class="fa-solid fa-database"></i><span>Inteligência em Dados</span></a></li>
-        <li><a class="atalho" href="#observatorio-da-industria/prospeccao-tecnologica" data-sub="prospeccao-tecnologica"><i class="fa-solid fa-binoculars"></i><span>Prospecção Tecnológica</span></a></li>
       </ul>
 
       <ul class="submenu" data-de="programas-industria">
@@ -885,94 +899,6 @@
   </section>
 </div>
 
-<!-- ===================== VISÃO (EMPRESA): HUB DE INOVAÇÃO ===================== -->
-<div class="visao" data-visao="hub-de-inovacao" data-so-publico="empresa">
-  <header class="visao-cabeca">
-    <div class="container-xl">
-      <h1>Hub de Inovação</h1>
-      <p>Onde a indústria encontra startups, projetos e ideias novas.</p>
-    </div>
-  </header>
-
-  <section class="section visao-secao">
-    <div class="container-xl">
-      <div class="row g-4">
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#hub-de-inovacao/apoio-a-negocios-inovadores" data-sub="apoio-a-negocios-inovadores">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-2.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Desenvolvimento e Apoio a Negócios Inovadores</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#hub-de-inovacao/programas-e-chamadas" data-sub="programas-e-chamadas">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-news-1.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Programas e Chamada de Inovação</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#hub-de-inovacao/conexao-com-startups" data-sub="conexao-com-startups">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-news-5.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Conexão com Startups e Parceiros</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#hub-de-inovacao/escritorio-de-projetos" data-sub="escritorio-de-projetos">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-3.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Escritório de Projetos</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#hub-de-inovacao/incubadora" data-sub="incubadora">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-prog-3.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Incubadora</p>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ===================== VISÃO (EMPRESA): OBSERVATÓRIO DA INDÚSTRIA ===================== -->
-<div class="visao" data-visao="observatorio-da-industria" data-so-publico="empresa">
-  <header class="visao-cabeca">
-    <div class="container-xl">
-      <h1>Observatório da Indústria</h1>
-      <p>Dados e estudos para decidir com base no que acontece na indústria do Amapá.</p>
-    </div>
-  </header>
-
-  <section class="section visao-secao">
-    <div class="container-xl">
-      <div class="row g-4">
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#observatorio-da-industria/estudos-socioeconomicos" data-sub="estudos-socioeconomicos">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-news-4.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Estudos Socioeconômicos e Setoriais</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#observatorio-da-industria/pesquisa-de-mercado" data-sub="pesquisa-de-mercado">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-news-3.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Pesquisa de Mercado</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#observatorio-da-industria/inteligencia-em-dados" data-sub="inteligencia-em-dados">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-4.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Inteligência em Dados</p>
-          </a>
-        </div>
-        <div class="col-6 col-md-3">
-          <a class="service-card" href="#observatorio-da-industria/prospeccao-tecnologica" data-sub="prospeccao-tecnologica">
-            <div class="service-img"><img src="../assets/img/placeholders/senai-tech-1.jpg" alt="" loading="lazy"></div>
-            <p class="service-title">Prospecção Tecnológica</p>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
 <!-- ===================== VISÃO (EMPRESA): PROGRAMAS ===================== -->
 <div class="visao" data-visao="programas-industria" data-so-publico="empresa">
   <header class="visao-cabeca">
@@ -1324,6 +1250,24 @@
      troca rótulo e ícone junto com o do navbar. O href fica como reserva
      para quem não tem JavaScript.
 ========================================================== -->
+<!-- Os destaques de "Para empresa" no celular: os mesmos dois links do
+     navbar (ver lá), flutuando no canto inferior esquerdo, logo acima
+     da barra de abas. [Endereços provisórios.] -->
+<ul class="destaques-externos destaques-celular" data-so-publico="empresa" aria-label="Sites do SENAI para empresas">
+  <li><a class="destaque-externo" href="#" target="_blank" rel="noopener">
+    <i class="fa-solid fa-lightbulb destaque-externo-icone" aria-hidden="true"></i>
+    <span class="destaque-externo-nome">Hub de Inovação</span>
+    <i class="fa-solid fa-arrow-up-right-from-square destaque-externo-seta" aria-hidden="true"></i>
+    <span class="visually-hidden">(abre em outro site)</span>
+  </a></li>
+  <li><a class="destaque-externo" href="#" target="_blank" rel="noopener">
+    <i class="fa-solid fa-chart-line destaque-externo-icone" aria-hidden="true"></i>
+    <span class="destaque-externo-nome">Observatório da Indústria</span>
+    <i class="fa-solid fa-arrow-up-right-from-square destaque-externo-seta" aria-hidden="true"></i>
+    <span class="visually-hidden">(abre em outro site)</span>
+  </a></li>
+</ul>
+
 <nav class="mobile-tabbar" aria-label="Navegação principal">
   <a class="mobile-tab" href="#inicio" data-visao="inicio">
     <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
@@ -1346,7 +1290,7 @@
   </a>
   <!-- A quinta aba não leva a uma página: abre para cima um menu com os
        menus que não couberam na barra (tabbar.js). Em "Para você", Programas
-       e Eventos; em "Para empresa", os quatro de "Outros". -->
+       e Eventos; em "Para empresa", Programas e Eventos ("Outros"). -->
   <div class="tab-grupo" data-so-publico="voce">
     <button class="mobile-tab tab-grupo-botao" type="button" aria-expanded="false" aria-controls="tabGrupoMenu">
       <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Participe</span>
@@ -1361,8 +1305,6 @@
       <i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span>Outros</span>
     </button>
     <ul class="tab-grupo-menu" id="tabGrupoOutros" aria-label="Outros menus">
-      <li><a href="#hub-de-inovacao" data-visao="hub-de-inovacao"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i><span>Hub de Inovação</span></a></li>
-      <li><a href="#observatorio-da-industria" data-visao="observatorio-da-industria"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Observatório da Indústria</span></a></li>
       <li><a href="#programas-industria" data-visao="programas-industria"><i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span></a></li>
       <li><a href="#eventos" data-visao="eventos"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span></a></li>
     </ul>
