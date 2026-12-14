@@ -24,11 +24,24 @@
 <!-- ===================== TOPBAR ===================== -->
 <div class="topbar">
   <div class="container-xl">
-    <!-- O SENAI é a outra casa da instituição, não uma seção desta: fica
-         fora da lista de links, no canto esquerdo. -->
-    <a class="senai-link" href="../senai/index.html">
-      <img src="../assets/img/logos%20SENAI/senai_branco.png" alt="SENAI Amapá">
-    </a>
+    <!-- As duas casas no canto esquerdo: o SENAI e, depois do divisor, a
+         escolha entre os dois sites do SESI (o atual vem marcado). -->
+    <div class="topbar-casas">
+      <a class="senai-link" href="../senai/index.html">
+        <img src="../assets/img/logos%20SENAI/senai_branco.png" alt="SENAI Amapá">
+      </a>
+      <span class="topbar-divisor" aria-hidden="true"></span>
+      <div class="sesi-escolha">
+        <button class="sesi-link" type="button" aria-expanded="false" aria-controls="sesiEscolhaMenu" aria-label="SESI Amapá: trocar de site">
+          <img src="../assets/img/logos%20SESI/sesi_branco.png" alt="">
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <ul class="sesi-escolha-menu" id="sesiEscolhaMenu">
+        <li><a href="../sesi-educacao/index.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Educação e Cultura</strong><small>Escola SESI, educação e cultura</small></span></a></li>
+        <li><a href="../sesi-saude/index.html" aria-current="page"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span><strong>Saúde e Esportes</strong><small>Saúde, esportes e SST para empresas</small></span><i class="fa-solid fa-check sesi-escolha-atual" aria-label="site atual"></i></a></li>
+        </ul>
+      </div>
+    </div>
 
 
     <div class="topbar-menu">

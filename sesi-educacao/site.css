@@ -2652,6 +2652,94 @@ body:not([data-visao="inicio"]) main.page-surface::before { opacity: 1; }
   .area-servicos > li:last-child:nth-child(odd):not(.so-celular) { grid-column: 1 / -1; }
 }
 
+/* --- A escolha do site do SESI (topbar) ------------------------------------ */
+/* A marca do SESI, no canto esquerdo do topbar. A .sesi-icon-min do
+   template saiu junto com o arquivo antigo: as margens negativas dela
+   existiam para descontar a folga transparente, que o arquivo novo não tem
+   — mantê-las agora cortaria o desenho. Os 17px são a altura que a marca
+   já tinha na tela. */
+.sesi-link { display: flex; align-items: center; flex: 0 0 auto; }
+.sesi-link img { display: block; height: 17px; width: auto; max-width: none; margin: 0; }
+
+/* A marca do SESI é um botão: abre a escolha entre os dois sites do SESI. */
+.sesi-escolha { position: relative; flex: 0 0 auto; }
+.sesi-escolha .sesi-link {
+  gap: 0.45rem;
+  padding: 0.3rem 0.55rem;
+  margin-left: -0.55rem;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+  color: #fff;
+  opacity: 0.92;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.sesi-escolha .sesi-link:hover,
+.sesi-escolha.aberto .sesi-link { opacity: 1; background: rgba(255, 255, 255, 0.14); }
+.sesi-escolha .sesi-link .fa-chevron-down { font-size: 0.6rem; transition: transform 0.2s ease; }
+.sesi-escolha.aberto .sesi-link .fa-chevron-down { transform: rotate(180deg); }
+
+.sesi-escolha-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: -0.55rem;
+  z-index: 1050;
+  min-width: 270px;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: #fff;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft-hover);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+.sesi-escolha.aberto .sesi-escolha-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+}
+.topbar .sesi-escolha-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.5rem;
+  color: var(--color-ink);
+  opacity: 1;
+  text-decoration: none;
+}
+.topbar .sesi-escolha-menu a:hover,
+.topbar .sesi-escolha-menu a:focus-visible { background: #eef7ea; }
+.sesi-escolha-menu i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #e3f2dc;
+  color: #3f8f24;
+  font-size: 0.95rem;
+}
+.sesi-escolha-menu strong { display: block; font-size: 0.88rem; }
+.sesi-escolha-menu small { display: block; font-size: 0.76rem; color: var(--color-muted, #5b6472); }
+@media (prefers-reduced-motion: reduce) {
+  .sesi-escolha-menu, .sesi-escolha .sesi-link .fa-chevron-down { transition: none; }
+}
+
+/* Nos sites do SESI a marca do SENAI e a escolha do SESI ficam juntas no
+   canto esquerdo, separadas por um divisor. A escolha marca o site atual. */
+.topbar-casas { display: flex; align-items: center; gap: 0.85rem; flex: 0 0 auto; }
+.topbar-divisor { width: 1px; height: 1.1rem; background: rgba(255, 255, 255, 0.4); flex: 0 0 auto; }
+.topbar-casas .sesi-escolha .sesi-link { margin-left: -0.3rem; padding-inline: 0.3rem; }
+.topbar-casas .sesi-escolha-menu { left: -0.3rem; }
+.topbar .sesi-escolha-menu a[aria-current="page"] { background: #eef7ea; }
+.sesi-escolha-menu .sesi-escolha-atual { margin-left: auto; width: auto; height: auto; background: none; color: #3f8f24; font-size: 0.85rem; }
+
 /* --- As cores das áreas deste site ---------------------------------------
    Um tom claro por área para o painel do hero, a borda e o selo. */
 .secao-area.area-educacao { --tom-a: #eef6f1; --tom-b: #e3f0f6; --tom-borda: #c6e2d4; --tom-selo: #d3ecdf; --tom-selo-tinta: #23704a; }

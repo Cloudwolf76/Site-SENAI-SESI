@@ -84,7 +84,7 @@ Substituem os carrosséis de serviços da home.
 
 - **Ícone ao lado do título** em todo card ou bloco com ícone. A descrição vai embaixo, na largura toda.
 - **`<details>` com abertura suave** (`assets/js/details-suave.js`): anima a altura e o conteúdo, e mantém a exclusividade de grupos (`name`). Vale para as UCs dos cursos, o FAQ e afins.
-- **Topbar:** "Prestação de Contas TCU" vem logo depois de "Transparência".
+- **Topbar:** "Prestação de Contas TCU" vem logo depois de "Transparência". No canto esquerdo ficam as casas: no SENAI, a logo do SESI abre a escolha entre os dois sites do SESI; nos sites do SESI, a logo do SENAI, um divisor e a mesma escolha do SESI, com o site atual marcado.
 - **Imagens:** fotos recortadas em **WebP com transparência**, cortadas no contorno da pessoa. Os originais PNG ficam fora do repositório.
 
 ---
