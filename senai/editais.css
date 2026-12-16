@@ -1,0 +1,281 @@
+/* =====================================================================
+   Editais de Cursos — template da listagem de editais
+   ---------------------------------------------------------------------
+   Os cards dos "Últimos editais" (a antiga seção do menu Cursos) em lista
+   vertical, um embaixo do outro, como na página atual do site. Cada card
+   diz, sem precisar abrir PDF: o tipo e o número, o título, a situação,
+   o resumo, onde e como, o próximo prazo e os documentos, com nome e data.
+   No desktop o card divide em dois: à esquerda o edital, à direita os
+   documentos. Serve ao SENAI e aos sites do SESI.
+   ===================================================================== */
+
+.editais-pagina { padding-block: 2rem 3rem; }
+
+.editais-cabeca h1 { margin: 0 0 0.35rem; }
+.editais-cabeca p { max-width: 46rem; margin: 0; color: var(--color-body); }
+
+/* ---------- Filtros: tudo à vista, em grade, sem rolagem lateral ---------- */
+.editais-filtros {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: #fff;
+}
+.editais-busca { position: relative; }
+.editais-busca i {
+  position: absolute;
+  top: 50%;
+  left: 0.9rem;
+  transform: translateY(-50%);
+  color: var(--color-muted, #6b7487);
+  pointer-events: none;
+}
+.editais-busca input {
+  width: 100%;
+  padding: 0.65rem 0.9rem 0.65rem 2.5rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+.editais-busca input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.15); }
+
+.editais-grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+.editais-grupo legend {
+  float: none;
+  width: auto;
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted, #6b7487);
+}
+.editais-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (min-width: 576px) {
+  .editais-opcoes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.editais-opcoes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.7rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  background-color: #fff;
+  color: var(--color-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.editais-opcoes button:hover { border-color: var(--brand); color: var(--brand); }
+.editais-opcoes button[aria-pressed="true"] {
+  border-color: var(--brand);
+  background-color: var(--brand);
+  color: #fff;
+}
+@media (min-width: 992px) {
+  .editais-filtros { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  .editais-busca { grid-column: 1 / -1; }
+}
+
+.editais-total { margin: 0 0 1rem; font-size: 0.9rem; color: var(--color-muted, #6b7487); }
+.editais-vazio {
+  padding: 2rem 1rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  color: var(--color-muted, #6b7487);
+}
+
+/* ---------- Lista vertical de cards ---------- */
+.editais-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editais-lista > li[hidden] { display: none; }
+
+/* O card: o mesmo bloco branco com relevo dos "Últimos editais". */
+.edital {
+  display: grid;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid #e3e7ef;
+  border-radius: var(--radius-lg);
+  background-color: #fff;
+  box-shadow: inset -3px -3px 0 rgba(13, 44, 102, 0.08),
+              inset 1px 1px 0 #fff,
+              2px 3px 6px rgba(13, 44, 102, 0.07);
+  color: var(--color-body);
+}
+/* Desktop: o edital à esquerda, os documentos à direita. */
+@media (min-width: 992px) {
+  .edital {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    padding: 1.4rem 1.6rem;
+  }
+}
+
+.edital-info { display: flex; flex-direction: column; gap: 0.8rem; min-width: 0; }
+
+/* Ícone e título na mesma linha; a situação logo abaixo. */
+.edital-cabeca {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.8rem;
+}
+.edital-cabeca > i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(var(--brand-rgb), 0.1);
+  color: var(--brand);
+  font-size: 1.15rem;
+}
+.edital-numero {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted, #6b7487);
+}
+.edital h2 {
+  margin: 0.1rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.edital-situacoes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.edital-situacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.edital-situacao::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+.edital-situacao.aberto { background-color: #e5f5ec; color: #1a7f47; }
+.edital-situacao.andamento { background-color: #e6effb; color: #1d5bb8; }
+.edital-situacao.retificado { background-color: #fff1e0; color: #a85a00; }
+.edital-situacao.encerrado { background-color: #eef0f4; color: #5b6475; }
+
+.edital-resumo { margin: 0; font-size: 0.95rem; }
+
+/* Onde, como e até quando, cada um com o seu ícone. */
+.edital-dados {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+.edital-dados li { display: flex; align-items: baseline; gap: 0.55rem; }
+.edital-dados i { width: 1.1rem; text-align: center; color: var(--brand); }
+.edital-dados strong { color: var(--color-ink); }
+
+/* ---------- Documentos ---------- */
+.edital-docs { min-width: 0; }
+@media (min-width: 992px) {
+  .edital-docs { padding-left: 2rem; border-left: 1px solid #edf0f5; }
+}
+@media (max-width: 991.98px) {
+  .edital-docs { padding-top: 1rem; border-top: 1px solid #edf0f5; }
+}
+.edital-docs h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-muted, #6b7487);
+}
+.edital-docs ul { margin: 0; padding: 0; list-style: none; }
+.edital-docs li + li { border-top: 1px solid #f0f2f6; }
+
+/* Cada documento diz o que é e quando saiu — nunca "Confira aqui!". */
+.doc {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  padding: 0.6rem 0.4rem;
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.doc:hover { background-color: var(--color-bg-soft); color: var(--color-ink); }
+.doc > .fa-file-pdf { font-size: 1.3rem; color: #c8372d; }
+.doc-nome { display: block; font-size: 0.92rem; font-weight: 700; line-height: 1.25; }
+.doc-meta { display: block; font-size: 0.78rem; color: var(--color-muted, #6b7487); }
+.doc-baixar { color: var(--brand); }
+.doc-selo {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+.doc-selo.novo { background-color: var(--brand); color: #fff; }
+.doc-selo.retificacao { background-color: #fff1e0; color: #a85a00; }
+
+/* Os documentos mais antigos ficam recolhidos. */
+.edital-docs details { border-top: 1px solid #f0f2f6; }
+.edital-docs summary {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.4rem 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand);
+  cursor: pointer;
+  list-style: none;
+}
+.edital-docs summary::-webkit-details-marker { display: none; }
+.edital-docs summary i { transition: transform 0.25s ease; }
+.edital-docs details[open] summary i { transform: rotate(180deg); }
+.edital-docs details[open] summary { padding-bottom: 0.2rem; }
+
+/* Encerrado: o card fica mais apagado, mas os documentos seguem legíveis. */
+.edital.encerrado { background-color: #fbfbfd; box-shadow: none; }
+.edital.encerrado .edital-cabeca > i { background-color: #eef0f4; color: #5b6475; }
+
+@media (prefers-reduced-motion: reduce) {
+  .edital-docs summary i { transition: none; }
+}

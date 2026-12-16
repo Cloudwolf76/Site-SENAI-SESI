@@ -1,0 +1,153 @@
+/* =====================================================================
+   Notícia — template da página interna de uma notícia
+   ---------------------------------------------------------------------
+   Baseado no template da contratada, com a identidade do site e uma
+   mudança na ordem do topo:
+     1. a categoria (ex.: "Institucional") fica EM CIMA do título,
+        pequena e discreta, sem cara de botão;
+     2. logo abaixo do título, no lugar onde a categoria ficava, vêm a
+        data e os botões de compartilhar (antes no fim do texto);
+     3. depois a linha fina, a foto e o texto.
+   O texto, o topo e a foto têm a mesma largura (--noticia-largura).
+   O mesmo arquivo existe em senai/, sesi-educacao/ e sesi-saude/.
+   ===================================================================== */
+
+.noticia { --noticia-largura: 64rem; padding-block: 1.5rem 3rem; }
+
+.noticia-coluna { max-width: var(--noticia-largura); margin-inline: auto; }
+
+/* ---------- Topo ---------- */
+.noticia-categoria {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted, #6b7487);
+  text-decoration: none;
+}
+.noticia-categoria:hover { color: var(--brand); }
+
+.noticia h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+/* Data e compartilhar, na mesma linha; no celular estreito, um embaixo
+   do outro. */
+.noticia-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: 1rem 0 1.25rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--color-border);
+}
+.noticia-data {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-muted, #6b7487);
+}
+.noticia-data i { color: var(--brand); }
+
+.noticia-compartilhar { display: flex; align-items: center; gap: 0.4rem; }
+.noticia-compartilhar > span {
+  margin-right: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.noticia-compartilhar a,
+.noticia-compartilhar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-bg-soft);
+  color: var(--brand);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.noticia-compartilhar a:hover,
+.noticia-compartilhar button:hover { background-color: var(--brand); color: #fff; }
+.noticia-compartilhar button.copiado { background-color: #1a7f47; color: #fff; }
+
+.noticia-linha-fina {
+  margin: 0 0 1.5rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--color-body);
+}
+
+/* ---------- Foto ---------- */
+.noticia-capa { max-width: var(--noticia-largura); margin: 0 auto 2rem; }
+.noticia-capa img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+.noticia-capa figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-muted, #6b7487);
+}
+
+/* ---------- Texto ---------- */
+.noticia-corpo { font-size: 1.05rem; line-height: 1.75; color: var(--color-body); }
+.noticia-corpo p { margin: 0 0 1.25rem; }
+.noticia-corpo h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.noticia-corpo ul { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.noticia-corpo li { margin-bottom: 0.35rem; }
+.noticia-corpo blockquote {
+  margin: 1.75rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 4px solid var(--brand);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--color-ink);
+}
+.noticia-corpo blockquote p { margin: 0; }
+
+/* ---------- Pé ---------- */
+.noticia-pe {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+.noticia-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-decoration: none;
+}
+.noticia-voltar:hover { text-decoration: underline; }
+
+@media (max-width: 575.98px) {
+  .noticia-capa img { aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
+  .noticia-linha-fina { font-size: 1.05rem; }
+}

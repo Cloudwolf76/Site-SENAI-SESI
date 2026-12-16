@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editais de Cursos — SENAI Amapá</title>
+<meta name="description" content="Editais dos cursos do SENAI Amapá: inscrições, resultados e convocações.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
+<!-- A identidade vem inteira do site; site.css acrescenta os dois níveis
+     da barra e os atalhos em faixa. A base é a de sesi-educacao/, com o
+     que este site tem de diferente no fim do site.css. -->
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="editais.css">
+</head>
+<!-- Editais de Cursos: o template da listagem de editais. Mesmo topo e
+     mesma barra de abas das outras páginas; o CTA leva para cá enquanto o
+     catálogo de cursos está desativado. -->
+<body class="site-senai pagina-noticias" data-visao="noticias" data-publico="voce">
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container-xl">
+    <!-- O SESI é a outra casa da instituição, não uma seção desta: sai da
+         lista de links e vem para a esquerda do seletor de público. São dois
+         sites (Educação e Cultura, Saúde e Esportes): a marca abre um menu
+         para escolher um deles. -->
+    <div class="sesi-escolha">
+      <button class="sesi-link" type="button" aria-expanded="false" aria-controls="sesiEscolhaMenu" aria-label="SESI Amapá: escolher o site">
+        <img src="../assets/img/logos%20SESI/sesi_branco.png" alt="">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <ul class="sesi-escolha-menu" id="sesiEscolhaMenu">
+        <li><a href="../sesi-educacao/index.html"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Educação e Cultura</strong><small>Escola SESI, educação e cultura</small></span></a></li>
+        <li><a href="../sesi-saude/index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span><strong>Saúde e Esportes</strong><small>Saúde, esportes e SST para empresas</small></span></a></li>
+      </ul>
+    </div>
+
+
+    <div class="topbar-menu">
+      <button class="topbar-toggler" type="button" aria-expanded="false" aria-controls="topbarInstitutional" aria-label="Abrir links institucionais">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="topbar-links institutional" id="topbarInstitutional">
+        <li><a href="#">LGPD</a></li>
+        <li><a href="#">Transparência</a></li>
+        <li><a href="#">Prestação de Contas TCU</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Portal ESG</a></li>
+        <li><a href="#">Intranet</a></li>
+      </ul>
+    </div>
+
+    <div class="accessibility-dropdown">
+      <button class="accessibility-toggle" type="button" aria-expanded="false">
+        <i class="fa-solid fa-universal-access"></i> Acessibilidade <i class="fa-solid fa-chevron-down" style="font-size:.6rem"></i>
+      </button>
+      <div class="accessibility-menu">
+        <button type="button" data-action="font-increase"><i class="fa-solid fa-magnifying-glass-plus"></i> Aumentar fonte</button>
+        <button type="button" data-action="font-decrease"><i class="fa-solid fa-magnifying-glass-minus"></i> Diminuir fonte</button>
+        <button type="button" data-action="contrast"><i class="fa-solid fa-circle-half-stroke"></i> Contraste</button>
+        <a href="#" target="_blank"><i class="fa-solid fa-hands-asl-interpreting"></i> Libras</a>
+        <a href="#" target="_blank"><i class="fa-solid fa-volume-high"></i> Leitor de Tela</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR — NÍVEL 1 =====================
+     4 menus | CTA. O menu ativo troca a página e a faixa de atalhos logo
+     abaixo.
+========================================================== -->
+<header class="mainnav">
+  <div class="container-xl">
+    <div class="nav-backdrop"></div>
+
+    <a class="marca" href="index.html" aria-label="SENAI Amapá — Início">
+      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../assets/img/logos%20SENAI/senai_cor.png"><source media="(max-width: 359.98px)" srcset="../assets/img/logos%20SENAI/senai_cor.png"><img class="marca-sobre-claro" src="../assets/img/logos%20SENAI/senai_cor_ass.png" alt=""></picture>
+      <picture><source media="(min-width: 992px) and (max-width: 1279.98px)" srcset="../assets/img/logos%20SENAI/senai_branco.png"><source media="(max-width: 359.98px)" srcset="../assets/img/logos%20SENAI/senai_branco.png"><img class="marca-sobre-escuro" src="../assets/img/logos%20SENAI/senai_branco_ass.png" alt=""></picture>
+    </a>
+
+    <ul class="mainnav-menu" id="menuNivel1">
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="index.html#educacao">Educação</a></li>
+      <li><a href="index.html#programas">Programas</a></li>
+      <li><a href="index.html#empresas">Para Empresas</a></li>
+    </ul>
+
+    <!-- O CTA do site: os editais com inscrições abertas. Enquanto o
+         catálogo (cursos/) está desativado, ele leva aos editais. -->
+    <div class="cta-buttons">
+      <a class="btn-brand" id="navCta" href="editais.html?situacao=aberto" aria-current="page">Editais de Cursos</a>
+    </div>
+
+    <div class="nav-search">
+      <button class="nav-search-toggle" type="button" aria-expanded="false" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <div class="search-panel">
+        <form action="#" method="get">
+          <label class="form-label small fw-bold text-uppercase" for="search-input">O que você procura?</label>
+          <div class="input-group mb-2">
+            <input id="search-input" type="search" class="form-control" placeholder="Pesquisar...">
+            <button class="btn btn-brand" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <select class="form-select form-select-sm" name="categoria" aria-label="Categoria da busca">
+            <option selected="">Todas as categorias</option>
+            <option>Notícias</option>
+            <option>Cursos</option>
+            <option>Editais</option>
+            <option>Unidades</option>
+          </select>
+        </form>
+      </div>
+    </div>
+
+    <button class="mainnav-toggler" type="button" aria-expanded="false" aria-controls="menuNivel1" aria-label="Abrir menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== EDITAIS DE CURSOS =====================
+     Template da listagem de editais (SENAI e SESI). Os cards ficam em
+     lista vertical, do mais novo para o mais antigo, como no site atual,
+     mas cada um diz a situação, o próximo prazo e o nome de cada
+     documento. Os filtros e a busca estão no editais.js. Textos, datas e
+     arquivos são provisórios.
+=============================================================== -->
+<section class="breadcrumb-bar">
+  <div class="container-xl">
+    <ul class="breadcrumb-modern">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="index.html#educacao">Educação</a></li>
+      <li class="current">Editais de Cursos</li>
+    </ul>
+  </div>
+</section>
+
+<main id="main" class="page-surface">
+<section class="section editais-pagina" aria-labelledby="editaisTitulo">
+  <div class="container-xl">
+    <header class="editais-cabeca">
+      <h1 id="editaisTitulo">Editais de Cursos</h1>
+      <p>Os processos seletivos dos cursos do SENAI Amapá: inscrições, resultados e convocações para matrícula, com todos os documentos de cada edital.</p>
+    </header>
+
+    <!-- Filtros: a situação e o tipo, todos à vista, e a busca. -->
+    <div class="editais-filtros">
+      <div class="editais-busca">
+        <label class="visually-hidden" for="editaisBusca">Buscar edital</label>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="editaisBusca" type="search" placeholder="Buscar por número, curso ou cidade" autocomplete="off">
+      </div>
+      <fieldset class="editais-grupo">
+        <legend>Situação</legend>
+        <div class="editais-opcoes" data-filtro="situacao">
+          <button type="button" data-valor="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-valor="aberto" aria-pressed="false">Inscrições abertas</button>
+          <button type="button" data-valor="andamento" aria-pressed="false">Em andamento</button>
+          <button type="button" data-valor="encerrado" aria-pressed="false">Encerrados</button>
+        </div>
+      </fieldset>
+      <fieldset class="editais-grupo">
+        <legend>Tipo</legend>
+        <div class="editais-opcoes" data-filtro="tipo">
+          <button type="button" data-valor="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-valor="gratuitos" aria-pressed="false">Cursos Gratuitos</button>
+          <button type="button" data-valor="aprendizagem" aria-pressed="false">Aprendizagem Industrial</button>
+          <button type="button" data-valor="tecnico" aria-pressed="false">Cursos Técnicos</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <p class="editais-total" id="editaisTotal" aria-live="polite"></p>
+
+    <ul class="editais-lista">
+
+      <!-- ===== Aberto ===== -->
+      <li>
+        <article class="edital" data-situacao="aberto" data-tipo="aprendizagem">
+          <div class="edital-info">
+            <header class="edital-cabeca">
+              <i class="fa-solid fa-industry" aria-hidden="true"></i>
+              <div>
+                <span class="edital-numero">Aprendizagem Industrial · Edital nº 002/2027</span>
+                <h2>Programa de Aprendizagem Industrial 2027</h2>
+              </div>
+            </header>
+            <div class="edital-situacoes">
+              <span class="edital-situacao aberto">Inscrições abertas</span>
+            </div>
+            <p class="edital-resumo">Vagas para jovens de 14 a 24 anos aprenderem uma profissão na indústria, com contrato de aprendiz e bolsa.</p>
+            <ul class="edital-dados">
+              <li><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span>Inscrições presenciais na unidade até <strong>23 de janeiro de 2027</strong></span></li>
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Macapá e Santana</span></li>
+              <li><i class="fa-solid fa-building" aria-hidden="true"></i><span>Presencial</span></li>
+              <li><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Mecânica Industrial, Assistente Administrativo, Logística e Produção</span></li>
+            </ul>
+          </div>
+          <div class="edital-docs">
+            <h3>Documentos</h3>
+            <ul>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Edital de abertura <span class="doc-selo novo">Novo</span></span><span class="doc-meta">15 de dezembro de 2026 · PDF, 480 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Oferta de cursos e vagas por unidade <span class="doc-selo novo">Novo</span></span><span class="doc-meta">15 de dezembro de 2026 · PDF, 210 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="edital" data-situacao="aberto" data-tipo="gratuitos">
+          <div class="edital-info">
+            <header class="edital-cabeca">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              <div>
+                <span class="edital-numero">Cursos Gratuitos · Edital nº 012/2026</span>
+                <h2>Qualificação profissional gratuita</h2>
+              </div>
+            </header>
+            <div class="edital-situacoes">
+              <span class="edital-situacao aberto">Inscrições abertas</span>
+              <span class="edital-situacao retificado">Retificado</span>
+            </div>
+            <p class="edital-resumo">Cursos de qualificação gratuitos para pessoas de baixa renda, a partir de 16 anos e com o ensino fundamental.</p>
+            <ul class="edital-dados">
+              <li><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span>Inscrições presenciais na unidade até <strong>19 de dezembro de 2026</strong> (prazo prorrogado)</span></li>
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Macapá, Santana e Oiapoque</span></li>
+              <li><i class="fa-solid fa-building" aria-hidden="true"></i><span>Presencial e semipresencial</span></li>
+              <li><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Eletricista Instalador Predial, Almoxarife, Confeiteiro, Operador de Computador</span></li>
+            </ul>
+          </div>
+          <div class="edital-docs">
+            <h3>Documentos</h3>
+            <ul>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Retificação nº 1 — prorroga as inscrições <span class="doc-selo novo">Novo</span></span><span class="doc-meta">10 de dezembro de 2026 · PDF, 95 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Edital de abertura</span><span class="doc-meta">1º de dezembro de 2026 · PDF, 520 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Oferta de cursos — Macapá, Santana e Oiapoque</span><span class="doc-meta">1º de dezembro de 2026 · PDF, 180 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+
+      <!-- ===== Em andamento ===== -->
+      <li>
+        <article class="edital" data-situacao="andamento" data-tipo="tecnico">
+          <div class="edital-info">
+            <header class="edital-cabeca">
+              <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+              <div>
+                <span class="edital-numero">Curso Técnico · Edital nº 013/2026</span>
+                <h2>Técnico em Petróleo e Gás</h2>
+              </div>
+            </header>
+            <div class="edital-situacoes">
+              <span class="edital-situacao andamento">Em andamento</span>
+              <span class="edital-situacao retificado">Retificado</span>
+            </div>
+            <p class="edital-resumo">Seleção para o curso técnico de nível médio. O resultado preliminar saiu; o prazo de recurso vai até 18 de dezembro.</p>
+            <ul class="edital-dados">
+              <li><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span>Próxima etapa: <strong>resultado final em 22 de dezembro</strong></span></li>
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Santana</span></li>
+              <li><i class="fa-solid fa-building" aria-hidden="true"></i><span>Presencial</span></li>
+            </ul>
+          </div>
+          <div class="edital-docs">
+            <h3>Documentos</h3>
+            <ul>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Resultado preliminar <span class="doc-selo novo">Novo</span></span><span class="doc-meta">12 de dezembro de 2026 · PDF, 140 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Retificação nº 1 — novas datas da prova e do resultado <span class="doc-selo retificacao">Retificação</span></span><span class="doc-meta">25 de novembro de 2026 · PDF, 88 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Edital de abertura</span><span class="doc-meta">4 de novembro de 2026 · PDF, 610 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="edital" data-situacao="andamento" data-tipo="gratuitos">
+          <div class="edital-info">
+            <header class="edital-cabeca">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              <div>
+                <span class="edital-numero">Cursos Gratuitos · Edital nº 011/2026</span>
+                <h2>Cursos gratuitos em Oiapoque</h2>
+              </div>
+            </header>
+            <div class="edital-situacoes">
+              <span class="edital-situacao andamento">Em andamento</span>
+            </div>
+            <p class="edital-resumo">Seleção concluída. Quem foi convocado deve fazer a matrícula na unidade, com os documentos da lista.</p>
+            <ul class="edital-dados">
+              <li><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span>Matrícula dos convocados até <strong>18 de dezembro</strong></span></li>
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Oiapoque</span></li>
+              <li><i class="fa-solid fa-house-laptop" aria-hidden="true"></i><span>Semipresencial</span></li>
+            </ul>
+          </div>
+          <div class="edital-docs">
+            <h3>Documentos</h3>
+            <ul>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Convocação para matrícula <span class="doc-selo novo">Novo</span></span><span class="doc-meta">9 de dezembro de 2026 · PDF, 120 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Resultado final</span><span class="doc-meta">5 de dezembro de 2026 · PDF, 130 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Resultado preliminar</span><span class="doc-meta">28 de novembro de 2026 · PDF, 128 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+            </ul>
+            <details>
+              <summary>Mais 2 documentos <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+              <ul>
+                <li><a class="doc" href="#">
+                  <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                  <span><span class="doc-nome">Oferta de cursos — Oiapoque</span><span class="doc-meta">10 de novembro de 2026 · PDF, 90 KB</span></span>
+                  <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+                </a></li>
+                <li><a class="doc" href="#">
+                  <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                  <span><span class="doc-nome">Edital de abertura</span><span class="doc-meta">10 de novembro de 2026 · PDF, 500 KB</span></span>
+                  <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+                </a></li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </li>
+
+      <!-- ===== Encerrados ===== -->
+      <li>
+        <article class="edital encerrado" data-situacao="encerrado" data-tipo="gratuitos">
+          <div class="edital-info">
+            <header class="edital-cabeca">
+              <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+              <div>
+                <span class="edital-numero">Cursos Gratuitos · Edital nº 009/2026</span>
+                <h2>Cursos gratuitos — 2º semestre de 2026</h2>
+              </div>
+            </header>
+            <div class="edital-situacoes">
+              <span class="edital-situacao encerrado">Encerrado</span>
+            </div>
+            <p class="edital-resumo">Processo seletivo concluído. As turmas começaram em setembro. Há cadastro reserva para vagas que surgirem.</p>
+            <ul class="edital-dados">
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Macapá e Santana</span></li>
+              <li><i class="fa-solid fa-building" aria-hidden="true"></i><span>Presencial</span></li>
+            </ul>
+          </div>
+          <div class="edital-docs">
+            <h3>Documentos</h3>
+            <ul>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Cadastro reserva</span><span class="doc-meta">2 de setembro de 2026 · PDF, 75 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Resultado final</span><span class="doc-meta">25 de agosto de 2026 · PDF, 150 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Edital de abertura</span><span class="doc-meta">28 de julho de 2026 · PDF, 540 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+
+      <li>
+        <article class="edital encerrado" data-situacao="encerrado" data-tipo="aprendizagem">
+          <div class="edital-info">
+            <header class="edital-cabeca">
+              <i class="fa-solid fa-industry" aria-hidden="true"></i>
+              <div>
+                <span class="edital-numero">Aprendizagem Industrial · Edital nº 014/2025</span>
+                <h2>Programa de Aprendizagem Industrial 2026</h2>
+              </div>
+            </header>
+            <div class="edital-situacoes">
+              <span class="edital-situacao encerrado">Encerrado</span>
+            </div>
+            <p class="edital-resumo">Processo seletivo concluído. As turmas de 2026 estão em andamento.</p>
+            <ul class="edital-dados">
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Macapá e Santana</span></li>
+              <li><i class="fa-solid fa-building" aria-hidden="true"></i><span>Presencial</span></li>
+            </ul>
+          </div>
+          <div class="edital-docs">
+            <h3>Documentos</h3>
+            <ul>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Lista de convocação</span><span class="doc-meta">3 de fevereiro de 2026 · PDF, 110 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Resultado final</span><span class="doc-meta">27 de janeiro de 2026 · PDF, 160 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+              <li><a class="doc" href="#">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                <span><span class="doc-nome">Edital de abertura</span><span class="doc-meta">12 de dezembro de 2025 · PDF, 470 KB</span></span>
+                <i class="fa-solid fa-download doc-baixar" aria-hidden="true"></i>
+              </a></li>
+            </ul>
+          </div>
+        </article>
+      </li>
+    </ul>
+
+    <p class="editais-vazio" id="editaisVazio" hidden>Nenhum edital com esses filtros. Tente outra situação ou outro tipo.</p>
+  </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <!--<div class="container-xl footer-links">
+    <div class="row g-4">
+      <div class="col-6 col-md-4 footer-col">
+        <h5>Cursos</h5>
+        <ul>
+          <li><a href="cursos/index.html">Cursos disponíveis</a></li>
+          <li><a href="#voce/educacao-profissional">Formação Profissional</a></li>
+          <li><a href="#voce/educacao-profissional">Modalidades e Suporte</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4 footer-col">
+        <h5>Institucional</h5>
+        <ul>
+          <li><a href="#institucional" data-nav="institucional">Quem somos</a></li>
+          <li><a href="#programas" data-nav="programas">Programas</a></li>
+          <li><a href="#eventos" data-nav="eventos">Eventos</a></li>
+          <li><a href="#informacoes" data-nav="informacoes">Unidades e contato</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-4 footer-col">
+        <h5>Para empresas</h5>
+        <ul>
+          <li><a href="#empresa/inicio">Serviços para a indústria</a></li>
+          <li><a href="#empresa/educacao-corporativa">Educação Corporativa</a></li>
+          <li><a href="#empresa/solucoes-para-industria">Tecnologia e Inovação</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>-->
+
+  <div class="footer-units">
+    <div class="container-xl">
+      <div class="row g-4 justify-content-center text-center text-md-start">
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Macapá</h6>
+          <p>Centro de Formação Profissional<br>Rua Professor Tostes, 1294 - Sta. Rita<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Santana</h6>
+          <p>Centro de Formação Profissional<br>Av. B1, S/N - Vila Amazonas<br><i class="fa-solid fa-phone"></i> (96) 3084-8984</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Unidade Integrada</h6>
+          <p>Unidade Integrada SESI/SENAI - A Banda<br>Av. Ernestino Borges, 257 - Centro<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-xl">
+    <div class="footer-social">
+      <a href="https://www.facebook.com/SENAIamapa/" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="https://twitter.com/senaiamapa" target="_blank" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://instagram.com/amapasenai" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" target="_blank" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+    <div class="footer-copy">
+      <p class="mb-1">Copyright 2026. Todos os Direitos Reservados. SENAI AMAPÁ.</p>
+      <a href="#">Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BARRA DE ABAS (MOBILE) =====================
+     Os quatro menus e o CTA no círculo central. Aqui as abas voltam à
+     home, já no menu. -->
+<nav class="mobile-tabbar" aria-label="Navegação principal">
+  <a class="mobile-tab" href="index.html#inicio">
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
+  </a>
+  <a class="mobile-tab" href="index.html#educacao">
+    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Educação</span>
+  </a>
+  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="editais.html?situacao=aberto" aria-current="page">
+    <span class="tab-cta-circle"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span>
+    <span class="tab-cta-label">Editais</span>
+  </a>
+  <a class="mobile-tab" href="index.html#programas">
+    <i class="fa-solid fa-medal" aria-hidden="true"></i><span>Programas</span>
+  </a>
+  <a class="mobile-tab" href="index.html#empresas">
+    <i class="fa-solid fa-building" aria-hidden="true"></i><span>Empresas</span>
+  </a>
+</nav>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="site.js"></script>
+<script src="../assets/js/details-suave.js"></script>
+<script src="editais.js"></script>
+
+</body></html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escola SESI abre matrículas para 2027 em Macapá e Santana — SESI Amapá Educação e Cultura</title>
+<meta name="description" content="Há vagas para educação infantil, ensino fundamental e ensino médio. Filhos de trabalhadores da indústria têm prioridade e desconto na mensalidade.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
+<!-- A identidade vem inteira do site; site.css acrescenta os dois níveis
+     da barra e os atalhos em faixa. A base é a de sesi-educacao/, com o
+     que este site tem de diferente no fim do site.css. -->
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="noticia.css">
+</head>
+<!-- Uma notícia. Mesmo topo e mesma barra de abas das outras páginas. -->
+<body class="site-sesi pagina-noticias" data-visao="noticias" data-publico="voce">
+<a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container-xl">
+    <!-- As duas casas no canto esquerdo: o SENAI e, depois do divisor, a
+         escolha entre os dois sites do SESI (o atual vem marcado). -->
+    <div class="topbar-casas">
+      <a class="senai-link" href="../senai/index.html">
+        <img src="../assets/img/logos%20SENAI/senai_branco.png" alt="SENAI Amapá">
+      </a>
+      <span class="topbar-divisor" aria-hidden="true"></span>
+      <div class="sesi-escolha">
+        <button class="sesi-link" type="button" aria-expanded="false" aria-controls="sesiEscolhaMenu" aria-label="SESI Amapá: trocar de site">
+          <img src="../assets/img/logos%20SESI/sesi_branco.png" alt="">
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+        <ul class="sesi-escolha-menu" id="sesiEscolhaMenu">
+        <li><a href="../sesi-educacao/index.html" aria-current="page"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Educação e Cultura</strong><small>Escola SESI, educação e cultura</small></span><i class="fa-solid fa-check sesi-escolha-atual" aria-label="site atual"></i></a></li>
+        <li><a href="../sesi-saude/index.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i><span><strong>Saúde e Esportes</strong><small>Saúde, esportes e SST para empresas</small></span></a></li>
+        </ul>
+      </div>
+    </div>
+
+
+    <div class="topbar-menu">
+      <button class="topbar-toggler" type="button" aria-expanded="false" aria-controls="topbarInstitutional" aria-label="Abrir links institucionais">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="topbar-links institutional" id="topbarInstitutional">
+        <li><a href="#">LGPD</a></li>
+        <li><a href="#">Transparência</a></li>
+        <li><a href="#">Prestação de Contas TCU</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Portal ESG</a></li>
+        <li><a href="#">Intranet</a></li>
+      </ul>
+    </div>
+
+    <div class="accessibility-dropdown">
+      <button class="accessibility-toggle" type="button" aria-expanded="false">
+        <i class="fa-solid fa-universal-access"></i> Acessibilidade <i class="fa-solid fa-chevron-down" style="font-size:.6rem"></i>
+      </button>
+      <div class="accessibility-menu">
+        <button type="button" data-action="font-increase"><i class="fa-solid fa-magnifying-glass-plus"></i> Aumentar fonte</button>
+        <button type="button" data-action="font-decrease"><i class="fa-solid fa-magnifying-glass-minus"></i> Diminuir fonte</button>
+        <button type="button" data-action="contrast"><i class="fa-solid fa-circle-half-stroke"></i> Contraste</button>
+        <a href="#" target="_blank"><i class="fa-solid fa-hands-asl-interpreting"></i> Libras</a>
+        <a href="#" target="_blank"><i class="fa-solid fa-volume-high"></i> Leitor de Tela</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== NAVBAR — NÍVEL 1 =====================
+     4 menus | CTA. O menu ativo troca a página e a faixa de atalhos logo
+     abaixo.
+========================================================== -->
+<header class="mainnav">
+  <div class="container-xl">
+    <div class="nav-backdrop"></div>
+
+    <a class="marca" href="index.html" aria-label="SESI Amapá — Início">
+      <img class="marca-sobre-claro" src="../assets/img/logos%20SESI/sesi_color_ass.png" alt="">
+      <img class="marca-sobre-escuro" src="../assets/img/logos%20SESI/sesi_branco_ass.png" alt="">
+    </a>
+
+    <ul class="mainnav-menu" id="menuNivel1">
+      <li><a href="index.html#inicio">Início</a></li>
+      <li><a href="index.html#educacao">Educação</a></li>
+      <li><a href="index.html#cultura">Cultura</a></li>
+      <li><a href="index.html#eventos">Eventos</a></li>
+    </ul>
+
+    <!-- O CTA do site: a matrícula na Escola SESI. -->
+    <div class="cta-buttons">
+      <a class="btn-brand" id="navCta" href="matricula.html">Matrícula</a>
+    </div>
+
+    <div class="nav-search">
+      <button class="nav-search-toggle" type="button" aria-expanded="false" aria-label="Buscar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <div class="search-panel">
+        <form action="#" method="get">
+          <label class="form-label small fw-bold text-uppercase" for="search-input">O que você procura?</label>
+          <div class="input-group mb-2">
+            <input id="search-input" type="search" class="form-control" placeholder="Pesquisar...">
+            <button class="btn btn-brand" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <select class="form-select form-select-sm" name="categoria" aria-label="Categoria da busca">
+            <option selected="">Todas as categorias</option>
+            <option>Notícias</option>
+            <option>Cursos</option>
+            <option>Editais</option>
+            <option>Unidades</option>
+          </select>
+        </form>
+      </div>
+    </div>
+
+    <button class="mainnav-toggler" type="button" aria-expanded="false" aria-controls="menuNivel1" aria-label="Abrir menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== NOTÍCIA =====================
+     Template da página interna de uma notícia (noticia.css). A categoria
+     fica em cima do título, discreta; a data e o compartilhar vêm logo
+     abaixo do título; depois a linha fina, a foto e o texto. Texto e foto
+     provisórios.
+========================================================== -->
+<section class="breadcrumb-bar">
+  <div class="container-xl">
+    <ul class="breadcrumb-modern">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="noticias.html">Notícias</a></li>
+      <li class="current">Matrículas</li>
+    </ul>
+  </div>
+</section>
+
+<main id="main" class="page-surface">
+<article class="section noticia">
+  <div class="container-xl">
+    <header class="noticia-coluna">
+      <a class="noticia-categoria" href="noticias.html">Matrículas</a>
+      <h1>Escola SESI abre matrículas para 2027 em Macapá e Santana</h1>
+      <div class="noticia-meta">
+        <time class="noticia-data" datetime="2026-12-08"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Publicado em 8 de dezembro de 2026</time>
+        <div class="noticia-compartilhar">
+            <span>Compartilhar</span>
+            <a href="#" data-rede="whatsapp" aria-label="Compartilhar no WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+            <a href="#" data-rede="facebook" aria-label="Compartilhar no Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" data-rede="x" aria-label="Compartilhar no X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="#" data-rede="linkedin" aria-label="Compartilhar no LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+            <button type="button" data-copiar aria-label="Copiar link"><i class="fa-solid fa-link" aria-hidden="true"></i></button>
+          </div>
+      </div>
+      <p class="noticia-linha-fina">Há vagas para educação infantil, ensino fundamental e ensino médio. Filhos de trabalhadores da indústria têm prioridade e desconto na mensalidade.</p>
+    </header>
+
+    <figure class="noticia-capa">
+      <img src="../assets/img/placeholders/senai-news-1.jpg" alt="Estudantes da Escola SESI em sala de aula">
+      <figcaption>Foto: SESI Amapá</figcaption>
+    </figure>
+
+    <div class="noticia-coluna">
+      <div class="noticia-corpo">
+          <p>A Escola SESI está com matrículas abertas para o ano letivo de 2027 nas unidades de Macapá e Santana. As vagas são para a educação infantil, o ensino fundamental e o ensino médio, com aulas em tempo parcial e integral.</p>
+          <p>A proposta da escola une a base comum às práticas de ciência, tecnologia, engenharia, artes e matemática (STEAM), com laboratórios, robótica e projetos ligados ao mundo do trabalho.</p>
+          <blockquote><p>“Queremos que cada estudante saia da escola sabendo resolver problemas reais, em equipe e com criatividade”, afirma a direção da Escola SESI.</p></blockquote>
+          <h2>Quem tem prioridade</h2>
+          <p>Filhos e dependentes de trabalhadores da indústria têm prioridade na vaga e desconto na mensalidade. As vagas que sobrarem ficam abertas à comunidade.</p>
+          <h2>Documentos para a matrícula</h2>
+          <ul>
+            <li>Certidão de nascimento ou RG do estudante</li>
+            <li>CPF e RG do responsável</li>
+            <li>Comprovante de residência</li>
+            <li>Declaração de transferência ou histórico escolar</li>
+            <li>Para o desconto: comprovante de vínculo com a indústria</li>
+          </ul>
+          <p>A matrícula é feita na secretaria da escola, de segunda a sexta, das 8h às 17h.</p>
+      </div>
+      <footer class="noticia-pe">
+        <a class="noticia-voltar" href="noticias.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Ver todas as notícias</a>
+      </footer>
+    </div>
+  </div>
+</article>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="footer-units">
+    <div class="container-xl">
+      <div class="row g-4 justify-content-center text-center text-md-start">
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Macapá</h6>
+          <p>[Endereço provisório]<br>Rua Professor Tostes, 1294 - Sta. Rita<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Santana</h6>
+          <p>[Endereço provisório]<br>Av. B1, S/N - Vila Amazonas<br><i class="fa-solid fa-phone"></i> (96) 3084-8984</p>
+        </div>
+        <div class="col-md-4">
+          <h6><i class="fa-solid fa-location-dot"></i>Unidade Integrada</h6>
+          <p>Unidade Integrada SESI/SENAI - A Banda<br>Av. Ernestino Borges, 257 - Centro<br><i class="fa-solid fa-phone"></i> (96) 3084-8923</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-xl">
+    <div class="footer-social">
+      <a href="#" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" target="_blank" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" target="_blank" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+    <div class="footer-copy">
+      <p class="mb-1">Copyright 2026. Todos os Direitos Reservados. SESI AMAPÁ.</p>
+      <a href="#">Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== BARRA DE ABAS (MOBILE) =====================
+     Os quatro menus e o CTA no círculo central. Aqui as abas voltam à
+     home, já no menu. -->
+<nav class="mobile-tabbar" aria-label="Navegação principal">
+  <a class="mobile-tab" href="index.html#inicio">
+    <i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span>
+  </a>
+  <a class="mobile-tab" href="index.html#educacao">
+    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Educação</span>
+  </a>
+  <a class="mobile-tab mobile-tab-cta" id="tabCta" href="matricula.html">
+    <span class="tab-cta-circle"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></span>
+    <span class="tab-cta-label">Matrícula</span>
+  </a>
+  <a class="mobile-tab" href="index.html#cultura">
+    <i class="fa-solid fa-masks-theater" aria-hidden="true"></i><span>Cultura</span>
+  </a>
+  <a class="mobile-tab" href="index.html#eventos">
+    <i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>Eventos</span>
+  </a>
+</nav>
+
+<script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="site.js"></script>
+<script src="noticia.js"></script>
+
+</body></html>
